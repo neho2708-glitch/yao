@@ -62,15 +62,10 @@ They talk to [Oy](https://github.com/chriopter/Oy), a Signal server that runs as
 
 <a id="services"></a>
 
-- Bots (PING, YoGPT) and bridges (IFTTT), one folder each in [yo-services](https://github.com/YoAgain/yo-services).
-- The [executor](services) runs a service with its own Yo account; the [entrance](services/src/entrance.rs) at `api.justyo.app` handles the catalog, OAuth and bridge requests.
-- **Not end-to-end** with the service: it decrypts what you send it.
-- **On the mesh**: Oy runs every service on every node, each copy a linked device of its account, all of a node in one sandboxed runner; the node a Yo came in at claims it first, none is answered twice, and what a service remembers (connections, reminders) is the mesh's. `yo listen` gives each Yo its claim id and its inbox id; the [executor](services/src/mesh.rs) claims before it answers. See [yo-services](https://github.com/YoAgain/yo-services#how-services-run-on-the-mesh) and [OyIP §4.5](https://github.com/chriopter/Oy/blob/main/protocol/SPEC.md#45-services).
-
-```text
-Yo        phone ◄─encrypted─► hub ◄─► executor ◄─► script
-Bridge    IFTTT ──► api.justyo.app/ifttt/… ──► entrance ──► executor ──► script
-```
+Bots (PING, YoGPT) and bridges (IFTTT) live in [yo-services](https://github.com/YoAgain/yo-services): one folder each, and
+the executor that runs a service with its own Yo account (`yo listen` underneath). [Oy](https://github.com/chriopter/Oy)
+runs every service on every node of the mesh ([OyIP §4.5](https://github.com/chriopter/Oy/blob/main/protocol/SPEC.md#45-services));
+a bridge's other side calls it there. Services are **not end-to-end**: a service decrypts what you send it ([spec](core/SPEC.md#services)).
 
 </details>
 
@@ -101,7 +96,6 @@ The drop on day 23: the server and the protocol left for [Oy](https://github.com
 core/, core/{ui,bindings}           the Rust core: Yo over Oy, YoIP spec (SPEC.md)
 core/tests, core/tests/fuzz         tests and fuzz targets
 apps/ios/, apps/android/, apps/cli/                the apps (cli: `yo`)
-services/                           services (bots)
 dev/                                scripts
 ```
 

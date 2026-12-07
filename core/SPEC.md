@@ -6,7 +6,7 @@ frames and the control messages (types 2, 6, 8, 10, 11, 12, 13), envelopes and s
 transport, accounts, storage and apps. Section numbers below are OyIP's. Yo is the app `yo` (§4.4).
 
 Code: [`src/content.rs`](src/content.rs) is the content, [`ui/src/list.rs`](ui/src/list.rs) the app's list,
-[`../services`](../services) the services. Keywords are BCP 14's, as in OyIP §1.3.
+[yo-services](https://github.com/YoAgain/yo-services) the services and their executor. Keywords are BCP 14's, as in OyIP §1.3.
 
 ## Content
 
@@ -79,7 +79,7 @@ Services are bots whose Yo account lives on our server. They are **not end-to-en
 
 ```
 Yo        phone ◄─encrypted─► hub ◄─► executor ◄─► script
-Bridge    other service ──► api.justyo.app/NAME/… ──► entrance ──► executor ──► script
+Bridge    other service ──► Oy: /v1/svc/NAME/hook/… ──► executor ──► script
 ```
 
 - The executor MUST keep per Yo only service, direction and time. It MAY keep the user id only while a reminder waits or for a connected user; a finished reminder's user stays readable 7 days, then only the count remains.
