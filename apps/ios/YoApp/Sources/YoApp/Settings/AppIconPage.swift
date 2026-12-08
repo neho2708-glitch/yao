@@ -11,8 +11,8 @@ struct AppIconPage: View {
   @Environment(\.scenePhase) private var scenePhase
   static let icons: [(name: String?, image: String, label: String)] = [
     (nil, "IconStandard", "Yao"), ("Negative", "IconNegative", "Yao!"),
-    ("Original", "IconOriginal", "Just Yao"), ("OG2014", "IconOG2014", "2014"),
-    ("Lilac2015", "IconLilac2015", "2015"),
+    ("Original", "IconOriginal", "Just Yao"), ("OG2014", "IconOG2014", "Plain"),
+    ("Lilac2015", "IconLilac2015", "Coral"),
   ]
 
   var body: some View {

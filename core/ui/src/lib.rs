@@ -94,7 +94,7 @@ copy! {
     AlreadyAdded => ("Already Added", "Bereits hinzugefügt"),
     Someone => ("Someone", "Jemand"),
     YoUser => ("Yao User", "Yao-Nutzer"),
-    ThatSimple => ("It’s that simple.", "So einfach ist das."),
+    ThatSimple => ("One tap is enough.", "Ein Tippen genügt."),
     SignUp => ("Sign Up", "Registrieren"),
     SignIn => ("Sign In", "Anmelden"),
     GotYo => ("Got Yao?", "Schon bei Yao?"),

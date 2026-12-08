@@ -4,7 +4,7 @@ Pick a username.
 Tap to send Yao.
 Yao-to-Yao encrypted.
 
-It’s that simple.
+One tap is enough.
 
 Yao. Based on Yao by YoAgain (MIT), operated by Christopher Eller.
 Terms: https://yao.example/p/legal#terms

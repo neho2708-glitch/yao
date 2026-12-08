@@ -23,6 +23,8 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if sys.platform == "win32" and not str(ROOT).startswith("\\\\?\\"):
+    ROOT = Path("\\\\?\\" + str(ROOT))   # paths past Windows' 260 characters
 APPLIED = ROOT / "dev" / "brand.applied.json"
 
 # Upstream's values (YoAgain/yo), the starting point of every key.
@@ -51,6 +53,16 @@ SKIP = re.compile(
     r"|core/tests/fixtures/.*|.*\.lock)$"
 )
 CODE = re.compile(r"\.(rs|swift|kt|kts|java)$")
+
+# Fixed texts of Yo's own history and slogan, replaced as they are (applied to whole files, after the rules below).
+EXACT = [
+    ('<string name="icon_og2014">2014</string>', '<string name="icon_og2014">Plain</string>'),
+    ('<string name="icon_lilac2015">2015</string>', '<string name="icon_lilac2015">Coral</string>'),
+    ('("OG2014", "IconOG2014", "2014")', '("OG2014", "IconOG2014", "Plain")'),
+    ('("Lilac2015", "IconLilac2015", "2015")', '("Lilac2015", "IconLilac2015", "Coral")'),
+    ("It’s that simple.", "One tap is enough."),
+    ("So einfach ist das.", "Ein Tippen genügt."),
+]
 
 # Wire header names and licence file names that keep "Yo" (they are not branding: the protocol and attribution).
 PROTECTED = ["Yo-App", "Yo-Name-Min", "Yo-Admin-Token", "Yo-Access", "Yo-Rtt", "Yo-Nonce", "Yo-Devices",
@@ -116,7 +128,7 @@ class Rules:
 
         # Colours: hex in any case, and the rgb triple.
         for key in ("color", "color_alt"):
-            for s in sources(key, n, old):
+            for s in sources(key, n, old) + (["#AD72C3"] if key == "color_alt" else []):
                 hx = s.lstrip("#")
                 self.whole.append((re.compile(r"(?<![0-9A-Fa-f])" + hx + r"(?![0-9A-Fa-f])", re.IGNORECASE),
                                    lambda m, v=n[key].lstrip("#"): v.lower() if m.group(0).islower() else v.upper()))
@@ -129,7 +141,9 @@ class Rules:
         for key, forms in (("tap_word", ("!", "s")), ("name", ("",))):
             for s in sources(key, n, old):
                 for form in forms:
-                    pat = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(s) + re.escape(form) + r"(?![A-Za-z0-9_])")
+                    # Not a file name (Yo.svg, Yo.app): those are identifiers.
+                    pat = re.compile(r"(?<![A-Za-z0-9_])" + re.escape(s) + re.escape(form)
+                                     + r"(?![A-Za-z0-9_])(?!\.[a-z][a-zA-Z]{1,9}\b)")
                     self.text.append((pat, n[key] + form))
         for s in sources("name", n, old):
             self.text.append((re.compile(r"\b" + re.escape(s) + r"dentity\b"), n["name"] + "dentity"))
@@ -165,6 +179,8 @@ class Rules:
             else:
                 lines.append(self.apply(line, self.whole))
         text = "".join(lines)
+        for a, b in EXACT:
+            text = text.replace(a, b)
         if CODE.search(path):
             return "".join(self.words(seg) if kind else seg for kind, seg in segments(text, path))
         return self.words(text)

@@ -1,7 +1,7 @@
 {
   "info" : { "author" : "xcode", "version" : 1 },
   "properties" : {
-    "accessibility-label" : "Yo!",
+    "accessibility-label" : "Yao!",
     "filename" : "02-yo.png"
   }
 }

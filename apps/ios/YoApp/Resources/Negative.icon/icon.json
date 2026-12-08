@@ -4,7 +4,7 @@
       "value": {
         "linear-gradient": [
           "srgb:1.00000,1.00000,1.00000,1.00000",
-          "srgb:0.93333,0.91765,0.94510,1.00000"
+          "srgb:0.93333,0.94118,0.94118,1.00000"
         ],
         "orientation": {
           "start": {
@@ -22,8 +22,8 @@
       "appearance": "dark",
       "value": {
         "linear-gradient": [
-          "srgb:0.17255,0.15686,0.18824,1.00000",
-          "srgb:0.07843,0.07059,0.08627,1.00000"
+          "srgb:0.17255,0.17255,0.18039,1.00000",
+          "srgb:0.07843,0.07843,0.08627,1.00000"
         ],
         "orientation": {
           "start": {
@@ -44,18 +44,18 @@
       "layers": [
         {
           "name": "Yao",
-          "image-name": "Yao.svg",
+          "image-name": "Mark.svg",
           "glass": true,
           "fill-specializations": [
             {
               "value": {
-                "solid": "srgb:0.60784,0.34902,0.71373,0.90000"
+                "solid": "srgb:0.04314,0.47843,0.52157,0.90000"
               }
             },
             {
               "appearance": "dark",
               "value": {
-                "solid": "srgb:0.72157,0.47843,0.82353,0.95000"
+                "solid": "srgb:0.28235,0.60784,0.63922,0.95000"
               }
             },
             {
