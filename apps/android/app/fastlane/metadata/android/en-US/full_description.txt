@@ -6,5 +6,5 @@ Yao-to-Yao encrypted.
 
 One tap is enough.
 
-Yao. Based on Yao by YoAgain (MIT), operated by Christopher Eller.
+Yao. Based on Yo by YoAgain (MIT).
 Terms: https://yao.example/p/legal#terms

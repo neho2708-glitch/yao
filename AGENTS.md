@@ -7,8 +7,8 @@
 - A new network path outside OHTTP (app, hub or service) goes into OyIP §4.1 "Outside OHTTP" or YoIP §4.1 in the
   same change, and into SECURITY.md's list.
 - The repository is public: never commit secrets, keys, device ids, addresses or personal names. Machine settings go
-  in ignored files (`apps/ios/dev/local.env`). One exception: the app's credit line names Yao's owner and
-  operator as yao.example's imprint does ("Yao. Based on Yao by YoAgain (MIT), operated by Christopher Eller").
+  in ignored files (`apps/ios/dev/local.env`). The app's credit line is brand.toml's `credit` (attribution to the
+  upstream project, MIT); brand values live in brand.toml only (dev/rebrand.py, docs/FORK_PLAN.md).
 - No AI attribution in commits.
 
 ## Dependencies

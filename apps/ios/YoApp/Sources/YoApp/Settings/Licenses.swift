@@ -14,7 +14,7 @@ struct LicensesPage: View {
           .accessibilityIdentifier("about.privacy")
       }
       Section {
-        Link("Yao. Based on Yao by YoAgain (MIT)", destination: URL(string: "https://yao.example/p/legal#imprint")!)
+        Link("Yao. Based on Yo by YoAgain (MIT)", destination: URL(string: "https://yao.example/p/legal#imprint")!)
         LabeledContent(tr("Version"), value: HelpPage.shownVersion)
         Text("Source: github.com/neho2708-glitch/yao").foregroundStyle(.secondary)
         Link(destination: URL(string: "https://yao.example")!) { LabeledContent(tr("Website"), value: "yao.example") }

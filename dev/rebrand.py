@@ -62,6 +62,7 @@ EXACT = [
     ('("Lilac2015", "IconLilac2015", "2015")', '("Lilac2015", "IconLilac2015", "Coral")'),
     ("It’s that simple.", "One tap is enough."),
     ("So einfach ist das.", "Ein Tippen genügt."),
+    (", operated by Christopher Eller.", "."),
     # The two icon names above, like upstream's "2014" and "2015", stay untranslated (dev/check-settings-l10n.py).
     ('"OHTTP", "UnifiedPush"', '"Plain", "Coral", "OHTTP", "UnifiedPush"'),
 ]
@@ -106,9 +107,10 @@ class Rules:
 
         # Attribution first, so nothing below rewrites it; kept as placeholders until the end.
         self.keep = PROTECTED + [n["credit"], n["operator"]]
+        self.attribution: list[tuple[re.Pattern[str], object]] = []
         for key in ("credit", "operator"):
             for s in sources(key, n, old):
-                self.text.append((re.compile(re.escape(s)), n[key]))
+                self.attribution.append((re.compile(re.escape(s)), n[key]))
 
         for s in sources("repo", n, old):
             self.whole.append((re.compile(re.escape(s) + r"(?![-\w])"), n["repo"]))
@@ -168,8 +170,8 @@ class Rules:
         return re.sub(r"\x00(\d+)\x00", lambda m: held[int(m.group(1))], text)
 
     def words(self, segment: str) -> str:
-        segment, held = self.protect(segment)
-        # Credit and operator rules run on unprotected text first (their sources are upstream's).
+        # Credit and operator first, then held as they are while the word rules run.
+        segment, held = self.protect(self.apply(segment, self.attribution))
         return self.restore(self.apply(segment, self.text), held)
 
     def file(self, path: str, text: str) -> str:
@@ -182,7 +184,7 @@ class Rules:
                 lines.append(self.apply(line, self.whole))
         text = "".join(lines)
         for a, b in EXACT:
-            if b not in text:   # idempotent, also where b contains a
+            if not (a in b and b in text):   # idempotent, also where b contains a
                 text = text.replace(a, b)
         if CODE.search(path):
             return "".join(self.words(seg) if kind else seg for kind, seg in segments(text, path))
