@@ -1,7 +1,29 @@
 # Fork plan: Yao, based on YoAgain/yo
 
-Status: **Phase 0 (recon) done, waiting for approval.** Written 2026-12-08 against upstream `d2c55eb3` (app 1.0.3,
-versionCode 59), Oy `v0.6.8`, libsignal `v0.109.1`.
+Status: **Phase 1 (rebrand) done; Phase 2 (hub) waits for your domain and hosting.** Written 2026-12-08 against
+upstream `d2c55eb3` (app 1.0.3, versionCode 59), Oy `v0.6.8`, libsignal `v0.109.1`.
+
+### Phase 1 result
+- `brand.toml` is the one place for name, tap word, IDs, domains, colours, credit; `dev/rebrand.py` applies it
+  (idempotent, re-run after upstream merges: docs/RELEASE.md), `dev/brand_assets.py` draws the artwork,
+  `dev/check-brand.py` (in CI, Test › deps) fails on any Yo branding outside licence/attribution.
+- New mark (a tap and two ripples), app/alternate/watch/iMessage icons, Android adaptive + monochrome icons,
+  SF Symbols, stickers, notification sound (`yo.caf`, Android `raw/yo.wav`), teal/coral colours; Yo's slogan and
+  icon-history names replaced.
+- Settings in Hebrew on both platforms (`he.strings`, `values-iw`), right to left in Settings only.
+- README and Settings › Licenses: "Based on YoAgain/yo (MIT)"; Licenses names this repository at the build's commit.
+
+### Still open after Phase 1
+- **Hub pins:** `Hub.kt`, `Hub.swift`, `apps/cli/src/pins.rs`, watch `Transport.swift` still carry upstream's hub
+  keys under the placeholder hosts `hub.yao.example` / `dev.yao.example`. Phase 2 replaces them with your hub's keys.
+- **IDs and domain** are placeholders (`io.github.neho2708glitch.yao`, `yao.example`): final before any store upload.
+- **Pictures of the app** (intro screens, Play screenshots) are drawn mock-ups: retake from the running app (Phase 5).
+- **CLI binary** is still called `yo` (also the services' `YO_BIN` and release asset names): rename with Phase 2's
+  services work, or keep (developer-facing, not in a store).
+- **`dev/img/issue-20/`** holds upstream's design notes with screens of the old app (not shipped); allowlisted in the
+  brand check. Delete with your OK.
+- Code comments that describe the old artwork (e.g. `xtool.yml` "a white … in Montserrat Bold") are now inaccurate.
+- Not verified on a device yet: icons, symbols and RTL Settings render as intended (iOS builds only in CI, Phase 4).
 
 ## 1. The repository is not laid out as the task assumed
 

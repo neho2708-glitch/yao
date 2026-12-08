@@ -42,7 +42,7 @@ PAGES = {
 
 
 def strings(code: str) -> dict[str, str]:
-    folder = "values" if code == "en" else "values-" + code.replace("-", "-r")
+    folder = "values" if code == "en" else "values-" + {"he": "iw"}.get(code, code).replace("-", "-r")  # Hebrew: values-iw
     out = {}
     for element in ET.parse(RES / folder / "settings.xml").getroot():
         if element.tag == "string":
@@ -95,7 +95,7 @@ class Device:
 
 def main() -> int:
     serial, out = sys.argv[1:3]
-    codes = sys.argv[3:] or ["en", "de", "fr", "ja", "ru", "es", "pt-BR", "it", "ko"]
+    codes = sys.argv[3:] or ["en", "he", "de", "fr", "ja", "ru", "es", "pt-BR", "it", "ko"]
     pathlib.Path(out).mkdir(parents=True, exist_ok=True)
     device = Device(serial)
     for scale in ["window_animation_scale", "transition_animation_scale", "animator_duration_scale"]:
