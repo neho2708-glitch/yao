@@ -101,7 +101,7 @@ fn a_pinned_hub_goes_wrapped_on_separate_lines() {
     let header = |headers: &[Header], name: &str| headers.iter().find(|h| h.name == name).map(|h| h.value.clone());
     let device = [("yo-device".to_owned(), "d".to_owned())];
     let seen = Arc::new(Seen(Mutex::new(Vec::new())));
-    use_hub("https://dev.yao.example".into(), false);
+    use_hub(format!("https://{}", yo_core::ohttp::PINNED[0].0), false);
     let wired = wire(seen.clone());
     assert!(yo_core::Transport::authenticated(&*wired));
     let _ = wired.request("GET", "/v1/certificate", &device, &[]);

@@ -69,6 +69,12 @@ EXACT = [
      '    "",\n    (root / "LICENSE.md")'),
     # The two icon names above, like upstream's "2014" and "2015", stay untranslated (dev/check-settings-l10n.py).
     ('"OHTTP", "UnifiedPush"', '"Plain", "Coral", "OHTTP", "UnifiedPush"'),
+    # Test data, not branding: byte limits measured on a two-letter word, and a hub that Oy's own table pins
+    # (oy-client PINNED keys on upstream's hosts; our hub's pins are Phase 2, docs/DEPLOY.md).
+    ('assertEquals("Yo", utf8Limit("Yo🌈", 5))', 'assertEquals("Hi", utf8Limit("Hi🌈", 5))'),
+    ('assertEquals("Yo🌈", utf8Limit("Yo🌈!", 6))', 'assertEquals("Hi🌈", utf8Limit("Hi🌈!", 6))'),
+    ('use_hub("https://dev.justyo.app".into(), false);',
+     'use_hub(format!("https://{}", yo_core::ohttp::PINNED[0].0), false);'),
 ]
 
 # Attribution lines (README, Settings › Licenses) that name the upstream project: never rewritten.

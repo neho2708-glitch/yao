@@ -10,8 +10,8 @@ import uniffi.yo.*
 /** The app's own rules and the binding itself; the core's rules are tested in Rust. */
 class CoreContractTest {
     @Test fun utf8LimitsNeverSplitAnEmoji() {
-        assertEquals("Yao", utf8Limit("Yao🌈", 5))
-        assertEquals("Yao🌈", utf8Limit("Yao🌈!", 6))
+        assertEquals("Hi", utf8Limit("Hi🌈", 5))
+        assertEquals("Hi🌈", utf8Limit("Hi🌈!", 6))
         assertEquals("", utf8Limit("🌈", 3))
         assertEquals("é", utf8Limit("éé", 3))
     }
