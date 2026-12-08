@@ -379,7 +379,7 @@ struct RowButton: View {
         ArrivalWords(count: receivedCount, name: from, lead: room.lead, trail: room.trail)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(media.isEmpty
-          ? "\(receivedCount == 1 ? "Yo" : "\(receivedCount) Yos") from \(from)"
+          ? "\(receivedCount == 1 ? "Yao" : "\(receivedCount) Yaos") from \(from)"
           : (media.count == 1 ? "Yao with a photo or video from \(from)"
             : "\(media.count) Yaos with photos or videos from \(from)"))
       }

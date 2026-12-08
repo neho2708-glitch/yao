@@ -103,7 +103,7 @@ struct SenderFlow: View {
     }
     .frame(height: rowMetrics.height)
     .accessibilityElement(children: .ignore)
-    .accessibilityLabel(senders.map { "\($0.count == 1 ? "Yo" : "\($0.count) Yos") from \($0.name)" }
+    .accessibilityLabel(senders.map { "\($0.count == 1 ? "Yao" : "\($0.count) Yaos") from \($0.name)" }
       .joined(separator: ", "))
   }
 

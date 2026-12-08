@@ -123,7 +123,7 @@ struct MessagePage: View {
         .background(
           message.fromTeam ? Color(.systemGray5) : Color.amethyst,
           in: .rect(cornerRadius: 20))
-        .accessibilityLabel("\(message.fromTeam ? tr("Yo team") : tr("You")): \(message.text)")
+        .accessibilityLabel("\(message.fromTeam ? tr("Yao team") : tr("You")): \(message.text)")
       if message.fromTeam { Spacer(minLength: 60) }
     }
     .padding(.top, grouped ? 0 : 6)

@@ -68,7 +68,11 @@ fn yos_lookups_and_media_go_wrapped_and_padded() {
     a.client.send_yo(&nb).unwrap();
     let delivered: Vec<_> = a.anonymous.1.lock().unwrap().clone();
     assert_eq!(delivered.len(), 1, "{delivered:?}");
-    assert_eq!(delivered[0].2, limits::OHTTP_PQ_REQUEST_BUCKETS[0], "a one-device Yao fills the smallest ML-KEM bucket");
+    assert_eq!(
+        delivered[0].2,
+        limits::OHTTP_PQ_REQUEST_BUCKETS[0],
+        "a one-device Yao fills the smallest ML-KEM bucket"
+    );
     let events = b.client.sync(0).unwrap();
     assert!(events.iter().any(|e| matches!(e, Event::Message { content: Content::Yo, .. })), "{events:?}");
 

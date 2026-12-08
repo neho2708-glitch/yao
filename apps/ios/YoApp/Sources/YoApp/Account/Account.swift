@@ -1634,7 +1634,7 @@ enum SyncedAccount {
     let attributes: [String: Any] = [
       kSecValueData as String: door,
       kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock,
-      kSecAttrLabel as String: "\(Hub.isDevApp ? "Yo Dev" : "Yo") – \(account.username) (vault)",
+      kSecAttrLabel as String: "\(Hub.isDevApp ? "Yao Dev" : "Yao") – \(account.username) (vault)",
     ]
     let updated = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)
     guard updated == errSecItemNotFound else { return updated == errSecSuccess }
@@ -1654,7 +1654,7 @@ enum SyncedAccount {
     let attributes: [String: Any] = [
       kSecValueData as String: data,
       kSecAttrAccessible as String: kSecAttrAccessibleAfterFirstUnlock,
-      kSecAttrLabel as String: "\(Hub.isDevApp ? "Yo Dev" : "Yo") – \(item.username)",
+      kSecAttrLabel as String: "\(Hub.isDevApp ? "Yao Dev" : "Yao") – \(item.username)",
     ]
     guard let query = Keychain.own(query(item.userId)) else { return false }
     let updated = SecItemUpdate(query as CFDictionary, attributes as CFDictionary)

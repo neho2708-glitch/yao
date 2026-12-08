@@ -621,7 +621,10 @@ pub struct LastActivity {
 pub fn last_activity(sent_ms: Option<i64>, received_ms: Option<i64>, now_ms: i64, lang: Language) -> LastActivity {
     let (at, direction) = match (sent_ms, received_ms) {
         (None, None) => {
-            return LastActivity { text: lang.choose("No Yao yet", "Noch kein Yao").into(), direction: Direction::Never };
+            return LastActivity {
+                text: lang.choose("No Yao yet", "Noch kein Yao").into(),
+                direction: Direction::Never,
+            };
         }
         (Some(sent), Some(received)) if received > sent => (received, Direction::Received),
         (Some(sent), _) => (sent, Direction::Sent),

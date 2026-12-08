@@ -44,7 +44,7 @@ ANDROID_SCOPE = [ANDROID / f"java/app/justyo/android/{name}.kt" for name in ["Pr
 # Kept as they are in every language: "Yao" and the words with it, product and technical names Apple's and Google's
 # own settings keep in English, legal names. A literal made of these (and punctuation, numbers) is not UI text.
 ALLOWED = {
-    "Yao", "Yao!", "Just Yao", "Yaodentity", "OHTTP", "UnifiedPush", "Yao. Based on Yao by YoAgain (MIT)", "Source: github.com/neho2708-glitch/yao",
+    "Yao", "Yao!", "Just Yao", "Yaodentity", "Plain", "Coral", "OHTTP", "UnifiedPush", "Yao. Based on Yao by YoAgain (MIT)", "Source: github.com/neho2708-glitch/yao",
     "iPhone", "Android", "Apple Watch", "Wear OS", "Linux", "Computer", "Crash", "Negative", "Original",
     "OG2014", "Lilac2015", "IconStandard", "PING",
 }

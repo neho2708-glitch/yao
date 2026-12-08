@@ -238,8 +238,7 @@ fn a_bot_state_file_goes_on_as_the_same_device() {
     let saved = bot.saved();
     let mut json = serde_json::to_value(&saved.state).unwrap();
     // A Yao to the bot not handed on yet, and the copy of one it sent (`own`, kept by that build): no Yao to answer.
-    let message =
-        |own| serde_json::json!({ "Message": { "user": pal.user_id(), "sent_at_ms": 1, "content": "Yao", "own": own } });
+    let message = |own| serde_json::json!({ "Message": { "user": pal.user_id(), "sent_at_ms": 1, "content": "Yao", "own": own } });
     json["events"] = serde_json::json!([message(false), message(true)]);
     let blob = yo_core::state::seal_legacy(&serde_json::to_vec(&json).unwrap(), &saved.records, &KEY);
     drop(bot);

@@ -48,7 +48,7 @@ UPSTREAM = {
 # Files never rewritten: licences, attribution, the fork's own docs and tools, lock files.
 SKIP = re.compile(
     r"^(LICENSE\.md|core/LICENSE-AGPL\.md|README\.md|CLAUDE\.md|brand\.toml|Cargo\.lock|docs/.*"
-    r"|dev/rebrand\.py|dev/check-brand\.py|dev/brand\.applied\.json"
+    r"|dev/rebrand\.py|dev/check-brand\.py|dev/brand_assets\.py|dev/brand\.applied\.json"
     r"|apps/android/app/src/main/assets/(Yo-LICENSE|AGPL-3\.0|Apache-2\.0|Montserrat-OFL)\.txt"
     r"|core/tests/fixtures/.*|.*\.lock)$"
 )
@@ -62,6 +62,8 @@ EXACT = [
     ('("Lilac2015", "IconLilac2015", "2015")', '("Lilac2015", "IconLilac2015", "Coral")'),
     ("It’s that simple.", "One tap is enough."),
     ("So einfach ist das.", "Ein Tippen genügt."),
+    # The two icon names above, like upstream's "2014" and "2015", stay untranslated (dev/check-settings-l10n.py).
+    ('"OHTTP", "UnifiedPush"', '"Plain", "Coral", "OHTTP", "UnifiedPush"'),
 ]
 
 # Wire header names and licence file names that keep "Yo" (they are not branding: the protocol and attribution).
@@ -180,7 +182,8 @@ class Rules:
                 lines.append(self.apply(line, self.whole))
         text = "".join(lines)
         for a, b in EXACT:
-            text = text.replace(a, b)
+            if b not in text:   # idempotent, also where b contains a
+                text = text.replace(a, b)
         if CODE.search(path):
             return "".join(self.words(seg) if kind else seg for kind, seg in segments(text, path))
         return self.words(text)
@@ -191,6 +194,7 @@ def segments(text: str, path: str):
     triple = path.endswith((".swift", ".kt", ".kts"))
     nested = path.endswith((".rs", ".swift"))
     multiline = path.endswith(".rs")
+    interp = "swift" if path.endswith(".swift") else "kotlin" if path.endswith((".kt", ".kts")) else None
     i, n, start, out = 0, len(text), 0, []
 
     def flush(end: int, kind: bool):
@@ -236,7 +240,25 @@ def segments(text: str, path: str):
             flush(i, False)
             i += 1
             # Rust strings may span lines; Swift's, Kotlin's and Java's single-quoted ones never do.
+            # An interpolation (Swift \( … ), Kotlin ${ … }) belongs to its string, nested strings included.
             while i < n and text[i] != '"' and (multiline or text[i] != "\n"):
+                opener = (text.startswith("\\(", i) and interp == "swift" and "(") or \
+                    (text.startswith("${", i) and interp == "kotlin" and "{")
+                if opener:
+                    close = ")" if opener == "(" else "}"
+                    depth, i, quoted = 1, i + 2, False
+                    while i < n and depth and text[i] != "\n":
+                        ch = text[i]
+                        if ch == "\\":
+                            i += 1
+                        elif ch == '"':
+                            quoted = not quoted
+                        elif not quoted and ch == opener:
+                            depth += 1
+                        elif not quoted and ch == close:
+                            depth -= 1
+                        i += 1
+                    continue
                 i += 2 if text[i] == "\\" else 1
             i = min(i + 1, n)
             flush(i, True)
