@@ -67,6 +67,9 @@ EXACT = [
     ('"OHTTP", "UnifiedPush"', '"Plain", "Coral", "OHTTP", "UnifiedPush"'),
 ]
 
+# Attribution lines (README, Settings › Licenses) that name the upstream project: never rewritten.
+ATTRIBUTION = ["Based on YoAgain/yo (MIT)", "https://github.com/YoAgain/yo"]
+
 # Wire header names and licence file names that keep "Yo" (they are not branding: the protocol and attribution).
 PROTECTED = ["Yo-App", "Yo-Name-Min", "Yo-Admin-Token", "Yo-Access", "Yo-Rtt", "Yo-Nonce", "Yo-Devices",
              "Yo-LICENSE", "YoAgain"]
@@ -113,7 +116,8 @@ class Rules:
                 self.attribution.append((re.compile(re.escape(s)), n[key]))
 
         for s in sources("repo", n, old):
-            self.whole.append((re.compile(re.escape(s) + r"(?![-\w])"), n["repo"]))
+            # Not an issue reference (YoAgain/yo#20 stays upstream's issue).
+            self.whole.append((re.compile(re.escape(s) + r"(?![-\w#])"), n["repo"]))
 
         # Domains, longest first, case-insensitive (a test spells one Dev.JustYo.app).
         for key in ("hub", "dev_hub", "api", "app", "web"):
@@ -175,6 +179,14 @@ class Rules:
         return self.restore(self.apply(segment, self.text), held)
 
     def file(self, path: str, text: str) -> str:
+        # Attribution to upstream stays exactly as written, whatever the rules below do.
+        held = [t for t in ATTRIBUTION if t in text]
+        for k, t in enumerate(held):
+            text = text.replace(t, f"\x01{k}\x01")
+        text = self.rewrite(path, text)
+        return re.sub(r"\x01(\d+)\x01", lambda m: held[int(m.group(1))], text)
+
+    def rewrite(self, path: str, text: str) -> str:
         lines = []
         for line in text.splitlines(keepends=True):
             # The Kotlin namespace and package keep app.justyo.android (decision 3 in docs/FORK_PLAN.md).

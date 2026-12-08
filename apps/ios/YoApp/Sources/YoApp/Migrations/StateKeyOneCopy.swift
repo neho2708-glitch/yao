@@ -1,4 +1,4 @@
-// Remove once no install from before 1.1 is left (neho2708-glitch/yao#20: one State Key copy, the App Group's).
+// Remove once no install from before 1.1 is left (YoAgain/yo#20: one State Key copy, the App Group's).
 // Builds before the App Group kept the state key in the app's own keychain group; moving the state into the group
 // copied the key there and left the app's own copy. From 1.1 the group's is the only one: the app's own copy goes,
 // once, here. The decision is plain Swift (tests/state-key-one-copy.sh runs it on Linux); the keychain's part is
