@@ -175,7 +175,7 @@ fn a_certificate_of_another_trust_root_is_refused() {
         oy_hub::certificate::Signer::from_bytes(&oy_hub::certificate::server_file(&other, 1).unwrap()).unwrap();
     let foreign = signer.issue(&yo_tests::user_id(a.user_id()), 1, &account_key(&a), wall()).unwrap();
     refused_with(&mut a, &mut b, foreign);
-    // A device pinning another root takes no certificate of this hub's: none in date, its Yos go identified.
+    // A device pinning another root takes no certificate of this hub's: none in date, its Yaos go identified.
     a.set_trust_roots(vec![other_public]);
     a.set_sender_certificate_for_tests(None);
     a.maintenance().unwrap();
@@ -195,7 +195,7 @@ fn a_certificate_for_another_identity_is_refused() {
     refused_with(&mut a, &mut b, wrong);
 }
 
-/// A certificate is fetched again before it expires (less than 2 h left), not after: every Yo stays sealed.
+/// A certificate is fetched again before it expires (less than 2 h left), not after: every Yao stays sealed.
 #[test]
 fn the_certificate_is_refreshed_before_it_expires() {
     let hub = TestHub::start();
@@ -212,11 +212,11 @@ fn the_certificate_is_refreshed_before_it_expires() {
     assert_eq!(
         delivered(&ha, b.user_id()).last().unwrap()[0],
         oyip::seal::envelope::SEALED,
-        "the Yo after the refresh"
+        "the Yao after the refresh"
     );
 }
 
-/// Offline for 31 days (its certificate long expired): what goes first (a receipt, a Yo) goes at once, identified;
+/// Offline for 31 days (its certificate long expired): what goes first (a receipt, a Yao) goes at once, identified;
 /// the certificate is fetched after it, and the next goes sealed. What a contact sealed 20 days ago with a certificate good then still
 /// opens (checked at the time the hub took it).
 #[test]
@@ -271,8 +271,8 @@ fn clocks_hours_off_still_seal() {
     assert!(delivered(&hb, a.user_id())[sent_b..].iter().all(|e| e[0] == oyip::seal::envelope::SEALED));
 }
 
-/// The hub answers the certificate request with an error: the Yo goes at once, identified (signed), and B shows it as
-/// its contact's, not as a request; once the hub gives one again, Yos go sealed.
+/// The hub answers the certificate request with an error: the Yao goes at once, identified (signed), and B shows it as
+/// its contact's, not as a request; once the hub gives one again, Yaos go sealed.
 #[test]
 fn without_a_certificate_a_yo_goes_identified() {
     let hub = TestHub::start();
@@ -289,7 +289,7 @@ fn without_a_certificate_a_yo_goes_identified() {
     let to_b = delivered(&ha, b.user_id());
     assert_eq!(to_b.last().unwrap()[0], oyip::VERSION);
     assert!(a.sender_certificate_for_tests().is_none(), "the hub refused it");
-    // A minute on, the hub gives one: the next Yo after it goes sealed.
+    // A minute on, the hub gives one: the next Yao after it goes sealed.
     a.set_clock(clock(61_000));
     a.maintenance().unwrap();
     a.send(b.user_id(), yo_tests::tagged("sealed".into())).unwrap();
@@ -297,7 +297,7 @@ fn without_a_certificate_a_yo_goes_identified() {
     assert_eq!(delivered(&ha, b.user_id()).last().unwrap()[0], oyip::seal::envelope::SEALED);
 }
 
-/// A clock set back after the certificate came does not stretch its day: noticed, the next Yo goes identified, a new
+/// A clock set back after the certificate came does not stretch its day: noticed, the next Yao goes identified, a new
 /// certificate is fetched, the one after goes sealed again.
 #[test]
 fn a_clock_set_back_is_noticed() {

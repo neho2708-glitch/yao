@@ -9,7 +9,7 @@ use serde_json::Value;
 use super::Header;
 
 const MAX_ACTIONS: usize = 4;
-/// One answer to a Yo, and one reminder: no bot writes more than it was written to.
+/// One answer to a Yao, and one reminder: no bot writes more than it was written to.
 const MAX_SENDS: usize = 1;
 /// The largest picture, as `yo send --photo` reads.
 pub const MAX_PICTURE: usize = 512 * 1024;
@@ -128,7 +128,7 @@ pub fn parse(answer: &[u8], asked: &Asked) -> Result<Vec<Action>, &'static str> 
         // A call of nobody has nobody to send to.
         () if asked.kind == "webhook" && !asked.connected && count(Action::sends) > 0 => Err("sent to nobody"),
         () if wait > MAX_WAIT_MS => Err("too long a wait"),
-        // A probe is no Yo: it comes back, or nothing happens.
+        // A probe is no Yao: it comes back, or nothing happens.
         () if asked.kind == "probe" && !matches!(actions[..], [] | [Action::Probe]) => Err("more than the probe"),
         () => Ok(actions),
     }

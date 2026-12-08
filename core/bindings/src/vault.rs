@@ -16,7 +16,7 @@ static VAULT_SCOPE: Mutex<Option<VaultScope>> = Mutex::new(None);
 /// A test network's build (`allow_vault_remake`): a vault the hub no longer has is made again. Release builds: never.
 static VAULT_REMAKE: AtomicBool = AtomicBool::new(false);
 
-/// Pins the network (the hub's host the app pins its keys for, e.g. `hub.justyo.app`) and the app (`yo`) an account
+/// Pins the network (the hub's host the app pins its keys for, e.g. `hub.yao.example`) and the app (`yo`) an account
 /// identity is bound to: an identity bound for another network or app is none here. Call at start, before any client
 /// is made or restored (with `use_hub`). `Protocol`: a name not of `a-z`, `0-9`, `.`, `-` (at most 63).
 #[uniffi::export]
@@ -48,7 +48,7 @@ pub(crate) fn pin_vault(client: &mut Client) {
 /// What the migration did (`YoClient::migrate_to_vault`).
 #[derive(Debug, uniffi::Enum)]
 pub enum YoMigrated {
-    /// The hub keeps no vaults for Yo: nothing changed; asked again at the next start.
+    /// The hub keeps no vaults for Yao: nothing changed; asked again at the next start.
     NotOffered,
     /// This device made the vault: save the keychain door's secret, then `keychain_door_saved`; handed out again at
     /// each start until then. In the dry run into an item of its own beside the one of before (kept as it is); once
@@ -109,7 +109,7 @@ fn door_of(door: YoDoorSecret) -> Result<DoorSecret, YoError> {
     })
 }
 
-/// Whether the hub keeps vaults for Yo (`/.well-known/yo-hub` names `vault`): only then does the app migrate or show
+/// Whether the hub keeps vaults for Yao (`/.well-known/yo-hub` names `vault`): only then does the app migrate or show
 /// doors. The direct transport (discovery never goes through OHTTP).
 #[uniffi::export]
 pub fn vault_offered(transport: Arc<dyn HttpTransport>) -> Result<bool, YoError> {

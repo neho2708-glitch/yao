@@ -18,7 +18,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-UA = {"User-Agent": "yo-watch-pins (github.com/YoAgain/yo)"}
+UA = {"User-Agent": "yo-watch-pins (github.com/neho2708-glitch/yao)"}
 OY = "https://github.com/chriopter/Oy"
 SEMVER_TAG = re.compile(r"v(\d+)\.(\d+)\.(\d+)")
 
@@ -49,7 +49,7 @@ def head(url, branch="main"):
 
 
 def oy_libsignal():
-    """libsignal follows Oy: the tag Oy's newest release builds with, so Yo links one libsignal."""
+    """libsignal follows Oy: the tag Oy's newest release builds with, so Yao links one libsignal."""
     toml = get(f"https://raw.githubusercontent.com/chriopter/Oy/{newest_tag(OY)}/Cargo.toml")
     return re.search(r'git = "https://github.com/signalapp/libsignal", tag = "(v[0-9.]+)"', toml).group(1)
 

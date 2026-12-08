@@ -137,7 +137,7 @@ pub fn someone(hub: &TestHub) -> Client {
     register(Http::new(hub.url()), &username(random_u64() % 1_000_000_000), None)
 }
 
-/// Yos from anyone until `quiet` passes without one: who sent each.
+/// Yaos from anyone until `quiet` passes without one: who sent each.
 pub fn yos_until_quiet(client: &mut Client, quiet: Duration) -> Vec<String> {
     let mut from = Vec::new();
     let mut last = Instant::now();
@@ -153,7 +153,7 @@ pub fn yos_until_quiet(client: &mut Client, quiet: Duration) -> Vec<String> {
     from
 }
 
-/// Yos and pictures from anyone until `quiet` passes without one: how many Yos, and the pictures, opened.
+/// Yaos and pictures from anyone until `quiet` passes without one: how many Yaos, and the pictures, opened.
 pub fn answers_until_quiet(client: &mut Client, quiet: Duration) -> (usize, Vec<Vec<u8>>) {
     let (mut yos, mut pictures) = (0, Vec::<Media>::new());
     let mut last = Instant::now();
@@ -222,14 +222,14 @@ pub fn echoed(
     }
 }
 
-/// Who sent the first Yo, waited for however long a loaded machine takes, then until it is quiet.
+/// Who sent the first Yao, waited for however long a loaded machine takes, then until it is quiet.
 pub fn first_yo(client: &mut Client) -> String {
     let start = Instant::now();
     loop {
         if let Some(from) = yos_until_quiet(client, Duration::from_millis(500)).into_iter().next() {
             return from;
         }
-        assert!(start.elapsed() < Duration::from_secs(60), "no Yo came");
+        assert!(start.elapsed() < Duration::from_secs(60), "no Yao came");
     }
 }
 

@@ -76,7 +76,7 @@ struct RoundTripTitle: View {
       }
     }
     .buttonStyle(.plain)
-    .accessibilityLabel(probe.showResult ? tr("%@, Yo to Yo roundtrip: %@", name, probe.value) : tr("%@, test Yo to Yo roundtrip", name))
+    .accessibilityLabel(probe.showResult ? tr("%@, Yao to Yao roundtrip: %@", name, probe.value) : tr("%@, test Yao to Yao roundtrip", name))
   }
 }
 

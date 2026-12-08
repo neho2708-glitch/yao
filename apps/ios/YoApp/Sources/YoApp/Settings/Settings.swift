@@ -5,8 +5,8 @@ import YoCore
 
 /// The iPhone's own appearance, whatever the list forces. SwiftUI applies the list's `.preferredColorScheme(.dark)` as
 /// a trait override on the window scene, so the scene, its windows and every sheet see dark; only the screen carries
-/// the iPhone's style, and a screen reports no trait changes. It is read again whenever Yo becomes active (Control
-/// Center and Settings, where it is switched, both take Yo out of active). A value read once in a sheet's content was
+/// the iPhone's style, and a screen reports no trait changes. It is read again whenever Yao becomes active (Control
+/// Center and Settings, where it is switched, both take Yao out of active). A value read once in a sheet's content was
 /// kept until the list happened to redraw, so a sheet open across a switch kept the old appearance.
 @MainActor @Observable final class SystemAppearance {
   static let shared = SystemAppearance()
@@ -68,7 +68,7 @@ struct ChevronRow<Trailing: View, Label: View>: View {
 }
 
 enum SettingKey {
-  /// The bars' sides swapped: "Yo!!" at the left end, the photo sign and the undo ring at the right.
+  /// The bars' sides swapped: "Yao!!" at the left end, the photo sign and the undo ring at the right.
   static let leftHanded = "settings.leftHanded"
 }
 
@@ -187,14 +187,14 @@ struct SettingsView: View {
       // It fits at its height, so it never scrolls: always shown from its top (with Dynamic Type's largest sizes,
       // where it cannot fit, it scrolls again).
       .scrollDisabled(!typeSize.isAccessibilitySize)
-      // The title "Yodentity" and no close button: the system's grabber pulls the sheet down and away. The bar stays
+      // The title "Yaodentity" and no close button: the system's grabber pulls the sheet down and away. The bar stays
       // (see-through), so a push or pop never changes its height and the pushed page's bar does not jump in (hidden
       // on the root, the pushed page's back button and title dropped into place after the push).
       .toolbar(.visible, for: .navigationBar)
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         // The root's own title, in a bar laid out as a pushed page's, so a push or pop never moves it.
-        ToolbarItem(placement: .principal) { Text(verbatim: "Yodentity").font(.headline) }
+        ToolbarItem(placement: .principal) { Text(verbatim: "Yaodentity").font(.headline) }
       }
       .toolbarBackground(.hidden, for: .navigationBar)
       .scrollEdgeEffectHidden(!typeSize.isAccessibilitySize, for: .top)

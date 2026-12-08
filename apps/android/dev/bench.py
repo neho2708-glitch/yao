@@ -3,17 +3,17 @@
 
   dev/bench.py --cli DIR --peer NAME --me NAME [--runs N] [--trace] > result.json
 
-What it measures, on the USB phone with the QA package (`-PyoDeviceSoak=true`, `app.justyo.android.dev.soak`) signed in
+What it measures, on the USB phone with the QA package (`-PyoDeviceSoak=true`, `io.github.neho2708glitch.yao.dev.soak`) signed in
 as `--me`, and a CLI account in `--cli DIR` (a `yo` state directory, `yo` on PATH or YO_BIN) that is `--me`'s friend:
 
   cold_start_ms     am start -W after force-stop (TotalTime), N runs
-  receive_ms        the peer's Yo (its sent_at) to the phone's sync answer, the bar's arrival and the next frame
+  receive_ms        the peer's Yao (its sent_at) to the phone's sync answer, the bar's arrival and the next frame
   send_ms           a tap on the top bar to the core's send start/end, the "Sent" frame, the peer's receipt
-  frames            main-thread frames over the 8.3 ms budget (120 Hz) while Yos come and go (Perfetto, --trace)
+  frames            main-thread frames over the 8.3 ms budget (120 Hz) while Yaos come and go (Perfetto, --trace)
   gfxinfo           the system's own janky-frame count over the same scenario
 
 The app logs latency marks (logcat tag YoLat) only when launched with `--ez yo_perf true` (Lat.kt). The peer's bar
-must be the top bar: each round starts with a Yo from the peer, which puts it there. Phone and host clocks are
+must be the top bar: each round starts with a Yao from the peer, which puts it there. Phone and host clocks are
 matched by the round trip of `echo $EPOCHREALTIME`. Frames need the Python `perfetto` package (trace processor).
 """
 
@@ -27,7 +27,7 @@ import sys
 import threading
 import time
 
-PACKAGE = "app.justyo.android.dev.soak"
+PACKAGE = "io.github.neho2708glitch.yao.dev.soak"
 ACTIVITY = f"{PACKAGE}/app.justyo.android.DefaultIcon"
 
 

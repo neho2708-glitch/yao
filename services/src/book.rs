@@ -1,4 +1,4 @@
-//! The book: one table of all bot traffic, written by the executors alone. A row per Yo received or sent, with its
+//! The book: one table of all bot traffic, written by the executors alone. A row per Yao received or sent, with its
 //! time; who it was only on one with a reminder, for a service that remembers users, or of a connected user. And
 //! who connected what: a second table, of hashes.
 
@@ -103,7 +103,7 @@ pub enum Request {
     Over,
 }
 
-/// A Yo of a connected user.
+/// A Yao of a connected user.
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 pub struct Kept {
     pub id: String,
@@ -188,12 +188,12 @@ impl Book {
         self.db.lock().unwrap_or_else(std::sync::PoisonError::into_inner)
     }
 
-    /// A Yo that came: its row.
+    /// A Yao that came: its row.
     pub fn received(&self, now: i64) -> rusqlite::Result<i64> {
         self.row("received", now)
     }
 
-    /// A Yo that went.
+    /// A Yao that went.
     pub fn sent(&self, now: i64) -> rusqlite::Result<i64> {
         self.row("sent", now)
     }
@@ -204,7 +204,7 @@ impl Book {
         Ok(db.last_insert_rowid())
     }
 
-    /// A Yo that came is a connected user's: it is kept with them.
+    /// A Yao that came is a connected user's: it is kept with them.
     pub fn keep(&self, row: i64, user: &str, kind: &str) -> rusqlite::Result<()> {
         if let Some(socket) = &self.mesh {
             let _ = row;
@@ -390,7 +390,7 @@ impl Book {
         )
     }
 
-    /// A reminder of `user`, on the row of the Yo that asked for it, instead of one that waits.
+    /// A reminder of `user`, on the row of the Yao that asked for it, instead of one that waits.
     pub fn remind(&self, row: i64, user: &str, due: i64) -> rusqlite::Result<()> {
         if let Some(socket) = &self.mesh {
             let _ = row;
@@ -512,7 +512,7 @@ impl Book {
     }
 }
 
-/// The waiting reminder of a user is none any more: its row a plain Yo again.
+/// The waiting reminder of a user is none any more: its row a plain Yao again.
 fn unremind(db: &Connection, bot: &str, user: &str) -> rusqlite::Result<()> {
     db.execute(
         "UPDATE services_yos SET user = iif(kind IS NULL, NULL, user), cron_due = NULL
@@ -897,7 +897,7 @@ mod tests {
         let book = book();
         let row = book.received(10).unwrap();
         book.remind(row, "a", 100).unwrap();
-        assert_eq!(count(&book, "1"), 1, "on the Yo's own row");
+        assert_eq!(count(&book, "1"), 1, "on the Yao's own row");
         assert!(book.remembers("a", 50).unwrap() && !book.remembers("b", 50).unwrap());
         assert_eq!(book.due(99).unwrap(), []);
         assert_eq!(book.due(100).unwrap(), [Reminder { id: row, user: "a".into(), occurrence: None }]);
@@ -919,7 +919,7 @@ mod tests {
         book.remind(second, "a", 60).unwrap();
         book.remind(other, "b", 70).unwrap();
         assert!(!book.waits(first).unwrap() && book.waits(second).unwrap());
-        assert_eq!(count(&book, "cron_due IS NOT NULL"), 2, "the first is a plain Yo again");
+        assert_eq!(count(&book, "cron_due IS NOT NULL"), 2, "the first is a plain Yao again");
         book.forget("a").unwrap();
         assert_eq!(count(&book, "user = 'a' OR cron_due = 60"), 0);
         assert_eq!(book.due(80).unwrap().len(), 1);

@@ -68,7 +68,7 @@ enum Verification {
     resume(accounts: accounts, inbox: inbox, friends: friends, outbox: outbox)
   }
 
-  /// Yos to them go again (unverified until the safety numbers are compared again).
+  /// Yaos to them go again (unverified until the safety numbers are compared again).
   static func confirm(
     _ user: String, accounts: AccountStore, inbox: Inbox, friends: Friends, outbox: MediaOutbox
   ) async throws {
@@ -220,7 +220,7 @@ struct EncryptionTally: Equatable {
   @MainActor static func load(_ accounts: AccountStore, _ friends: Friends) async -> EncryptionTally? {
     guard let states = await ContactState.loadAll(accounts, friends) else { return nil }
     let contacts = friends.contacts.filter { !$0.blocked }
-    // No Yo exchanged yet means no session to check: counts as fine.
+    // No Yao exchanged yet means no session to check: counts as fine.
     let good = contacts.filter { friend in
       let state = friend.user.flatMap { states[$0] } ?? ContactState()
       let check = state.overall(friend)
@@ -358,7 +358,7 @@ private struct ContactDetail: View {
     if friend.gone || state.contact?.gone == true {
       StatusRow(title: tr("Account"), value: tr("Deleted"), check: .problem)
     } else if state.contact?.outdated == true {
-      StatusRow(title: "Yo", value: tr("Needs Update"), check: .waiting)
+      StatusRow(title: "Yao", value: tr("Needs Update"), check: .waiting)
     }
     if state.contact?.unconfirmed == true {
       StatusRow(title: tr("Key"), value: tr("Changed"), check: .problem)
@@ -485,7 +485,7 @@ private struct ContactTechnicalDetails: View {
             UINotificationFeedbackGenerator().notificationOccurred(.success)
           }
         if !state.sessions.isEmpty {
-          StatusRow(title: tr("Sealed Yos"), value: "", check: .ok)
+          StatusRow(title: tr("Sealed Yaos"), value: "", check: .ok)
           StatusRow(title: tr("Devices"), value: "\(state.sessions.count)", check: state.sessionsCheck)
         }
       }

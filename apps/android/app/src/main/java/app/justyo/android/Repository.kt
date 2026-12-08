@@ -180,7 +180,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
 
     private val accountTurn = Mutex()
     private val sending = mutableMapOf<String, Mutex>()
-    /** Yos that did not go, by target (`unsent-yos`): the bar says "Not Sent · Tap to Retry" until a tap sent them. */
+    /** Yaos that did not go, by target (`unsent-yos`): the bar says "Not Sent · Tap to Retry" until a tap sent them. */
     private val unsentYos = mutableMapOf<String, Int>()
     /** Targets with media that did not go (`MediaQueue.unsent`), under the same lock. */
     private val mediaUnsent = mutableSetOf<String>()
@@ -191,7 +191,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
     private var displayedOrder=emptyList<String>()
     private fun now() = android.os.SystemClock.elapsedRealtime().toULong()
     /**
-     * A row's clock runs while the row is seen, and it shows only in a fade (a received Yo). For a
+     * A row's clock runs while the row is seen, and it shows only in a fade (a received Yao). For a
      * row without one, scrolling it in or out of view changes nothing on screen: it keeps its old value, so the state
      * stays equal and neither the list nor the widget recomposes on every scroll.
      */
@@ -249,13 +249,13 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
     private val seen = LinkedHashSet<String>()
     private val removedUsers = mutableSetOf<String>()
     @Volatile private var foreground = false
-    /** Yo in front, taking touches (resumed): a Yo arriving now is seen on its bar, not notified. Leaving pauses at
-     *  once, but the stop that ends `foreground` comes only after the switch's animation (up to 2 s measured): a Yo
+    /** Yao in front, taking touches (resumed): a Yao arriving now is seen on its bar, not notified. Leaving pauses at
+     *  once, but the stop that ends `foreground` comes only after the switch's animation (up to 2 s measured): a Yao
      *  meanwhile went to the bar of an app no longer on screen, without a notification. */
     @Volatile private var inFront = false
     fun resumed(on: Boolean) {
         inFront = on
-        // A notification posted while Yo stood paused (a system dialog over it, a split screen) is seen on its bar.
+        // A notification posted while Yao stood paused (a system dialog over it, a split screen) is seen on its bar.
         if (on) {
             val shown = notifications.threads()
             notifications.clear()
@@ -277,7 +277,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
             state.value.friends.firstOrNull { it.target == target }?.let {
                 // As a photo or video: sent while the camera is open, the bar keeps saying so until it closes (core).
                 // A request past the hub's bucket (spec 3.3) is not sent yet: it waits by itself, at once with
-                // their yes, and the bar says "Waiting to Send", as for a Yo.
+                // their yes, and the bar says "Waiting to Send", as for a Yao.
                 if (last && it.user?.let { user -> client?.requestHeld(user) } == true) {
                     listFriends()
                     present { time -> notice(time, it.key, copy(ProductText.WAITING_TO_SEND), false) }
@@ -427,7 +427,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
     }
 
     /**
-     * Signs the kept sign-in of `migrate` in; it is removed only once the hub answered. Not reachable: kept, "Yo is
+     * Signs the kept sign-in of `migrate` in; it is removed only once the hub answered. Not reachable: kept, "Yao is
      * updating…", tried again in the foreground. True while there was one.
      */
     private suspend fun finishMigration(): Boolean {
@@ -452,7 +452,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
     }
 
     /**
-     * "Yo is updating…" tried again by itself while the app is in the foreground, 2 s … 60 s apart, until it is done:
+     * "Yao is updating…" tried again by itself while the app is in the foreground, 2 s … 60 s apart, until it is done:
      * offline or a busy hub at the first start never leaves the spinner standing.
      */
     private fun keepResuming() {
@@ -498,7 +498,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         scope.launch(Dispatchers.IO) { Attestation.check(context, c) }
     }
     /** Orders the saves of the UI vault by themselves, apart from `changes`: a save (~15-30 ms, encrypted) after a send
-     *  held an arriving Yo off its bar. Each writes the newest state when its turn comes. */
+     *  held an arriving Yao off its bar. Each writes the newest state when its turn comes. */
     private val saving = Mutex()
     private suspend fun persist() = saving.withLock {
         val s = state.value
@@ -968,9 +968,9 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
             recoverySaved = it.recoverySaved || answer == null && !removePasskey) }; changes.withLock { persist() }
         syncItem()
     }
-    /** While Yo is in front, Wi-Fi stays out of power save: an idle phone's radio otherwise sleeps between beacons
-     *  and a Yo's packets wait at the access point (measured up to 400 ms on the A34). Android ends it by itself
-     *  when the screen goes off or Yo leaves the foreground. */
+    /** While Yao is in front, Wi-Fi stays out of power save: an idle phone's radio otherwise sleeps between beacons
+     *  and a Yao's packets wait at the access point (measured up to 400 ms on the A34). Android ends it by itself
+     *  when the screen goes off or Yao leaves the foreground. */
     private val lowLatency = runCatching {
         context.getSystemService(android.net.wifi.WifiManager::class.java)
             .createWifiLock(android.net.wifi.WifiManager.WIFI_MODE_FULL_LOW_LATENCY, "yo:foreground")
@@ -1078,7 +1078,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
     }
 
     suspend fun syncPush() {
-        // The listener fetches for Yo in front. Leaving, it is stopped before it may have taken in what it fetched
+        // The listener fetches for Yao in front. Leaving, it is stopped before it may have taken in what it fetched
         // (kept by the core, `savedEvents`): this pass takes it in.
         if (inFront && listening?.isActive == true) return
         // Woken by a push: a pooled connection may have died while the process was frozen or the phone slept, and a
@@ -1097,7 +1097,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         // As Signal's "you may have new messages": gone once the inbox came through.
         notifications.clear(FALLBACK)
         // What the pass leaves (the hub's ack, receipts) goes now, after the notification: left for the next push, the
-        // next Yo's fetch waited for it (an ack and a receipt, ~350 ms on the A34).
+        // next Yao's fetch waited for it (an ack and a receipt, ~350 ms on the A34).
         try {
             syncing.withLock {
                 val c = client ?: return@withLock
@@ -1132,7 +1132,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         sendNow(friend, c)
     }
 
-    /** A notification's "Mark as read" or "Yo Back" dealt with `thread` here: tell this account's other devices. */
+    /** A notification's "Mark as read" or "Yao Back" dealt with `thread` here: tell this account's other devices. */
     suspend fun markSeenFromNotification(thread: String, account: String?) = withContext(Dispatchers.IO) {
         val c = client ?: return@withContext
         if (c.userId() != account) return@withContext
@@ -1141,8 +1141,8 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
 
     fun widgetAccount() = client?.userId()
 
-    /** A name typed in: added at the bottom once the hub said who it is, then sent a Yo (the first goes as a request,
-     *  as "Add & Yo"): "Sent Yo" where the bar stands, then it rises (`yo_ui::list`). YoGPT at sign-up: no Yo. */
+    /** A name typed in: added at the bottom once the hub said who it is, then sent a Yao (the first goes as a request,
+     *  as "Add & Yao"): "Sent Yao" where the bar stands, then it rises (`yo_ui::list`). YoGPT at sign-up: no Yao. */
     suspend fun add(typed: String, yo: Boolean = true) {
         val c = client ?: return
         val name = usernameCanonical(typed)
@@ -1155,7 +1155,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         val known = known(found.username ?: name, found.user)
         if (known != null) { showSent(known, copy(ProductText.ALREADY_ADDED)); return }
         addFriend(c, found.username ?: name, found.user, found.bot)
-        // Its Yo goes on its own, the field free meanwhile; a failure says so on the bar, as any tap's.
+        // Its Yao goes on its own, the field free meanwhile; a failure says so on the bar, as any tap's.
         if (yo) known(found.username ?: name, found.user)?.let { friend -> command { send(friend) } }
     }
     private fun known(spelled: String, user: String?) = state.value.friends.firstOrNull { it.group == null && !it.gone &&
@@ -1172,7 +1172,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         store(c)
     }
     /**
-     * Once per install: the invite Google Play kept for it (installed from justyo.co/NAME's Play link) becomes the
+     * Once per install: the invite Google Play kept for it (installed from yao.example/NAME's Play link) becomes the
      * pending invite, offered after sign-up as an opened link is. Asked again only after a passing failure.
      */
     private fun readInstallReferrer() =
@@ -1182,9 +1182,9 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
     suspend fun invite(name: String) {
         mutable.update { it.copy(pendingInvite = name) }; changes.withLock { persist() }; consumeInvite()
     }
-    /** An invite link's or scanned code's name: asked of the hub, then a dialog asks to add it and send a Yo (only a
-     *  Yo, for one already on the list). Never added unverified: while the hub does not answer it stays pending for the
-     *  next start or connection. A name not on Yo says so once and never comes back (where it failed the start:
+    /** An invite link's or scanned code's name: asked of the hub, then a dialog asks to add it and send a Yao (only a
+     *  Yao, for one already on the list). Never added unverified: while the hub does not answer it stays pending for the
+     *  next start or connection. A name not on Yao says so once and never comes back (where it failed the start:
      *  "Can't Open Your Account"). */
     private suspend fun consumeInvite() {
         val c = client ?: return
@@ -1206,7 +1206,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         val known = known(spelled, found.user)
         mutable.update { it.copy(invitation = Invitation(known?.name ?: spelled, found.user, known != null)) }
     }
-    /** "Add & Yo" (or "Yo"): the friend added as `add` puts it, then one Yo as a tap on its bar sends (and lifts it). */
+    /** "Add & Yao" (or "Yao"): the friend added as `add` puts it, then one Yao as a tap on its bar sends (and lifts it). */
     suspend fun acceptInvite(invitation: Invitation) {
         mutable.update { it.copy(invitation = null) }
         val c = client ?: return
@@ -1216,8 +1216,8 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
     fun askToConnect(request: ConnectRequest?) { mutable.update { it.copy(connecting = request) } }
     /** The connect link opened last, while its service is looked up: an older lookup's answer counts no more. */
     @Volatile private var opening: ConnectRequest? = null
-    /** A connect link: once the account is loaded, the hub is asked first whether its service is on Yo. None there is
-     *  "Not on Yo" at once, no question; a hub that does not answer asks as before. */
+    /** A connect link: once the account is loaded, the hub is asked first whether its service is on Yao. None there is
+     *  "Not on Yao" at once, no question; a hub that does not answer asks as before. */
     suspend fun openConnect(request: ConnectRequest) {
         opening = request
         state.first { !it.loading }
@@ -1279,7 +1279,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
                 showSent(friend, copy(reason ?: ProductText.NOT_SENT))
                 if (e is YoException.Replaced) throw e
                 if (e is YoException.GroupEmpty) { mutable.update { it.copy(emptyGroup = friend) }; return@withLock }
-                // A reason of its own is the bar's clear end; any other Yo is kept for the bar's tap ("Not Sent · Tap
+                // A reason of its own is the bar's clear end; any other Yao is kept for the bar's tap ("Not Sent · Tap
                 // to Retry"), never dropped. The banner says why.
                 if (reason == null) keepUnsent(friend.target, 1)
                 Problems.report(Problems.problemOf(e).let { if (it == ProductProblem.FAILED) ProductProblem.NOT_SENT else it }, ::retryNow)
@@ -1289,7 +1289,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
     }
     /** The banner tapped: its problem's own retry, else everything that waits goes again now, not after its backoff. */
     fun bannerTapped() { if (!Problems.retry()) retryNow() }
-    /** What waits goes again now: the core's outbox, every bar's unsent Yos and media. */
+    /** What waits goes again now: the core's outbox, every bar's unsent Yaos and media. */
     fun retryNow() {
         val c = client ?: return
         retrying?.cancel(); retrying = null
@@ -1297,7 +1297,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         val targets = synchronized(unsentYos) { unsentYos.keys.toList() }
         command { targets.forEach { target -> retryYos(target) }; media.retry() }
     }
-    /** A tap on a bar that says "Not Sent · Tap to Retry": what waits for it goes now, no new Yo. */
+    /** A tap on a bar that says "Not Sent · Tap to Retry": what waits for it goes now, no new Yao. */
     fun retryBar(friend: Friend) = command { retryYos(friend.target); media.retry(friend.target) }
     private suspend fun retryYos(target: String) {
         val c = client ?: return
@@ -1312,14 +1312,14 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
     }
     private fun saveUnsent() {
         val kept = synchronized(unsentYos) { JSONObject(unsentYos.toMap()).toString() }
-        try { vault.write("unsent-yos", kept.toByteArray()) } catch (e: Exception) { android.util.Log.w("Yo", "unsent not saved: ${e::class.simpleName}") }
+        try { vault.write("unsent-yos", kept.toByteArray()) } catch (e: Exception) { android.util.Log.w("Yao", "unsent not saved: ${e::class.simpleName}") }
     }
     private fun loadUnsent() {
         val kept = vault.read("unsent-yos")?.let { JSONObject(String(it)) } ?: return
         synchronized(unsentYos) { kept.keys().forEach { unsentYos[it] = kept.getInt(it) } }
         kept.keys().forEach(::markUnsent)
     }
-    /** The bar of `target` says "Not Sent · Tap to Retry" while a Yo or media for it waits after a failed try. */
+    /** The bar of `target` says "Not Sent · Tap to Retry" while a Yao or media for it waits after a failed try. */
     private fun markUnsent(target: String) {
         val friend = state.value.friends.firstOrNull { it.target == target } ?: return
         val on = synchronized(unsentYos) { (unsentYos[target] ?: 0) > 0 || target in mediaUnsent }
@@ -1339,7 +1339,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
             }
         }
     }
-    /** A send's end on the bar: `sent` (Yo) or a failure's words from the core. */
+    /** A send's end on the bar: `sent` (Yao) or a failure's words from the core. */
     fun showSent(friend: Friend, failure: String? = null, kind: ListKind = ListKind.YO) {
         listFriends()
         present { time -> if (failure == null) sendFinished(time, friend.key, kind) else sendFailed(time, friend.key, failure) }
@@ -1351,7 +1351,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
             lastReceived=if(sent) s.lastReceived else s.lastReceived+(friend.key to time)) }
     }
     private val notifications = YoNotifications(context)
-    /** A Yo shown on a bar while Yo is in front: the list plays its haptic (one per frame at most, as iOS). */
+    /** A Yao shown on a bar while Yao is in front: the list plays its haptic (one per frame at most, as iOS). */
     val arrivals = kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1,
         onBufferOverflow = kotlinx.coroutines.channels.BufferOverflow.DROP_OLDEST)
     private fun arrival(friend: Friend, user: String?, kind: MessageKind, token: String) {
@@ -1394,7 +1394,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         }
         mutable.update { it.copy(friends = friends, requestsOpen = c.requestsOpen()) }; listFriends(); persist()
     }
-    /** `shown`: runs once the Yos are on their bars (and before the list's refresh), also when nothing arrived. */
+    /** `shown`: runs once the Yaos are on their bars (and before the list's refresh), also when nothing arrived. */
     suspend fun absorb(events: List<YoEvent>, source: YoClient? = client, shown: (() -> Unit)? = null) {
         if (events.isEmpty() || source == null || source !== client) { shown?.invoke(); return }
         val c = source
@@ -1407,7 +1407,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
                 is YoEvent.Sent -> removedUsers.remove(event.user)
                 else -> Unit
             }
-            // A Yo from someone already on the list shows at once; the list's refresh (core lists, the encrypted
+            // A Yao from someone already on the list shows at once; the list's refresh (core lists, the encrypted
             // save) comes after it, not before (it cost 30-60 ms of every arrival).
             if (events.any { it is YoEvent.Message || it is YoEvent.GroupMessage }) {
                 val contacts = c.contacts().associateBy { it.user }
@@ -1472,7 +1472,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         return true
     }
 
-    /** A message event's Yo on its bar (once: `seen`), its media expected, a notification in the background. */
+    /** A message event's Yao on its bar (once: `seen`), its media expected, a notification in the background. */
     private suspend fun arrive(event: YoEvent, profiles: Map<String, String>, contacts: Map<String, YoContact>) {
         val user = when (event) { is YoEvent.Message -> event.user; is YoEvent.GroupMessage -> event.user; else -> return }
         val group = (event as? YoEvent.GroupMessage)?.group
@@ -1509,7 +1509,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         if(audio.ringerMode == android.media.AudioManager.RINGER_MODE_NORMAL)
             audio.playSoundEffect(android.media.AudioManager.FX_KEY_CLICK)
     }
-    /** The Yo sound, loaded once: a MediaPlayer made per arrival prepared on the main thread (~30-40 ms on the A34),
+    /** The Yao sound, loaded once: a MediaPlayer made per arrival prepared on the main thread (~30-40 ms on the A34),
      *  exactly while the bar flashed. SoundPool plays from memory, from any thread, at most the core's limit at once. */
     private val sounds by lazy {
         val pool = android.media.SoundPool.Builder().setMaxStreams(productSoundLimit().toInt().coerceAtLeast(1))
@@ -1542,7 +1542,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         val c = client ?: return
         val made = c.createGroup(utf8Limit(name.trim(), 32), members.take(19))
         absorb(made.events, c); if (c !== client) return; refresh()
-        // Its first Yo goes to the members: "Sent Yo", then the bar rises. Made empty: no Yo, it waits at the bottom.
+        // Its first Yao goes to the members: "Sent Yao", then the bar rises. Made empty: no Yao, it waits at the bottom.
         if (members.isNotEmpty()) state.value.friends.firstOrNull { it.group == made.id }?.let { bar -> command { send(bar) } }
         val names=members.mapNotNull { id -> state.value.friends.firstOrNull { it.user==id }?.name }
         val shown=if(names.size>4) names.take(3) else names
@@ -1584,7 +1584,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         mutable.update { it.copy(supportUnread = false) }
     }
     private val supportRevision = java.util.concurrent.atomic.AtomicLong()
-    /** Whether the Yo team answered since the chat was last read (iOS `refreshSupport`); offline keeps the last answer. */
+    /** Whether the Yao team answered since the chat was last read (iOS `refreshSupport`); offline keeps the last answer. */
     fun refreshSupport() = scope.launch(Dispatchers.IO) {
         val revision = supportRevision.get()
         val unread = try { (supportThread()?.unread ?: 0u) > 0u } catch (e: CancellationException) { throw e } catch (_: Exception) { return@launch }
@@ -1636,7 +1636,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         changes.withLock { persist() }
         client?.let(::store)
     }
-    /** Account Backup (iOS AccountSyncRow): when Yo's server last held all of it (ms), null while a change waits to go
+    /** Account Backup (iOS AccountSyncRow): when Yao's server last held all of it (ms), null while a change waits to go
      *  up; throws while there is no account or it can't be read. */
     fun backupSavedAt(): Long? = (client ?: error("signed out")).storageSavedAt()?.toLong()
     /** Backs the account up now; false if that failed. */
@@ -1689,7 +1689,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
         present { time ->
             state.value.friends.forEach { friend -> mediaChanged(time,friend.key,
                 received.filter { it.target == friend.target }.map { if(it.video) ListKind.VIDEO else ListKind.PHOTO })
-                // Kept from before a restart, no Yo told the list who sent it: the newest one's sender (a known one stays).
+                // Kept from before a restart, no Yao told the list who sent it: the newest one's sender (a known one stays).
                 if (friend.group != null) MediaQueue.newestSender(received, friend.target)?.let { mediaSender(time, friend.key, it) }
             }
             tick(time)
@@ -1708,7 +1708,7 @@ class Repository(private val context: Context, ownerScope: CoroutineScope) {
     }
     fun keyChangeSeen() { mutable.update { it.copy(keyChanged = null) } }
     companion object {
-        /** The thread of "You may have received a Yo", shown when a push's inbox sync failed. */
+        /** The thread of "You may have received a Yao", shown when a push's inbox sync failed. */
         const val FALLBACK = "yo-fallback"
         /** Set once Google Play's answer about this install's referrer was final (`readInstallReferrer`). */
         const val REFERRER_READ = "install-referrer-read"
@@ -1744,6 +1744,6 @@ fun friendlyError(context: Context,error: Exception): String = when (error) {
     }
     is YoException.State, is YoException.Closed -> context.getString(R.string.account_unavailable)
     // The core's own words (a save "Busy", an internal step) are for the error log, never the screen.
-    is YoException -> { android.util.Log.w("Yo", "core error: ${error::class.simpleName}"); context.getString(R.string.generic_failure) }
+    is YoException -> { android.util.Log.w("Yao", "core error: ${error::class.simpleName}"); context.getString(R.string.generic_failure) }
     else -> error.message?.takeIf { it.isNotBlank() } ?: context.getString(R.string.generic_failure)
 }

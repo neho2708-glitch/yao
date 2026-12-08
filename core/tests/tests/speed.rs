@@ -1,4 +1,4 @@
-//! How fast a Yo goes: from the sender's tap (the app layer's `send_yo`, with the inbox's long wait running as in the
+//! How fast a Yao goes: from the sender's tap (the app layer's `send_yo`, with the inbox's long wait running as in the
 //! app) to the hub's push request, from the hub to the receiver's events (the app's long wait, the notification
 //! service), and what the notification service does for one push (requests, time). Prints its numbers; the bounds
 //! are loose (a shared CI machine), the numbers are what the tests/README table shows.
@@ -82,7 +82,7 @@ fn hub() -> TestHub {
         key_pem: include_str!("../fixtures/test-apns.p8").into(),
         key_id: "KEYID12345".into(),
         team_id: "TEAMID1234".into(),
-        topic: "co.justyo.app".into(),
+        topic: "io.github.neho2708glitch.yao.test".into(),
     });
     TestHub::start_with(config, "127.0.0.1:0")
 }
@@ -137,7 +137,7 @@ fn percentiles(mut values: Vec<f64>) -> String {
     format!("p50 {:.1} ms, p90 {:.1} ms, max {:.1} ms", at(0.5), at(0.9), at(1.0))
 }
 
-/// The time from `send_yo` to the push request at the hub, one Yo at a time and ten a second, while the sender's app
+/// The time from `send_yo` to the push request at the hub, one Yao at a time and ten a second, while the sender's app
 /// waits at its inbox as the list does.
 #[test]
 fn a_yo_is_pushed_within_milliseconds_of_its_send() {
@@ -239,7 +239,7 @@ fn the_notification_service_reads_a_push_in_few_requests() {
     assert!(requests.len() <= 3, "{requests:?}");
 }
 
-/// The time from the hub storing a Yo (the sender's delivery answered, on the same machine) to the receiver's events:
+/// The time from the hub storing a Yao (the sender's delivery answered, on the same machine) to the receiver's events:
 /// in the app (its long wait, as `Inbox.listen`, each batch acknowledged as stored) and in the notification service
 /// (the state opened as a guest, the inbox read once), without and with 40 ms of round trip for the receiver.
 #[test]

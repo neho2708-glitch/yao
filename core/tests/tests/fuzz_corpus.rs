@@ -1,5 +1,5 @@
-//! Writes the seeds of Yo's fuzzers (core_receive, wire_content): a device's state before anyone wrote to it, and
-//! the payloads of what arrives (a session's first message, a profile, Yos), framed as the core_receive target reads
+//! Writes the seeds of Yao's fuzzers (core_receive, wire_content): a device's state before anyone wrote to it, and
+//! the payloads of what arrives (a session's first message, a profile, Yaos), framed as the core_receive target reads
 //! them. Run when the formats change:
 //!   dev/cargo test -p yo-tests --test e2e fuzz_corpus -- --ignored
 
@@ -98,7 +98,7 @@ fn write_fuzz_corpus() {
         framed.extend_from_slice(&payload);
     }
     write("corpus/core_receive", "chat", &framed);
-    // wire_content: Yo contents as they go into the seal.
+    // wire_content: Yao contents as they go into the seal.
     for content in [yo_core::Content::Yo, yo_tests::tagged("hi".into())] {
         let bytes = yo_core::content::Message { sent_at_ms: 1, group: None, content }.encode().unwrap();
         write("corpus/wire_content", &format!("content-{}", bytes.len()), &bytes);

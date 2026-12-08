@@ -186,7 +186,7 @@ fn another_key_for_a_friend_is_told_and_written_to() {
     let hub = TestHub::start();
     let (mut a, pb, mut b2) = a_friend_with_another_key(&hub);
     let b = user_of(&pb);
-    // A's Yo meets the new device at the hub (409): A drops B's old session and starts one with the new device.
+    // A's Yao meets the new device at the hub (409): A drops B's old session and starts one with the new device.
     let events = a.send_yo(&pb).unwrap();
     assert!(events.contains(&Event::IdentityChanged { user: b.clone() }), "{events:?}");
     assert_eq!(a.waiting(), 0, "taken for the new device");
@@ -213,7 +213,7 @@ fn a_verified_contact_with_a_new_key_waits_for_confirmation() {
     a.confirm_identity(&pb).unwrap();
     a.send_yo(&pb).unwrap();
     assert_eq!(a.waiting(), 0);
-    assert_eq!(unread_by(&mut b2), 2, "the held Yo and the new one");
+    assert_eq!(unread_by(&mut b2), 2, "the held Yao and the new one");
 }
 
 #[test]
@@ -223,11 +223,11 @@ fn setting_a_name_sends_no_profile_after_confirmation() {
     a.set_verified(&pb, true).unwrap();
     assert_eq!(a.send_yo(&pb), Err(Error::Unconfirmed));
     a.set_name("ALICIA").unwrap();
-    assert_eq!(a.waiting(), 1, "only the held Yo");
+    assert_eq!(a.waiting(), 1, "only the held Yao");
     a.confirm_identity(&pb).unwrap();
     a.send_yo(&pb).unwrap();
     assert_eq!(a.waiting(), 0);
-    assert_eq!(unread_by(&mut b2), 2, "the held Yo and the new Yo");
+    assert_eq!(unread_by(&mut b2), 2, "the held Yao and the new Yao");
 }
 
 #[test]
@@ -426,7 +426,7 @@ fn a_blocked_friend_is_not_heard_until_unblocked() {
     b.set_blocked(&pa, false).unwrap();
     a.send_yo(&pb).unwrap();
     assert_eq!(yos_from(&b.sync(0).unwrap(), &pa), 1);
-    // A name this device never talked to is asked of the hub: blocked before the first Yo.
+    // A name this device never talked to is asked of the hub: blocked before the first Yao.
     let name = format!("PEST{}", random_u64() % 100_000);
     let mut pest = by_name(&hub, &name, None).unwrap();
     b.set_blocked(&name.to_lowercase(), true).unwrap();
@@ -584,15 +584,15 @@ fn a_group_change_for_an_unconfirmed_member_waits_for_the_confirmation() {
     let (mut a, pb, mut b2) = a_friend_with_another_key(&hub);
     a.set_verified(&pb, true).unwrap();
     let b = user_of(&pb);
-    // The new key is met first (a held Yo), then the group is made.
+    // The new key is met first (a held Yao), then the group is made.
     assert_eq!(a.send_yo(&pb), Err(Error::Unconfirmed));
     let _ = a.create_group("PAIR", std::slice::from_ref(&b));
-    assert_eq!(a.waiting(), 2, "the Yo and the group's change held for the confirmation");
+    assert_eq!(a.waiting(), 2, "the Yao and the group's change held for the confirmation");
     assert_eq!(unread_by(&mut b2), 0);
     a.confirm_identity(&pb).unwrap();
     a.send_yo(&pb).unwrap();
     assert_eq!(a.waiting(), 0);
-    assert_eq!(unread_by(&mut b2), 3, "the held Yo, the group's change and the new Yo");
+    assert_eq!(unread_by(&mut b2), 3, "the held Yao, the group's change and the new Yao");
 }
 
 /// U1 at the hub: a name of more than 64 bytes or with a made-up emoji sequence is `400` (also on a lookup and a

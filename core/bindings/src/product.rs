@@ -223,7 +223,7 @@ pub fn product_arrival_lines(count: i64, name: String, lang: Language) -> Vec<St
     product::arrival_lines(count, &name, lang)
 }
 
-/// A bar's last Yo either way: "Yo 7m ago" and which way, "No Yo yet".
+/// A bar's last Yao either way: "Yao 7m ago" and which way, "No Yao yet".
 #[uniffi::export]
 pub fn product_last_activity(
     sent_ms: Option<i64>,
@@ -284,13 +284,13 @@ pub fn product_notification_id(event_id: String) -> String {
     product::notification_id(&event_id)
 }
 
-/// Which of the new Yos ring (`product::notification_sounds`): every one.
+/// Which of the new Yaos ring (`product::notification_sounds`): every one.
 #[uniffi::export]
 pub fn product_notification_sounds(new: Vec<String>) -> Vec<bool> {
     product::notification_sounds(&new)
 }
 
-/// One conversation's notification for one fetch: "Yo from Leo", "5× Yo from Leo · 1 photo", "3× Yo in #CREW".
+/// One conversation's notification for one fetch: "Yao from Leo", "5× Yao from Leo · 1 photo", "3× Yao in #CREW".
 #[uniffi::export]
 pub fn product_notification_conversation_line(
     kinds: Vec<Kind>,
@@ -447,7 +447,7 @@ fn keys(status: Option<SecurityStatus>) -> Option<Keys> {
     })
 }
 
-/// Signed by Yo, one-time keys, signed key, quantum-safe sessions.
+/// Signed by Yao, one-time keys, signed key, quantum-safe sessions.
 #[uniffi::export]
 pub fn product_key_checks(status: Option<SecurityStatus>) -> Vec<Check> {
     status::key_checks(keys(status)).to_vec()

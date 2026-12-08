@@ -1,4 +1,4 @@
-//! The entrance of api.justyo.app, behind the tunnel: one process for all services, no account, no keys, no book. `/` and
+//! The entrance of api.yao.example, behind the tunnel: one process for all services, no account, no keys, no book. `/` and
 //! `/services` list them; it
 //! reads HTTP and hands `/NAME/…` to that service's executor, one JSON line each way over its socket.
 
@@ -36,7 +36,7 @@ const WAIT: Duration = Duration::from_secs(20);
 const AGAIN: Duration = Duration::from_secs(1);
 /// How often idle addresses are forgotten.
 const SWEEP: Duration = Duration::from_secs(60);
-const PAGE: &str = "https://justyo.co";
+const PAGE: &str = "https://yao.example";
 const TIME: Duration = Duration::from_secs(30);
 
 #[derive(Serialize, Deserialize)]
@@ -112,7 +112,7 @@ fn routes(entrance: Arc<Entrance>) -> Router {
 
 /// For people the list is the website's.
 async fn page() -> Response {
-    axum::response::Redirect::temporary("https://justyo.co/services").into_response()
+    axum::response::Redirect::temporary("https://yao.example/services").into_response()
 }
 
 async fn services_json(State(entrance): State<Arc<Entrance>>) -> Response {

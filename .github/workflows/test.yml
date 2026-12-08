@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  # What may not be committed: a [patch] (dev/oy-local.sh is for local work), an Oy commit no tag names; Yo's
+  # What may not be committed: a [patch] (dev/oy-local.sh is for local work), an Oy commit no tag names; Yao's
   # app section for Oy's server; and Settings with a text not in every language (#39).
   deps:
     runs-on: ubuntu-latest

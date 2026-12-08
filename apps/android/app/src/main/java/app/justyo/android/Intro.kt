@@ -63,7 +63,7 @@ private enum class IntroGesture { TAP, SWIPE }
 private class IntroCard(val title: Int, val gesture: IntroGesture, val tapY: Float = 0f)
 
 private val IntroCards = listOf(
-    IntroCard(R.string.tutorial_tap, IntroGesture.TAP, 0.456f),  // the "Sent Yo" bar
+    IntroCard(R.string.tutorial_tap, IntroGesture.TAP, 0.456f),  // the "Sent Yao" bar
     IntroCard(R.string.tutorial_camera, IntroGesture.SWIPE),
     IntroCard(R.string.ui_add_friends, IntroGesture.TAP, 0.868f),  // the "+" bar
 )

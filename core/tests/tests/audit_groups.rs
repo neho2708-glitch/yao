@@ -40,8 +40,8 @@ fn hub_with_buckets() -> TestHub {
 }
 
 /// A stranger who only knows a victim's user id makes a group with the victim invited (no key, no consent). The hub
-/// endorses no one invited: every Yo into it goes to the victim as a request, signed and counted, held back past
-/// the pair bucket exactly as the same stranger's 1:1 Yos are.
+/// endorses no one invited: every Yao into it goes to the victim as a request, signed and counted, held back past
+/// the pair bucket exactly as the same stranger's 1:1 Yaos are.
 #[test]
 fn a_strangers_group_reaches_the_victim_only_as_requests() {
     let hub = hub_with_buckets();
@@ -62,8 +62,8 @@ fn a_strangers_group_reaches_the_victim_only_as_requests() {
     assert!(shown < 10, "at most the pair bucket (the group's tag took one): {shown}");
 }
 
-/// "Requests from Strangers" off (spec 3.3): a stranger's group, its tag and its Yos, are dropped unseen: no group
-/// shows, no change is told to the app, no Yo.
+/// "Requests from Strangers" off (spec 3.3): a stranger's group, its tag and its Yaos, are dropped unseen: no group
+/// shows, no change is told to the app, no Yao.
 #[test]
 fn requests_off_hides_a_strangers_group_and_its_yos() {
     let hub = TestHub::start();
@@ -85,12 +85,12 @@ fn requests_off_hides_a_strangers_group_and_its_yos() {
     m.rename_group(&id, "HELLO").unwrap();
     m.send_group(&id, Content::Yo).unwrap();
     let events = take(&mut v);
-    assert_eq!(group_yos(&events, &m), 0, "no group Yo shows with requests off");
+    assert_eq!(group_yos(&events, &m), 0, "no group Yao shows with requests off");
     assert!(!events.iter().any(|e| matches!(e, Event::GroupChanged { .. })), "{events:?}");
     assert!(v.groups().is_empty(), "no group request shows");
 }
 
-/// Requests off, a group a contact made: joined, so a stranger member's Yos show (the stranger is the group's, not a
+/// Requests off, a group a contact made: joined, so a stranger member's Yaos show (the stranger is the group's, not a
 /// request). And a stranger's group seen while requests were on stays a request, hidden while they are off.
 #[test]
 fn requests_off_keeps_a_contacts_group_and_hides_a_strangers_request() {
@@ -106,7 +106,7 @@ fn requests_off_keeps_a_contacts_group_and_hides_a_strangers_request() {
     for c in [&mut a, &mut v, &mut s] {
         rounds(c);
     }
-    // A stranger's group while requests are on: a request, its Yo shown.
+    // A stranger's group while requests are on: a request, its Yao shown.
     let (theirs, _) = s.create_group("SPAM", &[v.user_id().to_owned(), a.user_id().to_owned()]).unwrap();
     s.send_group(&theirs, Content::Yo).unwrap();
     assert_eq!(group_yos(&take(&mut v), &s), 1);
@@ -119,7 +119,7 @@ fn requests_off_keeps_a_contacts_group_and_hides_a_strangers_request() {
     a.accept_group(&theirs).unwrap();
     a.send_group(&theirs, Content::Yo).unwrap();
     assert_eq!(group_yos(&take(&mut v), &a), 0, "a contact in an unaccepted group");
-    // Ann's group with Vic and Sam: joined by Vic; Sam's Yo there shows.
+    // Ann's group with Vic and Sam: joined by Vic; Sam's Yao there shows.
     let (ours, _) = a.create_group("CREW", &[v.user_id().to_owned(), s.user_id().to_owned()]).unwrap();
     take(&mut v);
     take(&mut s);
@@ -222,7 +222,7 @@ fn a_left_group_added_back_by_a_stranger_is_a_request_again() {
 
 /// Audit G3. A member adds an entry no member's client can open (here written into the stored state: a
 /// `UuidCiphertext` of another group, as the hub's unit test shows the hub takes over the API). It is skipped: a
-/// member who had not fetched yet still has the group, members can change it, Yos go, and the entry is removed by
+/// member who had not fetched yet still has the group, members can change it, Yaos go, and the entry is removed by
 /// the next member's change.
 #[test]
 fn one_unreadable_member_entry_is_skipped_and_removed() {
@@ -245,7 +245,7 @@ fn one_unreadable_member_entry_is_skipped_and_removed() {
     b.accept_group(&id).unwrap();
     // His yes was a change: the entry went with it.
     assert_eq!(stored(&db, &id).members.len(), 2, "removed by the next change");
-    // Ann can change it and Yo into it.
+    // Ann can change it and Yao into it.
     take(&mut a);
     a.rename_group(&id, "FIXED").unwrap();
     a.send_group(&id, Content::Yo).unwrap();

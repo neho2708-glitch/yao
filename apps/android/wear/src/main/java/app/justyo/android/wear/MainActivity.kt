@@ -126,11 +126,11 @@ internal data class WatchState(
 
 /**
  * Standalone Wear OS session: opens the existing state DB on restart, or runs the device-link QR
- * flow to register this watch as its own linked device, then sends Yos and long-polls in the
+ * flow to register this watch as its own linked device, then sends Yaos and long-polls in the
  * foreground.
  *
  * TODO(push): no FCM push in this spike — add FCM in the watch, set notificationBridgeMode to
- * NO_BRIDGING, and post a local notification with a "Yo Back" action.
+ * NO_BRIDGING, and post a local notification with a "Yao Back" action.
  */
 internal class WatchSession(private val context: Context) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -168,7 +168,7 @@ internal class WatchSession(private val context: Context) {
                 scope.launch {
                     syncJob?.cancel()
                     syncJob = null
-                    mutable.update { it.copy(screen = WatchScreen.Error("Please update Yo")) }
+                    mutable.update { it.copy(screen = WatchScreen.Error("Please update Yao")) }
                 }
             },
         )
@@ -334,7 +334,7 @@ internal class WatchSession(private val context: Context) {
                 try {
                     val events = c.send(sendTarget(friend.user), MessageKind.Yo)
                     if (events.isNotEmpty()) absorb(c, events)
-                    flashStatus(friend.user, "Sent Yo!")
+                    flashStatus(friend.user, "Sent Yao!")
                 } catch (e: CancellationException) {
                     throw e
                 } catch (_: YoException.Replaced) {
@@ -539,7 +539,7 @@ internal class WatchSession(private val context: Context) {
     }
 
     private fun errorText(e: Exception): String = when (e) {
-        is YoException.Network -> "Can't reach Yo"
+        is YoException.Network -> "Can't reach Yao"
         is YoException.Refused -> "Refused (${e.status})"
         is YoException.State -> "Account unavailable"
         else -> e.message?.takeIf { it.isNotBlank() } ?: "Something went wrong"
@@ -613,7 +613,7 @@ private fun LoadingScreen() {
         modifier = Modifier.fillMaxSize().background(Color.Black),
         contentAlignment = Alignment.Center,
     ) {
-        Text("Yo", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Amethyst)
+        Text("Yao", fontSize = 20.sp, fontWeight = FontWeight.Bold, color = Amethyst)
     }
 }
 
@@ -693,7 +693,7 @@ private fun LinkWatchScreen(step: LinkStep, onExpire: () -> Unit, onRetry: () ->
                         textAlign = TextAlign.Center,
                     )
                     Text(
-                        text = "Scan with Yo on your phone: Settings › Devices › Add Device",
+                        text = "Scan with Yao on your phone: Settings › Devices › Add Device",
                         color = Color.LightGray,
                         fontSize = 10.sp,
                         lineHeight = 12.sp,
@@ -747,7 +747,7 @@ private fun FriendsScreen(
                 if (lastYoFrom != null) {
                     item(key = "last-yo") {
                         Text(
-                            text = "Yo from $lastYoFrom",
+                            text = "Yao from $lastYoFrom",
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .padding(horizontal = 8.dp, vertical = 4.dp),

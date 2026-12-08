@@ -4,7 +4,7 @@ version = "0.1.0"
 edition.workspace = true
 publish.workspace = true
 license.workspace = true
-description = "Yo's client core: Yo over Oy (YoIP – Yo over OyIP, core/SPEC.md) on Oy's client core (oy-client)."
+description = "Yao's client core: Yao over Oy (YoIP – Yao over OyIP, core/SPEC.md) on Oy's client core (oy-client)."
 autotests = false
 
 [features]

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# The camera's Yo codes on Linux, without a device or the Rust FFI: which QR texts are Yo codes (Invite.name) and
+# The camera's Yao codes on Linux, without a device or the Rust FFI: which QR texts are Yao codes (Invite.name) and
 # that each asks once while in view (CodeSightings). The core's username rules are stubbed; the core tests them.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)

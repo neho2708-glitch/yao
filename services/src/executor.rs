@@ -16,7 +16,7 @@ use std::sync::mpsc::{Receiver, SyncSender};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
-/// A reminder whose Yo could not go is tried again after this long.
+/// A reminder whose Yao could not go is tried again after this long.
 const AGAIN: Duration = Duration::from_secs(600);
 /// What a user decided is tried so often to be kept, at once: what comes after it waits.
 const TRIES: usize = 3;
@@ -42,7 +42,7 @@ pub struct Executor {
     pub script: Script,
     pub book: Book,
     pub limits: Mutex<Limits>,
-    /// Answers to decisions that changed nothing: apart from Yos.
+    /// Answers to decisions that changed nothing: apart from Yaos.
     pub connects: Mutex<Limits>,
     pub answers: SyncSender<Answer>,
     /// The bot's own pictures.
@@ -96,8 +96,8 @@ pub struct Job {
     reminder: Option<i64>,
     /// The other side called.
     call: Option<Call>,
-    /// On an Oy mesh (`mesh`): the claim id (a Yo's from `yo listen`, a reminder's from Oy), and what Oy needs to
-    /// know of it: the Yo's inbox id, or the reminder's timer occurrence.
+    /// On an Oy mesh (`mesh`): the claim id (a Yao's from `yo listen`, a reminder's from Oy), and what Oy needs to
+    /// know of it: the Yao's inbox id, or the reminder's timer occurrence.
     claim: Option<String>,
     inbox: Option<u64>,
     timer: Option<(String, i64)>,
@@ -169,7 +169,7 @@ pub fn user_id(text: &str) -> bool {
 }
 
 impl Executor {
-    /// A Yo, picture, video or probe that came, as a job; None for anything else, and for what the limits stop.
+    /// A Yao, picture, video or probe that came, as a job; None for anything else, and for what the limits stop.
     pub fn take(&self, event: &Value) -> Option<Job> {
         let text = |key: &str| event[key].as_str();
         let probe = text("type") == Some("probe");
@@ -370,7 +370,7 @@ impl Executor {
             _ => None,
         };
         let came = match job.trigger {
-            // A probe is no Yo: nothing is kept of it, not even that it was.
+            // A probe is no Yao: nothing is kept of it, not even that it was.
             Trigger::Yo if !matches!(job.kind.as_str(), "probe" | "wait") => self.book.received(job.at).ok(),
             _ => None,
         };
@@ -399,7 +399,7 @@ impl Executor {
         }
     }
 
-    /// What Oy needs to know of a job's trigger to claim it: the Yo's inbox id, or the reminder's occurrence.
+    /// What Oy needs to know of a job's trigger to claim it: the Yao's inbox id, or the reminder's occurrence.
     fn trigger(&self, job: &Job) -> serde_json::Value {
         match &job.timer {
             Some((id, generation)) => json!({ "timer": { "id": id, "generation": generation } }),
@@ -515,7 +515,7 @@ impl Executor {
         job.reminder.is_some_and(|id| !self.book.waits(id).unwrap_or(false))
     }
 
-    /// Whether who called has given up, or is about to: it will try again, and one Yo is enough.
+    /// Whether who called has given up, or is about to: it will try again, and one Yao is enough.
     fn late(job: &Job) -> bool {
         job.call.as_ref().is_some_and(|call| now_ms() + MARGIN_MS > call.until_ms)
     }

@@ -1,5 +1,5 @@
 #!/bin/sh
-# Work across Yo and Oy: points the Oy crates at a sibling checkout instead of the tag in Cargo.toml.
+# Work across Yao and Oy: points the Oy crates at a sibling checkout instead of the tag in Cargo.toml.
 #
 #   dev/oy-local.sh on      writes .cargo/oy-local.toml (ignored; .cargo/config.toml includes it)
 #   dev/oy-local.sh off     removes it

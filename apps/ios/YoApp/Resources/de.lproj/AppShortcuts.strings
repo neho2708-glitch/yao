@@ -1,6 +1,6 @@
-/* Siri and Shortcuts in German: Yo's App Shortcuts phrases (YoShortcuts.swift). Keys are the English phrase
-   templates as written there; every value names ${applicationName}, a friend is ${friend}. As short as Yo:
-   "Yo Lina", "Yo zurück", "Yo Kamera", "Öffne Yo". */
+/* Siri and Shortcuts in German: Yao's App Shortcuts phrases (YoShortcuts.swift). Keys are the English phrase
+   templates as written there; every value names ${applicationName}, a friend is ${friend}. As short as Yao:
+   "Yao Lina", "Yao zurück", "Yao Kamera", "Öffne Yao". */
 
 "${applicationName} ${friend}" = "${applicationName} ${friend}";
 "${applicationName} back" = "${applicationName} zurück";

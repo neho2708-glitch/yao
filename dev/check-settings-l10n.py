@@ -2,7 +2,7 @@
 """Settings in every language (#39): fails when a Settings text is not translated.
 
 Only Settings is translated; the list, its controls, the camera, sending, sign-up and notifications stay English, and
-"Yo" never changes. Checked for iOS and Android:
+"Yao" never changes. Checked for iOS and Android:
 
 1. Every Settings key is in every language, not empty, with the same placeholders, and no language has a key Settings
    no longer uses. iOS: the keys are the English of `tr("…")`/`trKey("…")` in the Settings sources (and the core's
@@ -41,10 +41,10 @@ IOS_SCOPE = [p for p in sorted((IOS / "Sources/YoApp/Settings").glob("*.swift"))
 ]
 ANDROID_SCOPE = [ANDROID / f"java/app/justyo/android/{name}.kt" for name in ["Profile", "Devices", "PasskeysPage", "Services", "SettingsLanguage"]]
 
-# Kept as they are in every language: "Yo" and the words with it, product and technical names Apple's and Google's
+# Kept as they are in every language: "Yao" and the words with it, product and technical names Apple's and Google's
 # own settings keep in English, legal names. A literal made of these (and punctuation, numbers) is not UI text.
 ALLOWED = {
-    "Yo", "Yo!", "Just Yo", "Yodentity", "OHTTP", "UnifiedPush", "Yo by Or Arbel", "Operated by Christopher Eller",
+    "Yao", "Yao!", "Just Yao", "Yaodentity", "OHTTP", "UnifiedPush", "Yao. Based on Yao by YoAgain (MIT)", "Source: github.com/neho2708-glitch/yao",
     "iPhone", "Android", "Apple Watch", "Wear OS", "Linux", "Computer", "Crash", "Negative", "Original",
     "OG2014", "Lilac2015", "IconStandard", "PING",
 }
@@ -66,8 +66,8 @@ NOT_UI_AFTER = re.compile(r"^\s*->")
 # Lines that are about the app's own records or Android's page names (the settings' navigation), never shown.
 NOT_UI_LINE = re.compile(r"(\bLog\.\w\(|\bprint\(|HalfPages|DeviceTrail|\bpage in setOf\(|\btrail\b|UserDefaults|Diagnostics|HitchMonitor|payload\[|row\[|putBoolean|createTempFile|File\(|R\.font|uniffi\.)")
 LIMIT_RATIO, LIMIT_SLACK, LIMIT_CHARS = 1.6, 8, 40
-# "Yo" as a word of its own (CJK letters around it count as a border).
-YO = re.compile(r"(?<![A-Za-z])Yo(?![A-Za-z])")
+# "Yao" as a word of its own (CJK letters around it count as a border).
+YO = re.compile(r"(?<![A-Za-z])Yao(?![A-Za-z])")
 
 problems: list[str] = []
 warnings: list[str] = []
@@ -235,7 +235,7 @@ def check_ios() -> set[str]:
             if placeholders(key, False) != placeholders(value, False):
                 fail(f"{rel}: “{value}” has other placeholders than “{key}”")
             if re.search(YO, key) and not re.search(YO, value):
-                fail(f"{rel}: “{value}” lost the word Yo of “{key}”")
+                fail(f"{rel}: “{value}” lost the word Yao of “{key}”")
             check_length(f"{rel}", key, value)
         for key in sorted(set(table) - set(keys)):
             fail(f"{rel}: “{key}” is no longer used in Settings: remove it")
@@ -308,7 +308,7 @@ def check_android() -> set[str]:
                 if placeholders(en, True) != placeholders(tr, True):
                     fail(f"{rel}: “{name}” has other placeholders than the English")
                 if re.search(YO, en) and not re.search(YO, tr):
-                    fail(f"{rel}: “{name}” lost the word Yo")
+                    fail(f"{rel}: “{name}” lost the word Yao")
                 check_length(f"{rel} {name}", android_text(en), android_text(tr))
         for name in sorted(set(table) - set(english)):
             fail(f"{rel}: “{name}” is not in values/settings.xml: remove it")

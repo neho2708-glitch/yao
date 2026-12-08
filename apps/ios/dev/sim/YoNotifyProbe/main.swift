@@ -1,19 +1,19 @@
 // The notification service, run by hand: the Simulator does not start a notification service extension for
-// `simctl push`, and has no APNs token without a device identity. This runs YoNotify's own code (the same sources, Yo
+// `simctl push`, and has no APNs token without a device identity. This runs YoNotify's own code (the same sources, Yao
 // Dev's App Group) in a process of its own, beside the app, on the hub's push as it comes, and prints what it made of
-// it as an APNs payload: `simctl push` that to Yo Dev to see the notification (dev/sim/push.sh).
+// it as an APNs payload: `simctl push` that to Yao Dev to see the notification (dev/sim/push.sh).
 import Foundation
 import UserNotifications
 
 let content = UNMutableNotificationContent()
-content.title = "Yo"
-content.body = "Yo"
+content.title = "Yao"
+content.body = "Yao"
 content.sound = UNNotificationSound(named: UNNotificationSoundName("yo.caf"))
 let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
 
 // TEST ONLY: YO_PROBE_POST=1 posts what the service made into this process's own Notification Center (provisional:
 // no prompt), so the service's next run finds it delivered, merges and replaces it, as on the iPhone, where the
-// service and the app share one center. (`simctl push` to Yo Dev cannot be seen nor replaced by the service here.)
+// service and the app share one center. (`simctl push` to Yao Dev cannot be seen nor replaced by the service here.)
 let post = ProcessInfo.processInfo.environment["YO_PROBE_POST"] == "1"
 final class Shown: NSObject, UNUserNotificationCenterDelegate, @unchecked Sendable {
   func userNotificationCenter(

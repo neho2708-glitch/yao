@@ -2,12 +2,12 @@
 <!-- Settings in Korean (#39): every string of values/settings.xml (dev/check-settings-l10n.py). -->
 <resources>
     <string name="about_and_licenses">정보 및 법적 고지</string>
-    <string name="about_operated_by">Operated by Christopher Eller</string>
+    <string name="about_operated_by">Source: github.com/neho2708-glitch/yao</string>
     <string name="about_version">버전</string>
     <string name="about_website">웹사이트</string>
-    <string name="about_yo_by">Yo by Or Arbel</string>
+    <string name="about_yo_by">Yao. Based on Yao by YoAgain (MIT)</string>
     <string name="account_backup">계정 백업</string>
-    <string name="allow_yo_requests">Yo 요청 허용</string>
+    <string name="allow_yo_requests">Yao 요청 허용</string>
     <string name="backup_failed">실패</string>
     <string name="backup_just_now">방금</string>
     <string name="backup_pending">대기 중</string>
@@ -15,7 +15,7 @@
     <string name="backup_yesterday">어제</string>
     <string name="block_contact">연락처 차단</string>
     <string name="block_contact_more">연락처 차단…</string>
-    <string name="block_their_yos">이 사람의 Yo를 받지 않게 돼요.</string>
+    <string name="block_their_yos">이 사람의 Yao를 받지 않게 돼요.</string>
     <string name="blocked_contacts">차단한 연락처</string>
     <string name="clear_verification">인증 해제</string>
     <string name="compare_code">코드 비교</string>
@@ -41,21 +41,21 @@
     <string name="md_active_yesterday">어제 활동</string>
     <string name="md_add">추가</string>
     <string name="md_add_device">기기 추가</string>
-    <string name="md_add_message">%1$s 님과 서로 Yo를 보낼 수 있어요.</string>
+    <string name="md_add_message">%1$s 님과 서로 Yao를 보낼 수 있어요.</string>
     <string name="md_add_title">%1$s 님을 추가할까요?</string>
     <string name="md_already_used">이미 사용된 코드예요. 새 기기에서 다시 만드세요.</string>
-    <string name="md_confirm_message">이 기기가 내 계정(이름, 친구, Yo)에 접근하게 돼요. 코드가 눈앞의 기기에 있을 때만 계속하세요.</string>
+    <string name="md_confirm_message">이 기기가 내 계정(이름, 친구, Yao)에 접근하게 돼요. 코드가 눈앞의 기기에 있을 때만 계속하세요.</string>
     <string name="md_confirm_title">이 기기를 연결할까요?</string>
     <string name="md_devices">기기</string>
     <string name="md_devices_count">기기 %1$d/16</string>
     <string name="md_expired_other">코드가 만료됐어요. 새 기기에서 다시 만드세요.</string>
     <string name="md_feedback">피드백</string>
-    <string name="md_invalid_code">유효한 Yo 연결 코드가 아니에요.</string>
+    <string name="md_invalid_code">유효한 Yao 연결 코드가 아니에요.</string>
     <string name="md_left_footer">왼손잡이는 바의 좌우를 바꾸고 설정을 오른쪽 아래로 옮겨요.</string>
     <string name="md_look">모양</string>
     <string name="md_my_code">내 코드</string>
     <string name="md_paste_code">코드 붙여넣기</string>
-    <string name="md_remove_message">로그아웃되며 다시 연결할 때까지 Yo를 보내거나 받을 수 없어요.</string>
+    <string name="md_remove_message">로그아웃되며 다시 연결할 때까지 Yao를 보내거나 받을 수 없어요.</string>
     <string name="md_remove_title">%1$s을(를) 제거할까요?</string>
     <string name="md_scan">스캔</string>
     <string name="md_scan_again">다시 스캔</string>
@@ -91,8 +91,8 @@
     <string name="problem_needs_screen_lock">화면 잠금 필요</string>
     <string name="recovery_copied">복사됨</string>
     <string name="recovery_copy">복사</string>
-    <string name="recovery_help_backup">연락처, 그룹, 설정은 계정 키에서 만든 키로 암호화되어 Yo 서버에 보관되므로 새 휴대전화에서 다시 찾을 수 있어요. Yo, 사진, 동영상은 백업되지 않아요.</string>
-    <string name="recovery_help_footer">계정 백업은 종단 간 암호화돼요. Yo 서버는 백업을 보관하지만 읽을 수 없어요.</string>
+    <string name="recovery_help_backup">연락처, 그룹, 설정은 계정 키에서 만든 키로 암호화되어 Yao 서버에 보관되므로 새 휴대전화에서 다시 찾을 수 있어요. Yao, 사진, 동영상은 백업되지 않아요.</string>
+    <string name="recovery_help_footer">계정 백업은 종단 간 암호화돼요. Yao 서버는 백업을 보관하지만 읽을 수 없어요.</string>
     <string name="recovery_help_intro">내 계정은 내 기기만 가진 계정 키로 보호돼요.</string>
     <string name="recovery_help_key">원하면 복구 키를 보관하세요. 어느 휴대전화에서든 입력하면 계정을 복구할 수 있어요.</string>
     <string name="recovery_help_passkey">원하면 패스키로 계정 키를 백업하세요. 새 휴대전화에서는 화면 잠금이나 비밀번호 관리자로 잠금 해제해요.</string>
@@ -102,10 +102,10 @@
     <string name="services_connected_since">%1$s부터 연결됨</string>
     <string name="services_connecting">연결 중…</string>
     <string name="services_disconnect">연결 해제</string>
-    <string name="services_disconnect_message">%1$s은(는) 더 이상 Yo를 보낼 수 없고 내 계정을 잊어요. 나중에 다시 연결할 수 있어요.</string>
+    <string name="services_disconnect_message">%1$s은(는) 더 이상 Yao를 보낼 수 없고 내 계정을 잊어요. 나중에 다시 연결할 수 있어요.</string>
     <string name="services_disconnect_title">%1$s 연결을 해제할까요?</string>
     <string name="services_disconnecting">연결 해제 중…</string>
-    <string name="services_footer">연결된 서비스는 Yo를 보낼 수 있고 내가 보낸 Yo를 볼 수 있어요.</string>
+    <string name="services_footer">연결된 서비스는 Yao를 보낼 수 있고 내가 보낸 Yao를 볼 수 있어요.</string>
     <string name="services_footer_none">IFTTT 같은 연결된 서비스가 여기에 표시돼요.</string>
     <string name="services_none">연결된 서비스 없음</string>
     <string name="services_title">서비스</string>
@@ -122,7 +122,7 @@
     <string name="settings_hide_key">키 숨기기</string>
     <string name="settings_language">언어</string>
     <string name="settings_language_auto">자동</string>
-    <string name="settings_leaving_yo">Yo를 완전히 떠나시나요?</string>
+    <string name="settings_leaving_yo">Yao를 완전히 떠나시나요?</string>
     <string name="settings_link">연결</string>
     <string name="settings_md_android">Android</string>
     <string name="settings_md_apple_watch">Apple Watch</string>
@@ -165,15 +165,15 @@
     <string name="status_push_via">푸시 경로</string>
     <string name="status_ready">준비됨</string>
     <string name="status_server">서버</string>
-    <string name="status_total_yos">전체 Yo</string>
+    <string name="status_total_yos">전체 Yao</string>
     <string name="status_usage">사용량</string>
-    <string name="status_yos">Yo</string>
+    <string name="status_yos">Yao</string>
     <string name="support_empty_title">무엇을 도와드릴까요?</string>
-    <string name="support_message">Yo 팀에 메시지 보내기</string>
+    <string name="support_message">Yao 팀에 메시지 보내기</string>
     <string name="support_offline">대화를 새로고침하지 못했어요. 메시지는 여기 남아 있어요.</string>
     <string name="support_privacy">종단 간 암호화되지 않음</string>
     <string name="technical_details">기술 정보</string>
-    <string name="top_friend">Yo 최다 친구</string>
+    <string name="top_friend">Yao 최다 친구</string>
     <string name="turn_off_passkey_message">비밀번호 관리자에서도 패스키를 삭제하세요.</string>
     <string name="turn_off_recovery_key">복구 키를 끌까요?</string>
     <string name="turn_off_recovery_key_google">저장한 복구 키는 더 이상 작동하지 않아요. Google 백업만 남아요. 접근 권한을 잃으면 계정을 잃을 수 있어요.</string>
@@ -181,11 +181,11 @@
     <string name="type_to_confirm">확인하려면 %1$s을(를) 입력하세요.</string>
     <string name="ui_account">계정</string>
     <string name="ui_account_key">계정 키</string>
-    <string name="ui_anonymous_crash_reports_include_android_version_os_exit_reason_an">익명 비정상 종료 및 오류 보고서: 코드 정보, 빌드, Android 버전과 모델. 계정, 이름, Yo, 사진은 포함되지 않아요. 꺼져 있으면 이 휴대전화에만 남아요.</string>
+    <string name="ui_anonymous_crash_reports_include_android_version_os_exit_reason_an">익명 비정상 종료 및 오류 보고서: 코드 정보, 빌드, Android 버전과 모델. 계정, 이름, Yao, 사진은 포함되지 않아요. 꺼져 있으면 이 휴대전화에만 남아요.</string>
     <string name="ui_anyone_with_this_key_can_sign_in_as_you_keep_it_safe_and_don">이 키가 있으면 누구나 내 계정으로 로그인할 수 있어요. 안전하게 보관하고 공유하지 마세요.</string>
     <string name="ui_back">뒤로</string>
     <string name="ui_blocked">차단됨</string>
-    <string name="ui_blocked_friends_can_t_send_you_yos_tap_unblock_to_unblock">차단한 친구는 Yo를 보낼 수 없어요. 차단 해제를 탭하면 해제돼요.</string>
+    <string name="ui_blocked_friends_can_t_send_you_yos_tap_unblock_to_unblock">차단한 친구는 Yao를 보낼 수 없어요. 차단 해제를 탭하면 해제돼요.</string>
     <string name="ui_changed_confirm_before_sending">변경됨 — 보내기 전에 확인</string>
     <string name="ui_checking">확인 중…</string>
     <string name="ui_confirm_it_s_you">본인 확인</string>
@@ -197,7 +197,7 @@
     <string name="ui_deleted">삭제됨</string>
     <string name="ui_direct">직접</string>
     <string name="ui_encryption">암호화</string>
-    <string name="ui_every_yo_photo_and_video_is_end_to_end_encrypted_only_you_an">모든 Yo, 사진, 동영상은 종단 간 암호화돼요. 나와 친구만 열 수 있어요.</string>
+    <string name="ui_every_yo_photo_and_video_is_end_to_end_encrypted_only_you_an">모든 Yao, 사진, 동영상은 종단 간 암호화돼요. 나와 친구만 열 수 있어요.</string>
     <string name="ui_friends">친구</string>
     <string name="ui_hub">허브</string>
     <string name="ui_hub_connected">허브 연결됨</string>
@@ -211,7 +211,7 @@
     <string name="ui_no_chat_yet">아직 채팅 없음</string>
     <string name="ui_no_reply">응답 없음</string>
     <string name="ui_not_checked">확인 안 됨</string>
-    <string name="ui_on_yo">Yo 사용 중</string>
+    <string name="ui_on_yo">Yao 사용 중</string>
     <string name="ui_post_quantum">양자 내성</string>
     <string name="ui_privacy_relay">프라이버시 릴레이</string>
     <string name="ui_round_trip">왕복</string>
@@ -229,8 +229,8 @@
     <string name="ui_verified_contacts">인증된 연락처</string>
     <string name="ui_waiting">대기 중</string>
     <string name="ui_yes">예</string>
-    <string name="ui_yo_is_mit_licensed_this_app_includes_libsignal_licensed_unde">Yo는 MIT 라이선스예요. 이 앱에는 AGPL-3.0 라이선스의 libsignal이 포함돼요. 해당 전체 소스: 이 개발 빌드의 커밋되지 않은 Android 변경 사항을 포함한 이 저장소.</string>
-    <string name="ui_yo_team">Yo 팀</string>
+    <string name="ui_yo_is_mit_licensed_this_app_includes_libsignal_licensed_unde">Yao는 MIT 라이선스예요. 이 앱에는 AGPL-3.0 라이선스의 libsignal이 포함돼요. 해당 전체 소스: 이 개발 빌드의 커밋되지 않은 Android 변경 사항을 포함한 이 저장소.</string>
+    <string name="ui_yo_team">Yao 팀</string>
     <string name="unblock_name">%1$s 님 차단 해제?</string>
     <plurals name="undo_seconds"><item quantity="other">%1$d초 대기</item></plurals>
     <string name="verified">인증됨</string>

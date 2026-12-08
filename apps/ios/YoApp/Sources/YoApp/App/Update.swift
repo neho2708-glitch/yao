@@ -7,12 +7,12 @@ struct UpdateScreen: View {
   var body: some View {
     VStack(spacing: 20) {
       Spacer()
-      Text("Yo").font(.yo(96)).foregroundStyle(.white)
-      Text("Update Yo").font(.yo(30)).foregroundStyle(.white)
-      Text("This version of Yo no longer works. Update to keep sending Yos.")
+      Text("Yao").font(.yo(96)).foregroundStyle(.white)
+      Text("Update Yao").font(.yo(30)).foregroundStyle(.white)
+      Text("This version of Yao no longer works. Update to keep sending Yaos.")
         .font(.body).foregroundStyle(.white.opacity(0.9)).multilineTextAlignment(.center)
       Spacer()
-      // TestFlight until Yo is in the App Store. Yo Dev: push.sh.
+      // TestFlight until Yao is in the App Store. Yao Dev: push.sh.
       if !Hub.isDevApp, let link = URL(string: "https://testflight.apple.com/join/V3wa1DeX") {
         Button { openURL(link) } label: {
           Text("Update").font(.yo(22)).frame(maxWidth: .infinity)

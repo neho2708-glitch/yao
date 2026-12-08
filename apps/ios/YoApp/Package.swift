@@ -30,7 +30,7 @@ let package = Package(
     // with the core (SharedState.swift); the app's files they use (Sources/YoApp/Shared) are linked into Sources/Extensions.
     .library(name: "YoShare", targets: ["YoShare"]),
     .library(name: "YoNotify", targets: ["YoNotify"]),
-    // The controls (Control Center, Lock Screen, Action button): Send Yo, Yo Back, Yo Camera, Open Yo.
+    // The controls (Control Center, Lock Screen, Action button): Send Yao, Yao Back, Yao Camera, Open Yao.
     .library(name: "YoControls", targets: ["YoControls"]),
   ],
   dependencies: [

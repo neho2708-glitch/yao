@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Usable as `Color.amethyst` and as a shape style (`.background(.amethyst)`), defined once.
 extension ShapeStyle where Self == Color {
-  static var amethyst: Color { Color(hex: 0x9B59B6) }
+  static var amethyst: Color { Color(hex: 0x0B7A85) }
   static var alizarin: Color { Color(hex: 0xE74C3C) }
 }
 
@@ -43,7 +43,7 @@ enum Metrics {
   static let rowFont: CGFloat = 36  // the original's (YOCell.m)
   /// A group's senders, two lines in one bar: the second, fixed size (Android's too: 24 of 36 in an 89 bar).
   static let rowSmallFont: CGFloat = 24
-  /// The title: as tall as the glass buttons beside it, its "Yo" as large as fits.
+  /// The title: as tall as the glass buttons beside it, its "Yao" as large as fits.
   static let titleHeight: CGFloat = 44
   static let titleFont: CGFloat = 30
 }

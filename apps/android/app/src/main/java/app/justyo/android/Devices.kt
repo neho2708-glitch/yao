@@ -226,7 +226,7 @@ private fun YoDevice.title(platform: String) = name?.takeIf { it.isNotEmpty() } 
             }
             return
         } else if (!isLinkCode(text)) {
-            val url = if (text.startsWith("justyo.co/", ignoreCase = true)) "https://$text" else text
+            val url = if (text.startsWith("yao.example/", ignoreCase = true)) "https://$text" else text
             friend = inviteName(url.toUri())?.takeIf(::usernameValid)
         }
         if (offer == null && friend == null) error = invalidCode

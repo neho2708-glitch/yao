@@ -7,14 +7,14 @@
         android:allowBackup="false"
         android:fullBackupContent="false"
         android:icon="@drawable/ic_yo_watch"
-        android:label="Yo"
+        android:label="Yao"
         android:theme="@android:style/Theme.DeviceDefault"
         android:usesCleartextTraffic="false">
         <meta-data
             android:name="com.google.android.wearable.standalone"
             android:value="true" />
         <!-- TODO(push): add FCM on Wear, set com.google.android.wearable.notificationBridgeMode
-             to NO_BRIDGING, and post a local notification with a "Yo Back" action. -->
+             to NO_BRIDGING, and post a local notification with a "Yao Back" action. -->
         <activity
             android:name="app.justyo.android.wear.MainActivity"
             android:exported="true"

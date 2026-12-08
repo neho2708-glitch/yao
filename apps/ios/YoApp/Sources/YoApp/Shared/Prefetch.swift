@@ -159,7 +159,7 @@ enum Prefetch {
   }
 
   /// A token only its holder can give back (`unclaim`); nil while the other process has it. A claim older than
-  /// `underWaySeconds` is taken over. No App Group (Yo Dev): always a token.
+  /// `underWaySeconds` is taken over. No App Group (Yao Dev): always a token.
   static func claim(_ media: YoMedia, again: Bool = false) -> String? {
     let token = UUID().uuidString
     guard let directory, let mark = mark(media) else { return token }
@@ -219,7 +219,7 @@ enum Prefetch {
     try? FileManager.default.removeItem(at: directory)
   }
 
-  /// Never taken (seen elsewhere, or another account's): gone at the hub after its retention (Yo's 14 days, Oy's
+  /// Never taken (seen elsewhere, or another account's): gone at the hub after its retention (Yao's 14 days, Oy's
   /// default 30); the 31 days here outlast either.
   static func sweep() {
     guard let directory,

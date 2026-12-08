@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- The core's texts: English only, never translated (#39: only Settings is, res/values*/settings.xml). -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="settings_title">Yodentity</string>
-    <string name="yo_user">Yo User</string>
+    <string name="settings_title">Yaodentity</string>
+    <string name="yo_user">Yao User</string>
     <string name="hub_unreachable">Could not reach the hub</string>
     <string name="ui_add_group">New Group</string>
     <string name="ui_awesome">Awesome</string>
@@ -10,10 +10,10 @@
     <string name="ui_can_t_open_your_account">Can’t Open Your Account</string>
     <string name="ui_cancel">Cancel</string>
     <string name="ui_done">Done</string>
-    <string name="ui_first_yo_sent">First Yo Sent!</string>
+    <string name="ui_first_yo_sent">First Yao Sent!</string>
     <string name="ui_group_name">Group Name</string>
     <string name="connect_service">Connect %1$s?</string>
-    <string name="connect_service_text">%1$s can Yo you, and sees the Yos you send it.</string>
+    <string name="connect_service_text">%1$s can Yao you, and sees the Yaos you send it.</string>
     <string name="connect_allow">Allow</string>
     <string name="ui_invite">Invite</string>
     <string name="ui_members">Members</string>
@@ -25,11 +25,11 @@
     <string name="ui_remove">Remove</string>
     <string name="ui_rename">Rename</string>
     <string name="ui_sign_out_and_use_recovery_key">Sign Out and Use Recovery Key</string>
-    <string name="ui_they_won_t_get_the_group_s_yos_any_more">They won’t receive any more Yos from this group.</string>
-    <string name="ui_this_version_of_yo_no_longer_works_install_a_newer_build_to_">This version of Yo no longer works. Install a newer build to keep sending Yos.</string>
-    <string name="ui_update_yo">Update Yo</string>
-    <string name="ui_you_won_t_get_its_yos_any_more_a_member_can_add_you_again">You won’t get its Yos any more. A member can add you again.</string>
-    <string name="ui_you_won_t_get_their_yos_unblock_them_in_your_profile">You won’t get their Yos. Unblock them under Yodentity › Account › Blocked.</string>
+    <string name="ui_they_won_t_get_the_group_s_yos_any_more">They won’t receive any more Yaos from this group.</string>
+    <string name="ui_this_version_of_yo_no_longer_works_install_a_newer_build_to_">This version of Yao no longer works. Install a newer build to keep sending Yaos.</string>
+    <string name="ui_update_yo">Update Yao</string>
+    <string name="ui_you_won_t_get_its_yos_any_more_a_member_can_add_you_again">You won’t get its Yaos any more. A member can add you again.</string>
+    <string name="ui_you_won_t_get_their_yos_unblock_them_in_your_profile">You won’t get their Yaos. Unblock them under Yaodentity › Account › Blocked.</string>
     <string name="ui_available">Available</string>
     <string name="ui_undo_send">Undo Send</string>
     <string name="ui_allow_camera_access_in_android_settings_to_send_photos">Allow camera access in Android Settings to send photos.</string>
@@ -49,11 +49,11 @@
     <string name="ui_qr_code">QR code</string>
     <string name="ui_recovery_key_missing">Recovery key missing</string>
     <string name="ui_couldn_t_save_the_recovery_key">Couldn’t save the recovery key</string>
-    <string name="ui_yo_recovery_key_txt">Yo Recovery Key.txt</string>
-    <string name="ui_yo_recovery_key_png">Yo Recovery Key.png</string>
+    <string name="ui_yo_recovery_key_txt">Yao Recovery Key.txt</string>
+    <string name="ui_yo_recovery_key_png">Yao Recovery Key.png</string>
     <string name="ui_close">Close</string>
     <string name="crash_consent_title">Send crash reports?</string>
-    <string name="crash_consent_message">Anonymous crash and error reports help fix Yo. You can change this in Settings › Status.</string>
+    <string name="crash_consent_message">Anonymous crash and error reports help fix Yao. You can change this in Settings › Status.</string>
     <string name="crash_consent_decline">Don’t Send</string>
     <string name="ui_send">Send</string>
     <string name="ui_create">Create</string>
@@ -62,7 +62,7 @@
     <string name="media_sender_in_group">%1$s in %2$s</string>
     <string name="media_unknown_sender">Someone</string>
     <string name="outgoing_photo">Outgoing photo</string>
-<string name="first_sent_explanation">They’ll get “Yo from %1$s” with a sound that says Yo.</string>
+<string name="first_sent_explanation">They’ll get “Yao from %1$s” with a sound that says Yao.</string>
 <string name="saved_state_kept">%1$s\n\nYour saved state is kept until you choose to sign out.</string>
 <string name="block_name">Block %1$s?</string>
 <plurals name="media_items"><item quantity="one">%1$d photo or video</item><item quantity="other">%1$d photos or videos</item></plurals>
@@ -72,16 +72,16 @@
 <string name="ui_account_state_missing_use_your_recovery_key">Account state missing. Use your recovery key.</string>
 <string name="ui_that_doesn_t_match_a_recovery_key_check_it_and_try_again">That doesn’t match a recovery key. Check it and try again.</string>
 <string name="ui_we_couldn_t_find_your_account_check_your_recovery_key">We couldn’t find your account. Check your recovery key.</string>
-<string name="ui_yo_can_t_reach_its_server_check_your_connection_and_try_again">Yo can’t reach its server. Check your connection and try again.</string>
+<string name="ui_yo_can_t_reach_its_server_check_your_connection_and_try_again">Yao can’t reach its server. Check your connection and try again.</string>
 <string name="ui_that_name_is_taken_try_another">That name is taken. Try another.</string>
 <string name="ui_too_many_tries_try_again_later">Too many tries. Try again later.</string>
 <string name="ui_check_the_name_or_choose_a_longer_one">Check the name or choose a longer one.</string>
 <string name="ui_made">%1$s made %2$s</string>
 <string name="ui_left">%1$s left %2$s</string>
 <string name="ui_renamed_the_group_to">%1$s renamed the group to %2$s</string>
-<string name="ui_use_this_recovery_key_to_sign_in_to_yo_on_a_new_phone">Use this recovery key to sign in to Yo on a new phone.</string>
+<string name="ui_use_this_recovery_key_to_sign_in_to_yo_on_a_new_phone">Use this recovery key to sign in to Yao on a new phone.</string>
 <string name="ui_keep_it_safe_and_don_t_share_it">Keep it safe and don’t share it.</string>
-<string name="ui_yo_recovery_key_for">Yo recovery key for %1$s: %2$s</string>
+<string name="ui_yo_recovery_key_for">Yao recovery key for %1$s: %2$s</string>
 <string name="hub_refused">The hub refused this request (%1$d).</string>
 <string name="account_unavailable">Can’t open your account. Sign in again with your recovery key.</string>
 <string name="generic_failure">Something went wrong. Try again.</string>
@@ -89,7 +89,7 @@
 <string name="report_abuse">Abuse</string>
 <string name="report_other">Something Else</string>
 <string name="member_count">%1$d of 20</string>
-<string name="group_unknown_member">Yo User</string>
+<string name="group_unknown_member">Yao User</string>
 <string name="leave_group">Leave %1$s</string>
 <string name="leave_action">Leave</string>
 <string name="retry">Retry</string>
@@ -99,7 +99,7 @@
 <string name="recording">● Recording</string>
 <string name="valid_name">Use at least one letter or emoji and no more than 16 characters.</string>
 <string name="type_name">Type a name.</string>
-<string name="no_passkey">No Yo passkey found. Use your recovery key.</string>
+<string name="no_passkey">No Yao passkey found. Use your recovery key.</string>
 <string name="camera_open_failed">Couldn’t open the camera. Check its permission or try another camera.</string>
 <string name="camera_not_ready">Camera not ready</string>
 <string name="video_too_large">Video is too large. Use a shorter video.</string>
@@ -108,9 +108,9 @@
 <string name="vault_damaged">Damaged vault item</string>
 <string name="sign_in_first">Sign in first</string>
 <string name="photo_unavailable">Photo no longer available</string>
-<string name="icon_negative">Yo!</string>
-<string name="icon_original">Just Yo</string>
-<string name="icon_default">Yo</string>
+<string name="icon_negative">Yao!</string>
+<string name="icon_original">Just Yao</string>
+<string name="icon_default">Yao</string>
 <string name="icon_og2014">2014</string>
 <string name="icon_lilac2015">2015</string>
 <string name="with_members">%1$s with %2$s</string>
@@ -118,39 +118,39 @@
 <string name="member_removed">%1$s removed %2$s from %3$s</string>
 <plurals name="more_members"><item quantity="one">%1$d more</item><item quantity="other">%1$d more</item></plurals>
 <string name="preparing_shared_media">Preparing shared photos and videos…</string>
-<string name="accept_and_yo">Accept and Yo</string>
-<string name="send_yo_action">Send Yo</string>
+<string name="accept_and_yo">Accept and Yao</string>
+<string name="send_yo_action">Send Yao</string>
 <string name="contact_actions">Contact actions</string>
     <string name="terms_consent_prefix">"By continuing you agree to the "</string>
     <string name="terms_of_use">Terms</string>
     <string name="terms_consent_suffix">.</string>
     <string name="recovery_share">Share</string>
-    <string name="tutorial_tap">Tap to Send Yo</string>
+    <string name="tutorial_tap">Tap to Send Yao</string>
     <string name="tutorial_camera">Swipe for Pictures</string>
     <string name="group_row">Group</string>
     <string name="google_backup_needs_device_backup">Turn on Backup by Google in Android Settings (Google › Backup) first. Your account key goes to Google only inside that end-to-end encrypted backup.</string>
     <string name="google_backup_needs_screen_lock">Set a screen lock in Android Settings first. Without it, Google can’t encrypt your account key end to end.</string>
-    <string name="yo_is_updating">Yo is updating…</string>
-    <string name="yo_notification_channel">Yos</string>
-    <string name="yo_followup_channel">Quiet Yo follow-ups</string>
+    <string name="yo_is_updating">Yao is updating…</string>
+    <string name="yo_notification_channel">Yaos</string>
+    <string name="yo_followup_channel">Quiet Yao follow-ups</string>
     <string name="notification_settings_unavailable">Notification settings are unavailable on this device.</string>
     <string name="mute_video">Mute video</string>
     <string name="unmute_video">Unmute video</string>
-    <string name="share_confirmation">Yo %1$s · %2$s</string>
-    <string name="yo_camera">Yo Camera</string>
-    <string name="yo_from">Yo from</string>
-    <string name="yo_widget_description">Your friends and groups, as in Yo, in the order you pick. A tap on a bar sends a Yo.</string>
-    <string name="yo_back_widget_description">Sends a Yo back to whoever sent you the last one.</string>
-    <string name="yo_camera_widget_description">Opens Yo in the camera.</string>
-    <string name="yo_from_widget_description">Shows who sent the last Yo. Tap to open Yo.</string>
+    <string name="share_confirmation">Yao %1$s · %2$s</string>
+    <string name="yo_camera">Yao Camera</string>
+    <string name="yo_from">Yao from</string>
+    <string name="yo_widget_description">Your friends and groups, as in Yao, in the order you pick. A tap on a bar sends a Yao.</string>
+    <string name="yo_back_widget_description">Sends a Yao back to whoever sent you the last one.</string>
+    <string name="yo_camera_widget_description">Opens Yao in the camera.</string>
+    <string name="yo_from_widget_description">Shows who sent the last Yao. Tap to open Yao.</string>
     <string-array name="widget_sample_names" translatable="false">
         <item>ALEX</item>
         <item>SAM</item>
         <item>#CREW</item>
     </string-array>
-    <string name="yo_widget">Yo</string>
+    <string name="yo_widget">Yao</string>
     <string name="widget_choose">Choose friends and groups</string>
-    <string name="yo_back_tile">Yo Back</string>
+    <string name="yo_back_tile">Yao Back</string>
     <string name="passkey_prf_required">This passkey provider did not return a backup key. Use a provider that supports PRF or use your recovery key.</string>
     <string name="ui_add_friends">Add Friends</string>
     <string name="clear_selection">Clear Selection</string>
@@ -161,7 +161,7 @@
     <string name="report">Report</string>
     <string name="unable_to_report">Unable to Report</string>
     <string name="thanks_for_reporting">Thanks for Reporting</string>
-    <string name="block_too">Block %1$s too? You won’t get their Yos.</string>
+    <string name="block_too">Block %1$s too? You won’t get their Yaos.</string>
     <string name="block_action_name">Block %1$s</string>
     <string name="not_now">Not Now</string>
     <string name="rename_name">Rename %1$s</string>
@@ -173,21 +173,21 @@
         <item quantity="one">1 photo waiting to send</item>
         <item quantity="other">%1$d photos waiting to send</item>
     </plurals>
-    <string name="first_sent_turn_on">To get a Yo back, turn on notifications.</string>
+    <string name="first_sent_turn_on">To get a Yao back, turn on notifications.</string>
     <string name="has_a_new_key">%1$s Has a New Key</string>
-    <string name="new_key_explanation">%1$s may have a new phone. If you didn’t expect this, compare safety numbers in Yodentity › Account › Contacts.</string>
+    <string name="new_key_explanation">%1$s may have a new phone. If you didn’t expect this, compare safety numbers in Yaodentity › Account › Contacts.</string>
     <string name="confirm_new_key">Confirm New Key</string>
     <string name="notification_you">You</string>
     <string name="notification_mark_read">Mark as read</string>
-    <string name="yo_back_action">Yo Back</string>
+    <string name="yo_back_action">Yao Back</string>
     <string name="group_empty_delete">Nobody else is in %1$s any more. Delete it?</string>
     <string name="delete_group">Delete Group</string>
-    <string name="code_wants_to_yo">%1$s wants to Yo</string>
+    <string name="code_wants_to_yo">%1$s wants to Yao</string>
     <string name="share_your_code">Share Your Code</string>
     <string name="code_copy_link">Copy link</string>
     <string name="code_link">Link</string>
-    <string name="code_wants">wants to Yo</string>
-    <string name="code_share_text">Yo me on Yo: %1$s</string>
+    <string name="code_wants">wants to Yao</string>
+    <string name="code_share_text">Yao me on Yao: %1$s</string>
     <string name="code_share_picture">Share QR code as picture</string>
     <string name="record_video">Record Video</string>
     <string name="stop_and_send_video">Stop and Send Video</string>
@@ -199,7 +199,7 @@
     <string name="md_link_from">Link from Another Device</string>
     <string name="md_use_key">No other device? Use a Key</string>
     <string name="md_link_this">Link This Device</string>
-    <string name="md_instructions">On your other device, open Yo and scan this code with Yo’s camera.</string>
+    <string name="md_instructions">On your other device, open Yao and scan this code with Yao’s camera.</string>
     <string name="md_waiting">Waiting for your other device… · expires in %1$d:%2$02d</string>
     <string name="md_show_code">Can’t Scan? Show Code</string>
     <string name="md_copy_code">Copy Code</string>
@@ -207,10 +207,10 @@
     <string name="md_getting_account">Getting your account from your other device.</string>
     <string name="md_limit">16 Devices</string>
     <string name="md_limit_message">Your account has the most devices it can have. Choose one to remove; it gets signed out.</string>
-    <string name="md_limit_remove_other">Your account has 16 devices. Remove one on your other device in Yodentity › Devices, then try again.</string>
+    <string name="md_limit_remove_other">Your account has 16 devices. Remove one on your other device in Yaodentity › Devices, then try again.</string>
     <string name="md_replace">Remove and Link</string>
     <string name="md_expired">The code expired. Make a new one.</string>
     <string name="md_try_again">Try Again</string>
-    <string name="md_wrong_scanner_signed_out">That’s a code to link a device. Scan it with Yo on a device that is already signed in.</string>
+    <string name="md_wrong_scanner_signed_out">That’s a code to link a device. Scan it with Yao on a device that is already signed in.</string>
     <string name="md_device_added">New Device Linked</string>
 </resources>

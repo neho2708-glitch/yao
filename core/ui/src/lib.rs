@@ -48,10 +48,10 @@ macro_rules! copy {
 }
 
 copy! {
-    Yo => ("Yo", "Yo"),
-    YoBang => ("Yo!", "Yo!"),
+    Yo => ("Yao", "Yao"),
+    YoBang => ("Yao!", "Yao!"),
     Sent => ("Sent", "Gesendet"),
-    SentYo => ("Sent Yo", "Yo gesendet"),
+    SentYo => ("Sent Yao", "Yao gesendet"),
     SentPhoto => ("Sent 📷", "📷 gesendet"),
     SentVideo => ("Sent 🎥", "🎥 gesendet"),
     Sending => ("Sending", "Wird gesendet"),
@@ -62,42 +62,42 @@ copy! {
     TooManyTries => ("Too Many Tries · Wait a Moment", "Zu viele Versuche · Kurz warten"),
     SomethingWentWrong => ("Something Went Wrong", "Etwas ist schiefgelaufen"),
     Canceled => ("Canceled", "Abgebrochen"),
-    NoAnswer => ("No Yo to answer", "Kein Yo zum Antworten"),
-    NoAnswerYet => ("No Yo to answer yet.", "Noch kein Yo zum Antworten."),
-    NoYo => ("No Yo", "Kein Yo"),
-    NoYoBack => ("No Yo back", "Kein Yo zurück"),
-    YoBack => ("Yo Back", "Yo zurück"),
-    YoBackActivity => ("Yo back", "Yo zurück"),
-    StaleYo => ("Yo?", "Yo?"),
+    NoAnswer => ("No Yao to answer", "Kein Yao zum Antworten"),
+    NoAnswerYet => ("No Yao to answer yet.", "Noch kein Yao zum Antworten."),
+    NoYo => ("No Yao", "Kein Yao"),
+    NoYoBack => ("No Yao back", "Kein Yao zurück"),
+    YoBack => ("Yao Back", "Yao zurück"),
+    YoBackActivity => ("Yao back", "Yao zurück"),
+    StaleYo => ("Yao?", "Yao?"),
     TurnOnNotifications => ("Turn On Notifications", "Mitteilungen aktivieren"),
     NotificationsOff => ("Notifications Are Off", "Mitteilungen sind aus"),
-    NotificationsHint => ("Yos can't reach you. Opens Settings to turn on notifications for Yo.", "Yos können dich nicht erreichen. Öffnet die Einstellungen für Mitteilungen von Yo."),
-    NotificationFallback => ("You may have received a Yo", "Du hast möglicherweise ein Yo erhalten"),
+    NotificationsHint => ("Yaos can't reach you. Opens Settings to turn on notifications for Yao.", "Yaos können dich nicht erreichen. Öffnet die Einstellungen für Mitteilungen von Yao."),
+    NotificationFallback => ("You may have received a Yao", "Du hast möglicherweise ein Yao erhalten"),
     Group => ("Group", "Gruppe"),
     FailedToSend => ("Failed to Send", "Senden fehlgeschlagen"),
-    WidgetEmpty => ("Open Yo to see your friends here.", "Öffne Yo, um hier deine Freunde zu sehen."),
-    WidgetFriend => ("Yo a Friend", "Yo an einen Freund"),
-    WidgetFriendIntent => ("Sends a Yo to a friend or group.", "Sendet ein Yo an einen Freund oder eine Gruppe."),
-    WidgetFriendDescription => ("A tap sends a Yo. Your top friend, or the one you pick.", "Tippen sendet ein Yo an deinen ersten oder ausgewählten Freund."),
+    WidgetEmpty => ("Open Yao to see your friends here.", "Öffne Yao, um hier deine Freunde zu sehen."),
+    WidgetFriend => ("Yao a Friend", "Yao an einen Freund"),
+    WidgetFriendIntent => ("Sends a Yao to a friend or group.", "Sendet ein Yao an einen Freund oder eine Gruppe."),
+    WidgetFriendDescription => ("A tap sends a Yao. Your top friend, or the one you pick.", "Tippen sendet ein Yao an deinen ersten oder ausgewählten Freund."),
     WidgetListIntent => ("Your friends and groups, in your order. None: the top of your list.", "Deine Freunde und Gruppen in deiner Reihenfolge. Ohne Auswahl wird der Listenanfang angezeigt."),
-    WidgetListDescription => ("Your friends and groups, as in Yo, in the order you pick. A tap on a bar sends a Yo.", "Deine Freunde und Gruppen wie in Yo, in deiner Reihenfolge. Tippe auf eine Zeile, um ein Yo zu senden."),
-    WidgetBackDescription => ("Sends a Yo back to whoever sent you the last one.", "Sendet ein Yo an die Person zurück, die dir zuletzt eines gesendet hat."),
-    ShareQueued => ("Sends when you open Yo", "Wird beim Öffnen von Yo gesendet"),
-    ShareUnavailable => ("Sharing to Yo isn’t set up on this iPhone yet.", "Teilen mit Yo ist auf diesem iPhone noch nicht eingerichtet."),
-    ShareAddFriend => ("Add a friend in Yo first.", "Füge zuerst einen Freund in Yo hinzu."),
+    WidgetListDescription => ("Your friends and groups, as in Yao, in the order you pick. A tap on a bar sends a Yao.", "Deine Freunde und Gruppen wie in Yao, in deiner Reihenfolge. Tippe auf eine Zeile, um ein Yao zu senden."),
+    WidgetBackDescription => ("Sends a Yao back to whoever sent you the last one.", "Sendet ein Yao an die Person zurück, die dir zuletzt eines gesendet hat."),
+    ShareQueued => ("Sends when you open Yao", "Wird beim Öffnen von Yao gesendet"),
+    ShareUnavailable => ("Sharing to Yao isn’t set up on this iPhone yet.", "Teilen mit Yao ist auf diesem iPhone noch nicht eingerichtet."),
+    ShareAddFriend => ("Add a friend in Yao first.", "Füge zuerst einen Freund in Yao hinzu."),
     VideoTooLong => ("Video too long", "Video zu lang"),
-    NotOnYo => ("Not on Yo", "Nicht auf Yo"),
+    NotOnYo => ("Not on Yao", "Nicht auf Yao"),
     GroupEmpty => ("Group Is Empty", "Gruppe ist leer"),
     ConfirmNewKey => ("Confirm New Key", "Neuen Schlüssel bestätigen"),
     Blocked => ("Blocked", "Blockiert"),
     NeedsUpdate => ("Needs Update", "Update erforderlich"),
     AlreadyAdded => ("Already Added", "Bereits hinzugefügt"),
     Someone => ("Someone", "Jemand"),
-    YoUser => ("Yo User", "Yo-Nutzer"),
+    YoUser => ("Yao User", "Yao-Nutzer"),
     ThatSimple => ("It’s that simple.", "So einfach ist das."),
     SignUp => ("Sign Up", "Registrieren"),
     SignIn => ("Sign In", "Anmelden"),
-    GotYo => ("Got Yo?", "Schon bei Yo?"),
+    GotYo => ("Got Yao?", "Schon bei Yao?"),
     NotListed => ("Not listed?", "Nicht dabei?"),
     UseAKey => ("Use a Key", "Schlüssel verwenden"),
     NoAccountInICloud => ("No account found in iCloud", "Kein Konto in iCloud gefunden"),
@@ -115,9 +115,9 @@ copy! {
     NoConnection => ("No Connection", "Keine Verbindung"),
     CheckDateTime => ("Check Your Phone’s Date & Time", "Datum & Uhrzeit des Telefons prüfen"),
     ThatsYou => ("That’s You", "Das bist du"),
-    InviteAddYo => ("Add to your list and send a Yo?", "Zu deiner Liste hinzufügen und ein Yo senden?"),
-    InviteYo => ("Send a Yo?", "Ein Yo senden?"),
-    AddAndYo => ("Add & Yo", "Hinzufügen & Yo"),
+    InviteAddYo => ("Add to your list and send a Yao?", "Zu deiner Liste hinzufügen und ein Yao senden?"),
+    InviteYo => ("Send a Yao?", "Ein Yao senden?"),
+    AddAndYo => ("Add & Yao", "Hinzufügen & Yao"),
     Cancel => ("Cancel", "Abbrechen"),
     RecoveryKeyTitle => ("Recovery Key", "Wiederherstellungsschlüssel"),
     RecoveryKeyLine => ("Keep it safe. It brings your account back.", "Bewahre ihn sicher auf. Er bringt dein Konto zurück."),
@@ -159,7 +159,7 @@ pub enum Problem {
     NotSent,
     /// Sends the hub has not taken yet; they go by themselves (the banner goes when they went).
     Waiting,
-    /// The phone's date and time are off beyond what Yo corrects by the hub's (spec 4.1): the user sets them.
+    /// The phone's date and time are off beyond what Yao corrects by the hub's (spec 4.1): the user sets them.
     WrongClock,
     /// Refused for good, or something else broke.
     Failed,
@@ -209,9 +209,9 @@ pub fn invited_you(name: &str, lang: Language) -> String {
 
 pub fn counted(count: i64) -> String {
     if count <= 1 {
-        "Yo".into()
+        "Yao".into()
     } else {
-        format!("{count}× Yo")
+        format!("{count}× Yao")
     }
 }
 
@@ -266,10 +266,10 @@ pub fn sound_slot(playing: &[bool]) -> Option<u32> {
 
 pub fn notification_line(name: &str, kind: list::Kind, request: bool, lang: Language) -> String {
     if request {
-        let prefix = lang.choose("Yo Request from", "Yo-Anfrage von");
+        let prefix = lang.choose("Yao Request from", "Yao-Anfrage von");
         return format!("{prefix} {name}");
     }
-    let mut line = arrival_line("Yo", name, lang);
+    let mut line = arrival_line("Yao", name, lang);
     if kind != list::Kind::Yo {
         line.push(' ');
         line.push_str(kind.sign());
@@ -277,8 +277,8 @@ pub fn notification_line(name: &str, kind: list::Kind, request: bool, lang: Lang
     line
 }
 
-/// The text of a Yo shown as a message from its sender (a communication notification), whose name is the title: "Yo",
-/// "Yo 📷"; a group's (titled with the group) names the sender, "Mia: Yo". A request keeps its line.
+/// The text of a Yao shown as a message from its sender (a communication notification), whose name is the title: "Yao",
+/// "Yao 📷"; a group's (titled with the group) names the sender, "Mia: Yao". A request keeps its line.
 pub fn notification_body(sender: Option<&str>, kind: list::Kind, request: bool, lang: Language) -> String {
     if request {
         return notification_line(sender.unwrap_or_default(), kind, request, lang);
@@ -312,13 +312,13 @@ pub fn notification_id(event_id: &str) -> String {
     format!("yo:{event_id}")
 }
 
-/// Which of the new Yos ring (the new Yos' conversations in delivery order): every one of them. The rule lives here,
+/// Which of the new Yaos ring (the new Yaos' conversations in delivery order): every one of them. The rule lives here,
 /// so the app, its notification service and Android ask one place; the system's own limits apply on top.
 pub fn notification_sounds(new: &[String]) -> Vec<bool> {
     new.iter().map(|_| true).collect()
 }
 
-/// The Yos of one conversation that one fetch brought: all of them, and how many of those brought a photo or a
+/// The Yaos of one conversation that one fetch brought: all of them, and how many of those brought a photo or a
 /// video.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub struct NotificationTally {
@@ -348,8 +348,8 @@ fn grouped(count: u32, lang: Language) -> String {
     out
 }
 
-/// One conversation's notification for what one fetch brought: one Yo as `notification_line` says it ("Yo from Mia
-/// in #Hey 📷"), several counted ("5× Yo from Leo · 1 photo", "3× Yo in #CREW · 1 video"). `name`: the sender;
+/// One conversation's notification for what one fetch brought: one Yao as `notification_line` says it ("Yao from Mia
+/// in #Hey 📷"), several counted ("5× Yao from Leo · 1 photo", "3× Yao in #CREW · 1 video"). `name`: the sender;
 /// `group`: the group's name, if it is a group.
 pub fn notification_conversation_line(
     tally: NotificationTally,
@@ -373,8 +373,8 @@ pub fn notification_conversation_line(
     notification_summary_line(tally, name, group, request, lang)
 }
 
-/// A conversation's count notification: "12× Yo from Leo · 2 photos", in a group "12× Yo in #CREW · 1 video",
-/// a request's "12× Yo Request from Leo". `group`: the group's name (one "#", whether it brings its own or not).
+/// A conversation's count notification: "12× Yao from Leo · 2 photos", in a group "12× Yao in #CREW · 1 video",
+/// a request's "12× Yao Request from Leo". `group`: the group's name (one "#", whether it brings its own or not).
 pub fn notification_summary_line(
     tally: NotificationTally,
     name: &str,
@@ -384,9 +384,9 @@ pub fn notification_summary_line(
 ) -> String {
     let yos = format!("{}× ", grouped(tally.yos, lang));
     let mut line = match group {
-        Some(group) => format!("{yos}Yo {} #{}", lang.choose("in", "in"), group.strip_prefix('#').unwrap_or(group)),
+        Some(group) => format!("{yos}Yao {} #{}", lang.choose("in", "in"), group.strip_prefix('#').unwrap_or(group)),
         None if request => format!("{yos}{}", notification_line(name, list::Kind::Yo, true, lang)),
-        None => format!("{yos}{}", arrival_line("Yo", name, lang)),
+        None => format!("{yos}{}", arrival_line("Yao", name, lang)),
     };
     let media = [
         (tally.photos, lang.choose("photo", "Foto"), lang.choose("photos", "Fotos")),
@@ -437,7 +437,7 @@ pub fn activity_words(
         }
         (Compact | LockScreen, Failed) | (Compact, Nobody) => Text::NoYo.get(lang).into(),
         (LockScreen, Nobody) => Text::NoYoBack.get(lang).into(),
-        (LockScreen, _) if has_others => format!("{total} Yo"),
+        (LockScreen, _) if has_others => format!("{total} Yao"),
         (_, _) if count > 1 => counted(count),
         (LockScreen, _) if back => Text::YoBackActivity.get(lang).into(),
         _ => Text::Yo.get(lang).into(),
@@ -581,11 +581,11 @@ pub fn android_notification_line(name: Option<&str>, group: Option<&str>, kind: 
     notification_line(&from, kind, false, lang)
 }
 
-/// A request row's title: "Yo Request from Mia", or "Yo Request: #Hey" for a group (one "#", whether the name
+/// A request row's title: "Yao Request from Mia", or "Yao Request: #Hey" for a group (one "#", whether the name
 /// brings its own or not). Shown whole: where it does not fit, the apps take the bar's small size, never a cut.
 pub fn request_row(name: &str, group: bool, lang: Language) -> String {
     if group {
-        let prefix = lang.choose("Yo Request", "Yo-Anfrage");
+        let prefix = lang.choose("Yao Request", "Yao-Anfrage");
         format!("{prefix}: #{}", name.strip_prefix('#').unwrap_or(name))
     } else {
         notification_line(name, list::Kind::Yo, true, lang)
@@ -602,7 +602,7 @@ pub fn age(elapsed_ms: i64) -> String {
     }
 }
 
-/// Which way a bar's last Yo went.
+/// Which way a bar's last Yao went.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Direction {
     Sent,
@@ -610,7 +610,7 @@ pub enum Direction {
     Never,
 }
 
-/// A bar's last Yo either way, as its menu (and its swipe) says it: "Yo now", "Yo 7m ago", "No Yo yet". The newer of the
+/// A bar's last Yao either way, as its menu (and its swipe) says it: "Yao now", "Yao 7m ago", "No Yao yet". The newer of the
 /// last sent and last received (milliseconds); a tie is the sent one.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct LastActivity {
@@ -621,7 +621,7 @@ pub struct LastActivity {
 pub fn last_activity(sent_ms: Option<i64>, received_ms: Option<i64>, now_ms: i64, lang: Language) -> LastActivity {
     let (at, direction) = match (sent_ms, received_ms) {
         (None, None) => {
-            return LastActivity { text: lang.choose("No Yo yet", "Noch kein Yo").into(), direction: Direction::Never };
+            return LastActivity { text: lang.choose("No Yao yet", "Noch kein Yao").into(), direction: Direction::Never };
         }
         (Some(sent), Some(received)) if received > sent => (received, Direction::Received),
         (Some(sent), _) => (sent, Direction::Sent),
@@ -629,10 +629,10 @@ pub fn last_activity(sent_ms: Option<i64>, received_ms: Option<i64>, now_ms: i64
     };
     let age = age(now_ms - at);
     let text = match (age.as_str(), lang) {
-        ("now", Language::English) => "Yo now".into(),
-        ("now", Language::German) => "Yo gerade eben".into(),
-        (_, Language::English) => format!("Yo {age} ago"),
-        (_, Language::German) => format!("Yo vor {age}"),
+        ("now", Language::English) => "Yao now".into(),
+        ("now", Language::German) => "Yao gerade eben".into(),
+        (_, Language::English) => format!("Yao {age} ago"),
+        (_, Language::German) => format!("Yao vor {age}"),
     };
     LastActivity { text, direction }
 }
@@ -651,23 +651,23 @@ mod tests {
         assert_eq!(age(1439 * 60_000), "23h");
         assert_eq!(age(1440 * 60_000), "1d");
         let never = last_activity(None, None, 0, English);
-        assert_eq!((never.text.as_str(), never.direction), ("No Yo yet", Direction::Never));
+        assert_eq!((never.text.as_str(), never.direction), ("No Yao yet", Direction::Never));
         let sent = last_activity(Some(1_000), Some(1_000), 7 * 60_000 + 1_000, English);
-        assert_eq!((sent.text.as_str(), sent.direction), ("Yo 7m ago", Direction::Sent));
+        assert_eq!((sent.text.as_str(), sent.direction), ("Yao 7m ago", Direction::Sent));
         let back = last_activity(Some(0), Some(30_000), 60_000, English);
-        assert_eq!((back.text.as_str(), back.direction), ("Yo now", Direction::Received));
-        assert_eq!(last_activity(None, Some(0), 2 * 86_400_000, German).text, "Yo vor 2d");
+        assert_eq!((back.text.as_str(), back.direction), ("Yao now", Direction::Received));
+        assert_eq!(last_activity(None, Some(0), 2 * 86_400_000, German).text, "Yao vor 2d");
     }
 
     #[test]
     fn count_and_send_copy() {
         for single in [i64::MIN, -1, 0, 1] {
-            assert_eq!(counted(single), "Yo");
+            assert_eq!(counted(single), "Yao");
         }
-        assert_eq!(counted(i64::MAX), "9223372036854775807× Yo");
-        assert_eq!(send_words(&counted(2), false, English), "Sent 2× Yo!");
-        assert_eq!(send_words(&counted(1), true, English), "Sending Yo!");
-        assert_eq!(send_words(&counted(2), false, German), "2× Yo gesendet!");
+        assert_eq!(counted(i64::MAX), "9223372036854775807× Yao");
+        assert_eq!(send_words(&counted(2), false, English), "Sent 2× Yao!");
+        assert_eq!(send_words(&counted(1), true, English), "Sending Yao!");
+        assert_eq!(send_words(&counted(2), false, German), "2× Yao gesendet!");
     }
 
     #[test]
@@ -685,9 +685,9 @@ mod tests {
         assert_eq!(invited_you("Mia", English), "Mia invited you");
         assert_eq!(invited_you("Mia", German), "Mia hat dich eingeladen");
         // A scanned invite asks before it adds and sends (both apps' alert).
-        assert_eq!(Text::InviteAddYo.get(English), "Add to your list and send a Yo?");
-        assert_eq!(Text::InviteYo.get(English), "Send a Yo?");
-        assert_eq!(Text::AddAndYo.get(English), "Add & Yo");
+        assert_eq!(Text::InviteAddYo.get(English), "Add to your list and send a Yao?");
+        assert_eq!(Text::InviteYo.get(English), "Send a Yao?");
+        assert_eq!(Text::AddAndYo.get(English), "Add & Yao");
         assert_eq!(Text::Cancel.get(German), "Abbrechen");
     }
 
@@ -696,36 +696,36 @@ mod tests {
         assert_eq!(name_cuts("Chris"), ["Chr…"]);
         assert_eq!(name_cuts("abcd"), Vec::<String>::new());
         assert_eq!(name_cuts("👨‍👩‍👧‍👦🇩🇪e\u{301}✋🏾X"), ["👨‍👩‍👧‍👦🇩🇪e\u{301}…"]);
-        assert_eq!(arrival_lines(2, "مرحبا", English), ["2× Yo from مرحبا", "2× Yo from مرح…", "2× Yo"]);
-        assert_eq!(arrival_lines(1, "", English), ["Yo from ", "Yo"]);
+        assert_eq!(arrival_lines(2, "مرحبا", English), ["2× Yao from مرحبا", "2× Yao from مرح…", "2× Yao"]);
+        assert_eq!(arrival_lines(1, "", English), ["Yao from ", "Yao"]);
         let name = "あ".repeat(1000);
         let candidates = arrival_lines(123, &name, English);
         assert_eq!(candidates.len(), 998);
-        assert!(candidates.iter().all(|line| line.starts_with("123× Yo")));
-        assert_eq!(candidates.last().unwrap(), "123× Yo");
-        assert_eq!(arrival_lines(1, "Mia", German), ["Yo von Mia", "Yo"]);
+        assert!(candidates.iter().all(|line| line.starts_with("123× Yao")));
+        assert_eq!(candidates.last().unwrap(), "123× Yao");
+        assert_eq!(arrival_lines(1, "Mia", German), ["Yao von Mia", "Yao"]);
     }
 
     #[test]
     fn notification_copy_and_every_yo_rings() {
-        assert_eq!(notification_line("Mia", Yo, false, English), "Yo from Mia");
-        assert_eq!(notification_line("Mia", Photo, true, English), "Yo Request from Mia");
-        assert_eq!(notification_line("Mia", Photo, false, English), "Yo from Mia 📷");
-        assert_eq!(notification_line("Mia", Video, false, German), "Yo von Mia 🎥");
+        assert_eq!(notification_line("Mia", Yo, false, English), "Yao from Mia");
+        assert_eq!(notification_line("Mia", Photo, true, English), "Yao Request from Mia");
+        assert_eq!(notification_line("Mia", Photo, false, English), "Yao from Mia 📷");
+        assert_eq!(notification_line("Mia", Video, false, German), "Yao von Mia 🎥");
         assert_eq!(notification_group_name("Mia", "Hey", English), "Mia in #Hey");
         assert_eq!(notification_group_name("Mia", "#Hey", English), "Mia in #Hey");
         assert_eq!(notification_group_name("Mia", "", English), "Mia");
-        assert_eq!(notification_body(None, Yo, false, English), "Yo");
-        assert_eq!(notification_body(None, Photo, false, German), "Yo 📷");
-        assert_eq!(notification_body(Some("Mia"), Video, false, English), "Mia: Yo 🎥");
-        assert_eq!(notification_body(Some(""), Yo, false, English), "Yo");
-        assert_eq!(notification_body(Some("Mia"), Yo, true, English), "Yo Request from Mia");
+        assert_eq!(notification_body(None, Yo, false, English), "Yao");
+        assert_eq!(notification_body(None, Photo, false, German), "Yao 📷");
+        assert_eq!(notification_body(Some("Mia"), Video, false, English), "Mia: Yao 🎥");
+        assert_eq!(notification_body(Some(""), Yo, false, English), "Yao");
+        assert_eq!(notification_body(Some("Mia"), Yo, true, English), "Yao Request from Mia");
         let user = notification_thread("user", None);
         let group = notification_thread("user", Some("id"));
         assert_eq!(user, "user");
         assert_eq!(group, "group:id");
         assert_eq!(notification_id("id/user/123"), "yo:id/user/123");
-        // Every Yo rings: a burst from one sender, two senders, a group.
+        // Every Yao rings: a burst from one sender, two senders, a group.
         let new = [user.clone(), user.clone(), user.clone(), group.clone(), group];
         assert_eq!(notification_sounds(&new), [true; 5]);
         assert!(notification_sounds(&[]).is_empty());
@@ -741,38 +741,38 @@ mod tests {
         let line = |kinds: &[list::Kind], group, lang| {
             notification_conversation_line(NotificationTally::of(kinds), "Leo", group, false, lang)
         };
-        assert_eq!(line(&[Yo], None, English), "Yo from Leo");
-        assert_eq!(line(&[Photo], None, English), "Yo from Leo 📷");
-        assert_eq!(line(&[Video], Some("#CREW"), German), "Yo von Leo in #CREW 🎥");
-        assert_eq!(line(&[Yo; 5], None, English), "5× Yo from Leo");
-        assert_eq!(line(&[Yo, Photo, Yo], Some("CREW"), English), "3× Yo in #CREW · 1 photo");
+        assert_eq!(line(&[Yo], None, English), "Yao from Leo");
+        assert_eq!(line(&[Photo], None, English), "Yao from Leo 📷");
+        assert_eq!(line(&[Video], Some("#CREW"), German), "Yao von Leo in #CREW 🎥");
+        assert_eq!(line(&[Yo; 5], None, English), "5× Yao from Leo");
+        assert_eq!(line(&[Yo, Photo, Yo], Some("CREW"), English), "3× Yao in #CREW · 1 photo");
         assert_eq!(
             notification_conversation_line(NotificationTally::of(&[Yo]), "Leo", None, true, English),
-            "Yo Request from Leo"
+            "Yao Request from Leo"
         );
         let tally = |yos, photos, videos| NotificationTally { yos, photos, videos };
-        assert_eq!(notification_summary_line(tally(12, 0, 0), "Leo", None, false, English), "12× Yo from Leo");
+        assert_eq!(notification_summary_line(tally(12, 0, 0), "Leo", None, false, English), "12× Yao from Leo");
         assert_eq!(
             notification_summary_line(tally(12, 2, 0), "Leo", None, false, English),
-            "12× Yo from Leo · 2 photos"
+            "12× Yao from Leo · 2 photos"
         );
         assert_eq!(
             notification_summary_line(tally(6, 1, 1), "Leo", None, false, German),
-            "6× Yo von Leo · 1 Foto · 1 Video"
+            "6× Yao von Leo · 1 Foto · 1 Video"
         );
         assert_eq!(
             notification_summary_line(tally(12, 0, 3), "Mia", Some("CREW"), false, English),
-            "12× Yo in #CREW · 3 videos"
+            "12× Yao in #CREW · 3 videos"
         );
         assert_eq!(
             notification_summary_line(tally(12, 2, 0), "Mia", Some("#CREW"), false, German),
-            "12× Yo in #CREW · 2 Fotos"
+            "12× Yao in #CREW · 2 Fotos"
         );
-        assert_eq!(notification_summary_line(tally(7, 0, 0), "Leo", None, true, English), "7× Yo Request from Leo");
-        assert_eq!(notification_summary_line(tally(1234, 0, 0), "Leo", None, false, English), "1,234× Yo from Leo");
+        assert_eq!(notification_summary_line(tally(7, 0, 0), "Leo", None, true, English), "7× Yao Request from Leo");
+        assert_eq!(notification_summary_line(tally(1234, 0, 0), "Leo", None, false, English), "1,234× Yao from Leo");
         assert_eq!(
             notification_summary_line(tally(1234567, 0, 0), "Leo", None, false, German),
-            "1.234.567× Yo von Leo"
+            "1.234.567× Yao von Leo"
         );
         assert_eq!(grouped(999, German), "999");
     }
@@ -809,19 +809,19 @@ mod tests {
             activity_words(outcome, place, stale, count, 4, others, back, English)
         };
         for place in [Compact, Expanded, LockScreen] {
-            assert_eq!(words(Sending, place, true, 2, false, false), "Yo?");
+            assert_eq!(words(Sending, place, true, 2, false, false), "Yao?");
         }
-        assert_eq!(words(Sending, Expanded, false, 1, false, false), "Sending Yo!");
-        assert_eq!(words(Sent, Expanded, false, 2, true, false), "Sent 4× Yo!");
+        assert_eq!(words(Sending, Expanded, false, 1, false, false), "Sending Yao!");
+        assert_eq!(words(Sent, Expanded, false, 2, true, false), "Sent 4× Yao!");
         assert_eq!(words(Failed, Expanded, false, 1, false, false), "Not Sent");
-        assert_eq!(words(Nobody, Expanded, false, 1, false, false), "No Yo to answer");
-        assert_eq!(words(Failed, LockScreen, false, 2, true, true), "No Yo");
-        assert_eq!(words(Nobody, Compact, false, 1, false, false), "No Yo");
-        assert_eq!(words(Nobody, LockScreen, false, 1, false, false), "No Yo back");
-        assert_eq!(words(Sent, LockScreen, false, 1, false, true), "Yo back");
-        assert_eq!(words(Sent, LockScreen, false, 2, false, true), "2× Yo");
-        assert_eq!(words(Sent, LockScreen, false, 2, true, true), "4 Yo");
-        assert_eq!(words(Sending, Compact, false, 1, false, false), "Yo");
+        assert_eq!(words(Nobody, Expanded, false, 1, false, false), "No Yao to answer");
+        assert_eq!(words(Failed, LockScreen, false, 2, true, true), "No Yao");
+        assert_eq!(words(Nobody, Compact, false, 1, false, false), "No Yao");
+        assert_eq!(words(Nobody, LockScreen, false, 1, false, false), "No Yao back");
+        assert_eq!(words(Sent, LockScreen, false, 1, false, true), "Yao back");
+        assert_eq!(words(Sent, LockScreen, false, 2, false, true), "2× Yao");
+        assert_eq!(words(Sent, LockScreen, false, 2, true, true), "4 Yao");
+        assert_eq!(words(Sending, Compact, false, 1, false, false), "Yao");
         let others = ["B".into(), "A".into()];
         assert_eq!(activity_names("C", &others, true, false), "A · B · C");
         assert_eq!(activity_names("C", &others, false, false), "C");
@@ -878,10 +878,10 @@ mod tests {
         for flags in 0..8 {
             assert_eq!(widget_eligible(flags & 1 != 0, flags & 2 != 0, flags & 4 != 0), flags == 0);
         }
-        assert_eq!(android_notification_line(None, None, Yo, English), "You may have received a Yo");
-        assert_eq!(android_notification_line(Some("Mia"), Some("#Hey"), Video, English), "Yo from Mia in #Hey 🎥");
-        assert_eq!(request_row("Hey", true, English), "Yo Request: #Hey");
-        assert_eq!(request_row("#FAMILIE", true, English), "Yo Request: #FAMILIE");
+        assert_eq!(android_notification_line(None, None, Yo, English), "You may have received a Yao");
+        assert_eq!(android_notification_line(Some("Mia"), Some("#Hey"), Video, English), "Yao from Mia in #Hey 🎥");
+        assert_eq!(request_row("Hey", true, English), "Yao Request: #Hey");
+        assert_eq!(request_row("#FAMILIE", true, English), "Yao Request: #FAMILIE");
     }
 
     #[test]

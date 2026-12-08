@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Yo App Mockup</title>
+<title>Yao App Mockup</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap">
 <style>
-  /* Measured from Yo Dev in the iOS 26 Simulator (iPhone 17 Pro, 402×874 pt) and the SwiftUI sources:
+  /* Measured from Yao Dev in the iOS 26 Simulator (iPhone 17 Pro, 402×874 pt) and the SwiftUI sources:
      Brand.swift (rows, amethyst, Montserrat-Bold, row height 89 / font 36), Settings.swift (half sheet 520,
-     Yodentity), SettingsRows.swift (Tile 29 pt, radius 7, gap 14). */
-  :root { --amethyst:#9b59b6; --alizarin:#e74c3c; --grouped:#f2f2f7; --label:#000; --sub:#8a8a8e; --sep:#e3e3e8; --chev:#c4c4c7;
+     Yaodentity), SettingsRows.swift (Tile 29 pt, radius 7, gap 14). */
+  :root { --amethyst:#0b7a85; --alizarin:#e74c3c; --grouped:#f2f2f7; --label:#000; --sub:#8a8a8e; --sep:#e3e3e8; --chev:#c4c4c7;
           --blue:#007aff; --green:#34c759; --red:#ff3b30; --gray:#8e8e93; --yo:'Montserrat', system-ui, sans-serif;
           --sys:-apple-system, 'SF Pro Text', 'Inter', system-ui, sans-serif; --page:#e5e5ea; --panel:#fff; --ink:#111; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --page:#1c1c1e; --panel:#2c2c2e; --ink:#f2f2f7; } }
@@ -22,7 +22,7 @@
   .side h2 { font-size:13px; text-transform:uppercase; color:#8e8e93; margin:12px 8px 4px; }
   .side h2:first-child { margin-top:0; }
   .side a { display:block; padding:5px 8px; border-radius:8px; cursor:pointer; font-size:14px; color:var(--ink); text-decoration:none; }
-  .side a:hover { background:rgba(155,89,182,.15); } .side a.on { background:var(--amethyst); color:#fff; }
+  .side a:hover { background:rgba(11,122,133,.15); } .side a.on { background:var(--amethyst); color:#fff; }
   .side a.sub { padding-left:22px; }
   .phonewrap { display:flex; flex-direction:column; align-items:center; gap:8px; }
   .phonewrap > .tag { font-size:13px; font-weight:600; color:#888; }
@@ -151,8 +151,8 @@
     <label>Devices on the account: <b id="nd">1</b><input type="range" id="ndev" min="1" max="16" value="1"></label>
     <label><input type="checkbox" id="second"> Second device (two phones side by side)</label>
     <div>
-      <button id="incoming">Stranger wants to Yo</button>
-      <button id="friendyo">Anna Yos you</button>
+      <button id="incoming">Stranger wants to Yao</button>
+      <button id="friendyo">Anna Yaos you</button>
       <button id="approve">Old device confirms link</button>
       <button id="feedFriend">Scanner reads a friend code</button>
       <button id="feedDevice">Scanner reads a device code</button>
@@ -160,7 +160,7 @@
     </div>
     <p><button id="reset">Reset everything</button></p>
     <p><b>Sign-up:</b> taken <code>anna</code> <code>peter</code> <code>chris</code>; reserved <code>apple</code> <code>admin</code>. After Sign Up the app lands on the list.</p>
-    <p><b>Linking (§2.5):</b> turn on “Second device”. Right: Got Yo? Sign In › Link from Another Device shows a QR. Left: Settings › Account › Security › Devices › Add Device › scan. One confirming tap. At 16 devices the new one picks one to replace.</p>
+    <p><b>Linking (§2.5):</b> turn on “Second device”. Right: Got Yao? Sign In › Link from Another Device shows a QR. Left: Settings › Account › Security › Devices › Add Device › scan. One confirming tap. At 16 devices the new one picks one to replace.</p>
     <p><b>Settings (proposal):</b> Devices, Recovery Key and Passkey live in Account › Security; one scanner (QR at the profile card, or Add Device) reads friend and device codes; App Icon and Left-Handed grouped under Look; Sign Out in Account.</p>
   </div>
 </div>
@@ -234,13 +234,13 @@ const barTitle = f => (f.plain ? '' : f.kind === 'bot' ? '/' : f.kind === 'group
 const phones = {};
 function Phone(id) {
   const p = { id, el:$(id), screen:'intro', stack:[], overlay:null, toast:null, deviceId:null,
-    friends:freshFriends(), requests:[], banner:null, sent:{}, adding:null, left:false, icon:'Yo', keyOpen:false,
+    friends:freshFriends(), requests:[], banner:null, sent:{}, adding:null, left:false, icon:'Yao', keyOpen:false,
     su:{ seq:0, result:null, checking:false, pending:false, attest:null, name:'' },
     link:null, recovery:{ text:'', err:'', busy:false }, busy:null, err:'' };
   phones[id] = p; return p;
 }
 // Each screen: what lies under it (signup or list), and its sheet (half pushes inside Settings' half sheet, full is a
-// sheet of its own at full height, purple ones are Yo's own pages).
+// sheet of its own at full height, purple ones are Yao's own pages).
 const KIND = {
   intro:['intro'], signin:['intro','phalf'], recover:['intro','phalf'], linkqr:['intro','pfull'], linkwait:['intro','pfull'],
   replace:['intro','pfull'], removed:['intro','pfull'],
@@ -262,12 +262,12 @@ const S = {};
 const dark = s => ['half','full'].includes(KIND[s][1]);
 
 S.intro = p => `<div class="signup">
-  <div class="logo">Yo</div><div class="tagline">It’s that simple.</div>
+  <div class="logo">Yao</div><div class="tagline">It’s that simple.</div>
   <div class="msg" data-f="msg"></div>
   <div class="field" data-f="field"><input data-in="name" placeholder="Username" autocomplete="off" spellcheck="false" value="${esc(p.su.name)}"><div class="mark" data-f="mark"></div></div>
   <div class="hint" data-f="hint"></div>
   <button class="pill go" data-a="signup" data-f="go">Sign Up</button>
-  <div class="gotyo" data-a="toSignin">Got Yo? <b>Sign In</b></div>
+  <div class="gotyo" data-a="toSignin">Got Yao? <b>Sign In</b></div>
   <div class="terms">By continuing you agree to the <span data-a="terms">Terms</span>.</div></div>`;
 
 S.signin = p => `<div class="grab"></div><div style="padding:28px 15px 30px">
@@ -302,7 +302,7 @@ const backbtn = () => `<div class="circ" data-a="back">‹</div>`;
 
 S.linkqr = p => { const l = p.link; return `<div class="shead">${xbtn('cancelLink')}</div><div class="sbody" style="text-align:center">
   <div class="ptitle big" style="margin-top:0">Link This Device</div>
-  <div class="ptext">On your other device open Yo › Settings › Account › Devices › Link a Device and scan this code.</div>
+  <div class="ptext">On your other device open Yao › Settings › Account › Devices › Link a Device and scan this code.</div>
   <div class="qr">${qrSvg(l.code)}</div>
   <div class="ptext"><span class="spin"></span>&nbsp; Waiting for your other device… · expires in <span data-f="left">${l.left}</span></div>
   ${p.showCode ? `<div class="mono">${esc(l.code)}</div>` : ''}
@@ -319,14 +319,14 @@ S.replace = p => `<div class="shead">${xbtn('cancelLink')}</div><div class="sbod
   <button class="pill" data-a="doReplace" ${p.pick ? '' : 'disabled'}>${p.busy === 'replace' ? '<span class="spin dark"></span>' : 'Remove and Link'}</button></div>`;
 
 S.removed = p => `<div class="sbody" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-  <div class="yo" style="font-size:72px">Yo</div><div class="ptitle big">Signed Out</div>
+  <div class="yo" style="font-size:72px">Yao</div><div class="ptitle big">Signed Out</div>
   <div class="ptext">This device was removed from your account on another device.</div>
   <button class="pill" data-a="toIntro" style="margin-top:24px">OK</button></div>`;
 
 /* the list (FriendList.swift): bars full width, no gaps; the bars share the height above Group/Invite, at least 89 */
 function bar(f, i, p, h) {
   const sent = p.sent[f.name], color = ROWS[f.color % ROWS.length];
-  const lead = [f.bang ? '!' : '', f.count ? `Yo${'!'.repeat(Math.min(f.count, 1))} ${f.count}` : ''].filter(Boolean).join(' ');
+  const lead = [f.bang ? '!' : '', f.count ? `Yao${'!'.repeat(Math.min(f.count, 1))} ${f.count}` : ''].filter(Boolean).join(' ');
   const inner = sent ? `<span class="name">${sent === 'busy' ? '<span class="spin"></span>' : esc(sent)}</span>`
     : `${lead ? `<span class="lead">${lead}</span>` : ''}<span class="name">${esc(barTitle(f))}</span>`;
   return `<div class="bar ${lead && !sent ? 'has-lead' : ''}" style="height:${h}px;background:${color}" data-a="yo" data-n="${esc(f.name)}">${inner}</div>`;
@@ -335,52 +335,52 @@ S.list = p => {
   const n = p.friends.length + p.requests.length * 2 + 1;
   const h = Math.max(89, Math.floor((699 - 62) / n));
   const reqs = p.requests.map((r, i) => `<div class="bar" style="height:${h}px;background:${ROWS[3]}">${esc(r)}</div>
-    <div class="choices"><div style="width:33.4%;background:var(--alizarin)" data-a="decline" data-n="${esc(r)}">No</div><div style="flex:1;background:${ROWS[3]}" data-a="accept" data-n="${esc(r)}">Yo</div></div>`).join('');
+    <div class="choices"><div style="width:33.4%;background:var(--alizarin)" data-a="decline" data-n="${esc(r)}">No</div><div style="flex:1;background:${ROWS[3]}" data-a="accept" data-n="${esc(r)}">Yao</div></div>`).join('');
   const addColor = ROWS[(p.friends.length + 2 * p.requests.length) % ROWS.length];
   const add = p.adding !== null
     ? `<div class="bar add" style="height:${h}px;background:${addColor}"><input data-in="addname" placeholder="${p.busy === 'add' ? '' : 'Name'}" value="${esc(p.adding)}">${p.busy === 'add' ? '<span class="spin" style="position:absolute"></span>' : ''}</div>
        ${p.err ? `<div class="bar" style="height:56px;font-size:20px;background:var(--alizarin)">${esc(p.err)}</div>` : ''}`
     : `<div class="bar add" style="height:${h}px;background:${addColor}" data-a="addOpen">+</div>`;
-  const b = p.banner ? `<div class="banner">${svg('phone', 20, '#9b59b6')}<b>${esc(p.banner)}</b><a data-a="toDevices">Devices</a><span class="x" data-a="closeBanner">✕</span></div>` : '';
+  const b = p.banner ? `<div class="banner">${svg('phone', 20, '#0b7a85')}<b>${esc(p.banner)}</b><a data-a="toDevices">Devices</a><span class="x" data-a="closeBanner">✕</span></div>` : '';
   return `<div class="list">${reqs}${p.friends.map((f, i) => bar(f, i, p, h)).join('')}${add}
-    <div class="duo"><div style="background:#3498db" data-a="toast" data-t="New Group">${svg('people', 26, '#fff')} Group</div><div style="background:var(--amethyst)" data-a="toast" data-t="Invite: justyo.co/${esc(hub.account ? hub.account.name : '')}">${svg('out', 22, '#fff')} Invite</div></div>
+    <div class="duo"><div style="background:#3498db" data-a="toast" data-t="New Group">${svg('people', 26, '#fff')} Group</div><div style="background:var(--amethyst)" data-a="toast" data-t="Invite: yao.example/${esc(hub.account ? hub.account.name : '')}">${svg('out', 22, '#fff')} Invite</div></div>
     <div style="height:110px"></div></div>${b}
-    <div class="glass ${p.left ? 'gr' : 'gl'}" data-a="toSettings" title="Settings"><span class="yo">Yo</span></div>
+    <div class="glass ${p.left ? 'gr' : 'gl'}" data-a="toSettings" title="Settings"><span class="yo">Yao</span></div>
     <div class="glass ${p.left ? 'gl' : 'gr'}" data-a="toast" data-t="Camera">${svg('cam', 22, '#fff')}</div>`;
 };
 
-/* Settings (Settings.swift): half sheet "Yodentity". Proposal: Account › Devices; Appearance groups App Icon and
+/* Settings (Settings.swift): half sheet "Yaodentity". Proposal: Account › Devices; Appearance groups App Icon and
    Left-Handed; Sign Out in Account. */
 const chev = '<span class="ch"></span>';
-S.settings = p => { const a = hub.account; return `<div class="grab"></div><div class="shead">Yodentity</div><div class="sbody">
+S.settings = p => { const a = hub.account; return `<div class="grab"></div><div class="shead">Yaodentity</div><div class="sbody">
   <div class="card"><div class="r" data-a="go" data-s="account" style="min-height:124px;align-items:flex-start;flex-direction:column;justify-content:center;gap:8px">
-    <div style="display:flex;align-items:center;gap:14px;width:100%"><span class="avatar" style="background:${avatarColor(a.name)}">${esc(a.name[0].toUpperCase())}</span>${a.passkey ? '' : '<span class="badge">1</span>'}<span style="flex:1"></span><span class="qrbtn" data-a="toScanTop">${svg('qr', 20, '#9b59b6')}</span>${chev}</div>
+    <div style="display:flex;align-items:center;gap:14px;width:100%"><span class="avatar" style="background:${avatarColor(a.name)}">${esc(a.name[0].toUpperCase())}</span>${a.passkey ? '' : '<span class="badge">1</span>'}<span style="flex:1"></span><span class="qrbtn" data-a="toScanTop">${svg('qr', 20, '#0b7a85')}</span>${chev}</div>
     <div class="yo" style="font-size:26px;color:#000">${esc(a.name)}</div></div></div>
-  <div class="card"><div class="r" data-a="go" data-s="appearance">${tile('paint', '#9b59b6')}<span class="t">Look</span>${chev}</div></div>
-  <div class="card"><div class="r" data-a="go" data-s="help">${tile('help', '#9b59b6')}<span class="t">About</span>${chev}</div>
+  <div class="card"><div class="r" data-a="go" data-s="appearance">${tile('paint', '#0b7a85')}<span class="t">Look</span>${chev}</div></div>
+  <div class="card"><div class="r" data-a="go" data-s="help">${tile('help', '#0b7a85')}<span class="t">About</span>${chev}</div>
     <div class="r" data-a="toast" data-t="Send Feedback opens the support chat">${tile('mail', '#007aff')}<span class="t">Feedback</span>${chev}</div></div></div>`; };
 
 S.appearance = p => `<div class="grab"></div><div class="shead">${backbtn()}Look</div><div class="sbody">
-  <div class="card"><div class="icons">${[['Yo','#9b59b6','Yo'],['Yo!','#f5f0f7','Yo'],['Just Yo','#9b59b6',''],['2014','#8e44ad',''],['2015','#a569bd','']].map(([n, c, t]) =>
-    `<div class="${p.icon === n ? 'sel' : ''}" data-a="icon" data-n="${n}"><div class="ic" style="background:${c};color:${c === '#f5f0f7' ? '#9b59b6' : '#fff'}">${t}</div>${n}</div>`).join('')}</div></div>
+  <div class="card"><div class="icons">${[['Yao','#0b7a85','Yao'],['Yao!','#f5f0f7','Yao'],['Just Yao','#0b7a85',''],['2014','#8e44ad',''],['2015','#a569bd','']].map(([n, c, t]) =>
+    `<div class="${p.icon === n ? 'sel' : ''}" data-a="icon" data-n="${n}"><div class="ic" style="background:${c};color:${c === '#f5f0f7' ? '#0b7a85' : '#fff'}">${t}</div>${n}</div>`).join('')}</div></div>
   <div class="card"><div class="r" data-a="toggleLeft">${tile('hand', '#007aff')}<span class="t">Left-Handed</span><span class="sw ${p.left ? 'on' : ''}"></span></div></div>
   <div class="foot">Left-Handed swaps the bars’ sides and moves Settings to the bottom right.</div></div>`;
 
 S.account = p => { const a = hub.account; return `<div class="grab"></div><div class="shead">${backbtn()}<span class="yo" style="font:600 17px var(--sys)">${esc(a.name)}</span>&nbsp;<span style="width:8px;height:8px;border-radius:4px;background:var(--green)"></span></div><div class="sbody">
-  <div class="card"><div class="r" data-a="go" data-s="security">${tile('shield', '#9b59b6')}<span class="t">Security</span>${a.passkey ? '<span style="color:var(--green)">✓</span>' : '<span class="badge">1</span>'}${chev}</div></div>
+  <div class="card"><div class="r" data-a="go" data-s="security">${tile('shield', '#0b7a85')}<span class="t">Security</span>${a.passkey ? '<span style="color:var(--green)">✓</span>' : '<span class="badge">1</span>'}${chev}</div></div>
   <div class="card"><div class="r" data-a="go" data-s="contacts">${tile('people', '#34c759')}<span class="t">Contacts</span>${chev}</div>
     <div class="r" data-a="go" data-s="blocked">${tile('hand', '#ff3b30')}<span class="t">Blocked</span>${chev}</div></div>
   <div class="card"><div class="r" data-a="askSignOut">${tile('out', '#8e8e93')}<span class="t">Sign Out</span></div></div>
-  <div class="foot">Leaving Yo for good? <a data-a="askDelete">Delete Your Account</a></div></div>`; };
+  <div class="foot">Leaving Yao for good? <a data-a="askDelete">Delete Your Account</a></div></div>`; };
 
 S.security = p => { const a = hub.account; return `<div class="grab"></div><div class="shead">${backbtn()}Security</div><div class="sbody">
-  <div class="card"><div class="r" data-a="go" data-s="rkey">${tile('shield', '#9b59b6')}<span class="t">Recovery Key</span>${chev}</div>
+  <div class="card"><div class="r" data-a="go" data-s="rkey">${tile('shield', '#0b7a85')}<span class="t">Recovery Key</span>${chev}</div>
     <div class="r" data-a="passkey">${tile('person', '#34c759')}<span class="t">Passkey</span><span class="v">${p.busy === 'pk' ? '<span class="spin dark"></span>' : a.passkey ? 'On' : 'Set Up'}</span>${a.passkey ? '' : '<span class="badge">1</span>'}${chev}</div>
     <div class="r" data-a="toDevices">${tile('phone', '#007aff')}<span class="t">Devices</span><span class="v">${a.devices.length}</span>${chev}</div></div>
   <div class="foot">The recovery key or a passkey brings your account back on a new phone.</div></div>`; };
 
 S.blocked = p => `<div class="grab"></div><div class="shead">${backbtn()}Blocked</div><div class="sbody">
-  <div class="card"><div class="r plain" data-a="toggleReq"><span class="t">Allow Yo Requests</span><span class="sw ${p.noReq ? '' : 'on'}"></span></div>
+  <div class="card"><div class="r plain" data-a="toggleReq"><span class="t">Allow Yao Requests</span><span class="sw ${p.noReq ? '' : 'on'}"></span></div>
     <div class="r plain" data-a="toast" data-t="Block Contact…"><span class="t">Block Contact…</span>${chev}</div></div>
   <div class="cap">Blocked Contacts</div>
   <div class="card">${hub.account.blocked.length ? hub.account.blocked.map(n => `<div class="r plain static"><span class="t">${esc(n)}</span></div>`).join('') : '<div class="r plain static"><span class="t" style="color:var(--sub)">No Blocked Contacts</span></div>'}</div></div>`;
@@ -389,13 +389,13 @@ S.contacts = p => `<div class="shead">${xbtn()}Contacts</div><div class="sbody">
   <div class="card">${p.friends.filter(f => f.kind !== 'group').map(f => `<div class="r plain" data-a="toast" data-t="${esc(f.name)}: compare code"><span class="avatar" style="width:24px;height:24px;font-size:12px;background:${ROWS[f.color % ROWS.length]}">${esc(f.name[0].toUpperCase())}</span><span class="t">${esc(f.name)}</span></div>`).join('')}</div></div>`;
 
 S.help = p => `<div class="shead">${xbtn()}About</div><div class="sbody">
-  <div class="card" style="background:var(--amethyst);height:340px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:34px"><span class="yo" style="color:#fff;font-size:22px">Tap to Send Yo</span></div>
+  <div class="card" style="background:var(--amethyst);height:340px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:34px"><span class="yo" style="color:#fff;font-size:22px">Tap to Send Yao</span></div>
   <div class="card"><div class="r" data-a="toast" data-t="Status">${tile('pulse', '#34c759')}<span class="t">Status</span><span class="v">Online <span style="color:var(--green)">●</span></span>${chev}</div>
     <div class="r" data-a="toast" data-t="About & Licenses">${tile('info', '#8e8e93')}<span class="t">About &amp; Licenses</span><span class="v">1.0.0</span>${chev}</div></div></div>`;
 
 S.code = p => `<div class="shead">${xbtn()}</div><div class="sbody" style="text-align:center">
-  <div class="yellow">${esc(hub.account.name)}</div><div class="yo" style="font-size:17px;margin:16px 0 12px">wants to Yo</div>
-  <div class="qr">${qrSvg(hub.account.name).replace(/190/g, '268')}</div><div class="yo" style="font-size:14px">justyo.co/${esc(hub.account.name)}</div>
+  <div class="yellow">${esc(hub.account.name)}</div><div class="yo" style="font-size:17px;margin:16px 0 12px">wants to Yao</div>
+  <div class="qr">${qrSvg(hub.account.name).replace(/190/g, '268')}</div><div class="yo" style="font-size:14px">yao.example/${esc(hub.account.name)}</div>
   <div style="display:flex;gap:8px;margin:96px 18px 0"><button class="pill" data-a="toast" data-t="Copied" style="font-size:17px">Link</button><button class="pill" data-a="toast" data-t="Share" style="font-size:17px">Share</button></div></div>`;
 
 S.rkey = p => `<div class="shead">${xbtn()}</div><div class="sbody" style="display:flex;flex-direction:column;text-align:center">
@@ -408,12 +408,12 @@ S.rkey = p => `<div class="shead">${xbtn()}</div><div class="sbody" style="displ
 
 const devTile = d => tile(/Android|iOS|iPadOS/.test(d.platform) ? 'phone' : /Linux/.test(d.platform) ? 'term' : 'laptop', /Android/.test(d.platform) ? '#34c759' : /Linux/.test(d.platform) ? '#34495e' : '#007aff');
 S.devices = p => { const a = hub.account; return `<div class="shead">${backbtn()}Devices</div><div class="sbody">
-  <div class="card"><div class="r" data-a="toScan">${tile('qr', '#9b59b6')}<span class="t">Add Device</span>${chev}</div></div>
+  <div class="card"><div class="r" data-a="toScan">${tile('qr', '#0b7a85')}<span class="t">Add Device</span>${chev}</div></div>
   <div class="cap">${a.devices.length} of 16 Devices</div>
   <div class="card">${a.devices.map(d => `<div class="r ${d.id === p.deviceId ? 'static' : ''}" ${d.id === p.deviceId ? '' : `data-a="askRemove" data-id="${d.id}"`}>
      ${devTile(d)}<span class="t">${esc(d.name)}<small>${d.id === p.deviceId ? 'This Device' : `${esc(d.platform)} · last seen ${esc(d.last)}`}</small></span>
      ${d.id === p.deviceId ? '' : '<span style="color:var(--red);font-size:15px">Remove</span>'}</div>`).join('')}</div>
-  <div class="foot">A new phone or computer shows a code under Got Yo? Sign In; scan it here.${a.devices.length >= 16 ? ' At 16 devices the new one picks which to replace.' : ''}</div></div>`; };
+  <div class="foot">A new phone or computer shows a code under Got Yao? Sign In; scan it here.${a.devices.length >= 16 ? ' At 16 devices the new one picks which to replace.' : ''}</div></div>`; };
 
 S.scan = p => `<div class="shead">${backbtn()}Scan</div>
   <div class="cam"><div class="finder">${p.busy === 'scan' ? '<span class="spin"></span>' : 'Point the camera at a friend’s code or a new device’s code'}</div>
@@ -426,7 +426,7 @@ S.scan = p => `<div class="shead">${backbtn()}Scan</div>
 
 S.linked = p => `<div class="shead">${xbtn('toList')}</div><div class="sbody" style="text-align:center;padding-top:120px">
   <div style="font-size:64px;color:var(--green)">✓</div><h2 style="font-size:22px">${esc(p.linkedName)} is linked</h2>
-  <p style="color:var(--sub)">It now has your friends and Yos. You can remove it any time in Account › Security › Devices.</p>
+  <p style="color:var(--sub)">It now has your friends and Yaos. You can remove it any time in Account › Security › Devices.</p>
   <div class="card"><div class="r" data-a="toDevices">${tile('phone', '#007aff')}<span class="t">Show Devices</span>${chev}</div></div></div>`;
 
 /* ---------- render ---------- */
@@ -451,8 +451,8 @@ function overlay(p) {
   const o = p.overlay; if (!o) return '';
   if (o.type === 'alert') return `<div class="alert"><div><h4>${o.title}</h4><p>${o.text}</p><div class="ab"><button data-a="closeOverlay">Cancel</button><button class="${o.red ? 'red' : ''}" data-a="${o.act}">${o.ok}</button></div></div></div>`;
   if (o.type === 'confirmLink') return `<div class="alert"><div style="text-align:center">
-    <div style="margin:4px 0 6px">${svg('phone', 40, '#9b59b6')}</div><h4>Link this device?</h4>
-    <p><b>This device gets access to your account</b>: your name, friends and Yos. Only continue if the code is on a device in front of you.</p>
+    <div style="margin:4px 0 6px">${svg('phone', 40, '#0b7a85')}</div><h4>Link this device?</h4>
+    <p><b>This device gets access to your account</b>: your name, friends and Yaos. Only continue if the code is on a device in front of you.</p>
     ${p.err ? `<p style="color:var(--red)">${esc(p.err)}</p>` : ''}
     <div class="ab"><button data-a="closeOverlay">Cancel</button><button data-a="confirmLink" style="background:var(--amethyst);color:#fff">${p.busy === 'confirm' ? '<span class="spin"></span>' : 'Link'}</button></div></div></div>`;
   return '';
@@ -544,7 +544,7 @@ function tickLink(p) {
 function waitingPhone() { return Object.values(phones).find(q => q.screen === 'linkqr' && q.link && hub.links[q.link.id]); }
 async function oldDeviceScanned(old, code) {
   const m = /^yo-link:([a-z0-9]+)\.[a-z0-9]+$/.exec(code.trim());
-  if (!m || !hub.links[m[1]]) { old.err = 'That isn’t a current Yo link code.'; render(old); return; }
+  if (!m || !hub.links[m[1]]) { old.err = 'That isn’t a current Yao link code.'; render(old); return; }
   old.scanned = m[1]; old.err = ''; old.overlay = { type:'confirmLink' }; render(old);
 }
 async function confirmLink(old) {
@@ -592,7 +592,7 @@ const A = {
     suFinish(p);
   },
   toSignin: p => go(p, 'signin'),
-  terms: p => toast(p, 'justyo.co/p/legal#terms'),
+  terms: p => toast(p, 'yao.example/p/legal#terms'),
   back: p => back(p), close: p => close(p),
   startLink, toRecover: p => { p.recovery = { text:'', err:'', busy:false }; go(p, 'recover'); },
   showCode: p => { if (p.showCode) toast(p, 'Copied'); else { p.showCode = true; render(p); } },
@@ -619,7 +619,7 @@ const A = {
   },
   async usePasskey(p) {
     const r = p.recovery;
-    if (!hub.account || !hub.account.passkey) { r.err = 'No passkey for Yo on this device. Use your recovery key.'; render(p); return; }
+    if (!hub.account || !hub.account.passkey) { r.err = 'No passkey for Yao on this device. Use your recovery key.'; render(p); return; }
     r.busy = 'pk'; render(p);
     try { await net(); } catch { r.busy = false; r.err = 'No connection. Try again when connected.'; render(p); return; }
     r.busy = false; recovered(p);
@@ -638,7 +638,7 @@ const A = {
   showKey: p => { p.showKey = !p.showKey; render(p); },
   saveKey: p => { p.keySaved = true; toast(p, 'Saved to iCloud Keychain'); },
   toScanTop: p => { event?.stopPropagation?.(); A.toScan(p); },
-  scanFriend: p => { p.overlay = { type:'alert', title:'Add ANNA?', text:'anna can Yo you and you can Yo anna.', ok:'Add', act:'addScanned' }; render(p); },
+  scanFriend: p => { p.overlay = { type:'alert', title:'Add ANNA?', text:'anna can Yao you and you can Yao anna.', ok:'Add', act:'addScanned' }; render(p); },
   addScanned: p => { p.overlay = null; home(p, 'list'); toast(p, 'anna added'); },
   askSignOut: p => { p.overlay = { type:'alert', title:'Sign Out?', text:hub.account.passkey ? 'Your other devices stay signed in.' : 'Your account isn’t secured. Set up recovery methods to access your account.', ok:'Sign Out', act:'signOut', red:true }; render(p); },
   signOut: p => { hub.account.devices = hub.account.devices.filter(d => d.id !== p.deviceId); syncSlider(); p.deviceId = null; p.overlay = null; resetSignup(p); home(p, 'intro'); },
@@ -655,7 +655,7 @@ const A = {
   },
   pkOff: p => { hub.account.passkey = false; p.overlay = null; render(p); },
   askRemove(p, e) { const d = hub.account.devices.find(x => x.id === +e.dataset.id);
-    p.overlay = { type:'alert', title:`Remove ${esc(d.name)}?`, text:'It gets signed out and can’t send or get Yos until it’s linked again.', ok:'Remove', act:'doRemove', red:true }; p.rmId = d.id; render(p); },
+    p.overlay = { type:'alert', title:`Remove ${esc(d.name)}?`, text:'It gets signed out and can’t send or get Yaos until it’s linked again.', ok:'Remove', act:'doRemove', red:true }; p.rmId = d.id; render(p); },
   doRemove: p => removeDevice(p, p.rmId),
   toScan: p => { p.pasting = false; p.paste = ''; go(p, 'scan'); },
   async doScan(p) {
@@ -672,7 +672,7 @@ const A = {
     const n = e.dataset.n, f = p.friends.find(x => x.name === n);
     if (p.sent[n]) return;
     p.sent[n] = 'busy'; render(p);
-    try { await net(); p.sent[n] = 'Sent Yo!'; f.count = 0; f.bang = false; } catch { p.sent[n] = 'Not Sent'; }
+    try { await net(); p.sent[n] = 'Sent Yao!'; f.count = 0; f.bang = false; } catch { p.sent[n] = 'Not Sent'; }
     render(p); setTimeout(() => { delete p.sent[n]; render(p); }, 1200);
   },
   addOpen: p => { p.adding = ''; p.err = ''; render(p); p.el.querySelector('[data-in="addname"]').focus(); },
@@ -753,7 +753,7 @@ $('reset').addEventListener('click', () => { history.replaceState(null, '', loca
 /* ---------- sidebar: every screen and state, one click ---------- */
 const JUMPS = [
   ['Start', [['signup','Sign-up'],['signin','Sign In'],['recover','Sign In with a key',1]]],
-  ['List', [['list','List'],['list-new','List, just signed up',1],['adding','Add a friend',1],['requests','Request (Yo / No)',1],['yos','Yos waiting (! Yo 3)',1],['banner','“New device linked”',1]]],
+  ['List', [['list','List'],['list-new','List, just signed up',1],['adding','Add a friend',1],['requests','Request (Yao / No)',1],['yos','Yaos waiting (! Yao 3)',1],['banner','“New device linked”',1]]],
   ['Settings', [['settings','Settings'],['account','Account',1],['security','Security',2],['rkey','Recovery Key',3],['showkey','Show Key',3],['savedkey','Save Recovery Key (done)',3],['passkey','Set Up a Passkey',3],['devices','Devices',3],['scan','Add Device (scanner)',3],['contacts','Contacts',2],['blocked','Blocked',2],['signout','Sign Out?',2],['delete','Delete Your Account?',2],['appearance','Look',1],['lefthanded','Left-Handed on',2],['help','About',1],['feedback','Feedback',1]]],
   ['Scanner', [['scanqr','Scan (QR at profile)',1],['addfriend','Friend code: Add ANNA?',1],['code','My Code',1]]],
   ['Devices & Linking (§2.5)', [['confirm','Device code: Link this device?',1],['linked','Old device: linked',1],['linkqr','New device: QR',1],['link2','Both phones linking',1],['replace','16-device limit',1],['removed','Removed elsewhere',1]]],

@@ -6,7 +6,7 @@
   "hub_cpu": 0,
   "client_cpu": 1,
   "command": "YO_HUB_CPU=0 YO_CLIENT_CPU=1 nice -n 10 yo-load --clients 200 --seconds 15 --threads 16 --connections 64 --client-threads 16",
-  "summary": "One client core sending over established sessions, state saved per send: median of three runs. Bound by the state files' fsyncs, the core mostly in iowait; with the files in tmpfs the core reaches about 390 Yos/s.",
+  "summary": "One client core sending over established sessions, state saved per send: median of three runs. Bound by the state files' fsyncs, the core mostly in iowait; with the files in tmpfs the core reaches about 390 Yaos/s.",
   "median": {
     "yos_per_s": 49.57007747581418,
     "send_p50_ms": 289.7,

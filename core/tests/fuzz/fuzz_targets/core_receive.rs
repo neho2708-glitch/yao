@@ -1,6 +1,6 @@
 //! The client core's receive path, deep: a device's real state before anyone wrote to it, then a sequence of sealed
 //! envelopes' payloads (each a u32 length and the bytes), seeded with real ones (a session's first message, a profile,
-//! Yos). Never a panic; whatever arrives, the device can still save its state.
+//! Yaos). Never a panic; whatever arrives, the device can still save its state.
 #![no_main]
 use libfuzzer_sys::fuzz_target;
 use std::sync::Arc;

@@ -34,7 +34,7 @@ tools, VERSION, BUILD, notes_dir = args
 sys.path.insert(0, tools)
 import asc  # noqa: E402  (omarchy-apple-dev/tools/asc.py)
 
-BUNDLE = "app.justyo.ios"
+BUNDLE = "io.github.neho2708glitch.yao.ios"
 WAIT_S, EVERY_S = 60 * 60, 30
 # States in which a version still takes a build, its texts and a submission.
 EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}

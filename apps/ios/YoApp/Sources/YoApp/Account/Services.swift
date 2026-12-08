@@ -98,7 +98,7 @@ struct ServicesSection: View {
       Text(
         services.isEmpty
           ? tr("Services you connect, like IFTTT, show here.")
-          : tr("A connected service can Yo you and sees the Yos you send it."))
+          : tr("A connected service can Yao you and sees the Yaos you send it."))
     }
     // Again when a service answered (connected, ended), or another device of the account changed one.
     .task(id: inbox.connectionsChanged) { await load() }
@@ -106,7 +106,7 @@ struct ServicesSection: View {
       Button(tr("Disconnect"), role: .destructive) { Task { await disconnect(service) } }
       Button(tr("Cancel"), role: .cancel) {}
     } message: { service in
-      Text(tr("%@ can’t Yo you any more and forgets your account. You can connect it again later.", service.name))
+      Text(tr("%@ can’t Yao you any more and forgets your account. You can connect it again later.", service.name))
     }
     .settingsProblemAlert($problem)
   }

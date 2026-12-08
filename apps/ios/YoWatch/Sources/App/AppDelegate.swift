@@ -5,7 +5,7 @@ import WatchKit
   func applicationDidFinishLaunching() {
     let center = UNUserNotificationCenter.current()
     center.delegate = self
-    let action = UNNotificationAction(identifier: "yo.back", title: "Yo Back", options: [],
+    let action = UNNotificationAction(identifier: "yo.back", title: "Yao Back", options: [],
                                       icon: UNNotificationActionIcon(templateImageName: "yo.back"))
     center.setNotificationCategories([UNNotificationCategory(identifier: "yo", actions: [action],
                                                             intentIdentifiers: [], options: [])])

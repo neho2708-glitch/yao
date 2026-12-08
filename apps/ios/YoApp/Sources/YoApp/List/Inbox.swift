@@ -1,5 +1,5 @@
-// Yos through the hub (Rust core): sent from the list, and received while the list is on screen (the inbox's long
-// wait). A plain Yo shows on its sender's bar for a moment; only photos and videos wait, until seen once.
+// Yaos through the hub (Rust core): sent from the list, and received while the list is on screen (the inbox's long
+// wait). A plain Yao shows on its sender's bar for a moment; only photos and videos wait, until seen once.
 import AVFoundation
 import Intents
 import Observation
@@ -43,10 +43,10 @@ struct Arrival: Equatable, Identifiable {
 final class Inbox {
   /// Settings › Encryption's "Hub Connected".
   var lastSync: Date?
-  /// Counts each time Yos are ready for the list (`takeArrivals`): at most every `batchSeconds`, so a burst redraws
-  /// the list a few times, not once per Yo.
+  /// Counts each time Yaos are ready for the list (`takeArrivals`): at most every `batchSeconds`, so a burst redraws
+  /// the list a few times, not once per Yao.
   private(set) var arrived = 0
-  /// Another device of this account sent these users a Yo (`YoEvent.sent`): their bars show "Sent Yo" as after a tap
+  /// Another device of this account sent these users a Yao (`YoEvent.sent`): their bars show "Sent Yao" as after a tap
   /// here. Counted, so the list takes them (`takeSentElsewhere`).
   private(set) var sentElsewhere = 0
   @ObservationIgnored private var sentUsers: [String] = []
@@ -84,13 +84,13 @@ final class Inbox {
       }
     }
   }
-  /// The Yos that came since the list last took them, in order (the photos stay in `unseenMedia`).
+  /// The Yaos that came since the list last took them, in order (the photos stay in `unseenMedia`).
   @ObservationIgnored private var ready: [Arrival] = []
   @ObservationIgnored private var gathering = false
   @ObservationIgnored private var came = 0
   // Allow the 160 ms count transition to finish between batches.
   static let batchSeconds = 0.2
-  /// Group members' names by user id, as their Yos came: who a group's photo is from in the viewer.
+  /// Group members' names by user id, as their Yaos came: who a group's photo is from in the viewer.
   var memberNames: [String: String] = [:]
 
   /// Who a group's photo or video is from (their user id, hex): its id is the group's id (64 hex, spec 3.4), the
@@ -124,7 +124,7 @@ final class Inbox {
   }
 
   init() {
-    // Only once Yo is in front: a launch in the background (Action button, silent push) sounds nothing.
+    // Only once Yao is in front: a launch in the background (Action button, silent push) sounds nothing.
     Launch.whenActive { [sounds] in sounds.prepare() }
     Launch.whenActive { [weak self] in
       Task { @MainActor in
@@ -159,7 +159,7 @@ final class Inbox {
 
   /// Signed out: what waited to be seen is gone (MediaStorage.clearAll deleted it).
   func forgetMedia() {
-    unsent = [:]  // the account's Yos kept to send again: not the next account's
+    unsent = [:]  // the account's Yaos kept to send again: not the next account's
     resending?.cancel()
     resending = nil
     unseenMedia = [:]
@@ -170,15 +170,15 @@ final class Inbox {
     unsentSeen = []
   }
 
-  /// A few players taking turns, so Yos close together sound over each other, as the original's did. Made off the
-  /// main thread once Yo is in front (the session and players took a quarter of a second at launch).
+  /// A few players taking turns, so Yaos close together sound over each other, as the original's did. Made off the
+  /// main thread once Yao is in front (the session and players took a quarter of a second at launch).
   @ObservationIgnored private let sounds = InboxSounds()
 
-  /// At most `soundsPerSecond` in any second: a burst sounds like many Yos without players fighting over the speaker.
+  /// At most `soundsPerSecond` in any second: a burst sounds like many Yaos without players fighting over the speaker.
   @ObservationIgnored private var sounded: [ContinuousClock.Instant] = []
   static let soundsPerSecond = 10
 
-  /// "Yo back" right on the notification, as the original had, sent without opening the app.
+  /// "Yao back" right on the notification, as the original had, sent without opening the app.
   nonisolated static let category = ShareBridge.yoCategory
   nonisolated static let yoBack = ShareBridge.yoBackAction
 
@@ -196,7 +196,7 @@ final class Inbox {
     let center = UNUserNotificationCenter.current()
     ShareBridge.registerCategories()
     _ = try? await center.requestAuthorization(options: [.alert, .sound, .badge])
-    // Siri (SiriKit messaging, CarPlay) right after, whatever the answer: only when the signature carries it (Yo Dev
+    // Siri (SiriKit messaging, CarPlay) right after, whatever the answer: only when the signature carries it (Yao Dev
     // may be signed without).
     if Self.siriEntitled, INPreferences.siriAuthorizationStatus() == .notDetermined {
       await withCheckedContinuation { done in
@@ -207,17 +207,17 @@ final class Inbox {
 
   // MARK: The hub
 
-  /// A Yo through the hub (spec 3.2): nil when it went, else what the bar says instead. A friend's Yos go in the order
-  /// tapped (a burst waits here, not in threads blocked on the core); Yos to other friends go meanwhile.
+  /// A Yao through the hub (spec 3.2): nil when it went, else what the bar says instead. A friend's Yaos go in the order
+  /// tapped (a burst waits here, not in threads blocked on the core); Yaos to other friends go meanwhile.
   func send(to friend: Friend, accounts: AccountStore, friends: Friends) async -> String? {
     let key = Username.skeleton(friend.name)
     let before = lastSend[key]
-    let tapped = accounts.client  // a Yo waiting here never goes from the next account
+    let tapped = accounts.client  // a Yao waiting here never goes from the next account
     let account = accounts.account?.userID
     let this = Task { () async -> String? in
       _ = await before?.value
       var client = tapped
-      // Tapped right after a cold start: the Yo waits up to 5 s for the core to open, same account only.
+      // Tapped right after a cold start: the Yao waits up to 5 s for the core to open, same account only.
       if client == nil, let account {
         let soon = await accounts.clientSoon(seconds: 5) { accounts.account?.userID == account }
         if accounts.account?.userID == account { client = soon }
@@ -228,7 +228,7 @@ final class Inbox {
     lastSend[key] = this
     let problem = await this.value
     if lastSend[key] == this { lastSend[key] = nil }
-    // Their old app: the bar says "Needs Update" and the Yo waits for it; nothing failed here. A group nobody else is
+    // Their old app: the bar says "Needs Update" and the Yao waits for it; nothing failed here. A group nobody else is
     // in: the list asks to delete it, a "Not Sent · Tap to Retry" beside that would only fail again (as Android).
     // A request past the hub's bucket waits by itself: the bar says so, no banner (nothing went wrong, spec 3.3).
     if problem != nil, problem != productText(text: .needsUpdate, lang: .english), problem != Self.groupEmpty,
@@ -286,7 +286,7 @@ final class Inbox {
   }
 
   static let groupEmpty = productText(text: .groupEmpty, lang: .english)
-  /// The bar's words for Yos a stranger's request bucket holds (spec 3.3): they go at the hub's time, or at once
+  /// The bar's words for Yaos a stranger's request bucket holds (spec 3.3): they go at the hub's time, or at once
   /// with their yes.
   static let requestWaiting = productText(text: .waitingToSend, lang: .english)
 
@@ -346,14 +346,14 @@ final class Inbox {
       lastProblem = .blocked
       return productText(text: .blocked, lang: .english)
     } catch YoError.Outdated {
-      // Their app is too old: the Yo waits in the outbox until they update.
+      // Their app is too old: the Yao waits in the outbox until they update.
       deliverLater(accounts: accounts, friends: friends)
       return productText(text: .needsUpdate, lang: .english)
     } catch YoError.Replaced {
       accounts.replaced(client)
       return productText(text: .notSent, lang: .english)
     } catch let error as YoError where retryLater(error: error) {
-      // Not now (no network, the hub's limits, a first Yo the core cannot keep yet): kept here and retried.
+      // Not now (no network, the hub's limits, a first Yao the core cannot keep yet): kept here and retried.
       lastProblem = Problems.problem(of: error)
       keepAndRetry(friend, accounts: accounts, friends: friends)
       return productText(text: .notSent, lang: .english)
@@ -364,11 +364,11 @@ final class Inbox {
     }
   }
 
-  /// Yos that met "not now" before the core could keep them, by friend.
+  /// Yaos that met "not now" before the core could keep them, by friend.
   @ObservationIgnored private var unsent: [UUID: (friend: Friend, count: Int)] = [:] {
     didSet { if Set(unsent.keys) != unsentBars { unsentBars = Set(unsent.keys) } }
   }
-  /// The bars with a Yo kept here that did not go yet: they say "Not Sent · Tap to Retry".
+  /// The bars with a Yao kept here that did not go yet: they say "Not Sent · Tap to Retry".
   private(set) var unsentBars: Set<UUID> = []
   @ObservationIgnored private var resending: Task<Void, Never>?
 
@@ -395,7 +395,7 @@ final class Inbox {
     }
   }
 
-  /// Yos the hub did not take yet (its per-sender rate, spec 4.1, or no network): sent again from the core's outbox
+  /// Yaos the hub did not take yet (its per-sender rate, spec 4.1, or no network): sent again from the core's outbox
   /// after a second, then less and less often (up to 30 s), until none waits.
   private func deliverLater(accounts: AccountStore, friends: Friends) {
     deliverAgain = true
@@ -462,7 +462,7 @@ final class Inbox {
         continue
       }
       // In the background iOS gives no turn on the shared state once its time is up (SharedAccess): wait for the
-      // front rather than ask in vain. Pushes bring Yos meanwhile. Nor while a tapped notification opens Yo, before
+      // front rather than ask in vain. Pushes bring Yaos meanwhile. Nor while a tapped notification opens Yao, before
       // the return's reconnect: that wait went on the connections from before the suspension (`Reconnect.inFront`).
       let state = UIApplication.shared.applicationState
       // The list's window active before either scene phase said so: the return's reconnect now, never a wait for good.
@@ -585,7 +585,7 @@ final class Inbox {
     napping = nil
   }
 
-  /// An extension wrote the shared state (`StateChanged`): its saved Yos and the stored friends, without the hub.
+  /// An extension wrote the shared state (`StateChanged`): its saved Yaos and the stored friends, without the hub.
   func takeSaved(accounts: AccountStore, friends: Friends) async {
     guard let client = accounts.client else { return }
     guard let (saved, known) = try? await Hub.run({ (try client.savedEvents(), client.contacts()) }),
@@ -699,7 +699,7 @@ final class Inbox {
     let contactsByUser = Perf.timed("inbox.take.contacts.index") {
       Dictionary(contacts.map { ($0.user, $0) }, uniquingKeysWith: { first, _ in first })
     }
-    // Resolve metadata once before the synchronous batch, never suspend between plain Yos.
+    // Resolve metadata once before the synchronous batch, never suspend between plain Yaos.
     let needsGroups = events.contains { event in
       switch event { case .groupMessage, .groupChanged: true; default: false }
     }
@@ -719,13 +719,13 @@ final class Inbox {
       for event in events {
         switch event {
         case .message(let user, let sentAtMs, let kind):
-          // A kind Yo does not show yet (text, link, place) is shown as a Yo (spec 3.2).
+          // A kind Yao does not show yet (text, link, place) is shown as a Yao (spec 3.2).
           let sender = friend(user)
           received(id: "\(user)/\(sentAtMs)", from: sender.name)
           count(from: sender.name)
           if let (media, kind) = kind.media {
             let id = Self.mediaID(user, sentAtMs, media)
-            // Not noted (the disk full): the core keeps the Yo, which comes again after a restart.
+            // Not noted (the disk full): the core keeps the Yao, which comes again after a restart.
             mediaNotes.append((event, media, id, sender.name, kind))
             add(Arrival(id: id, from: sender.name, pending: kind))  // on the bar at once; the download follows
             continue
@@ -773,10 +773,10 @@ final class Inbox {
     if !mediaNotes.isEmpty {
       let written = await ReceivedMedia.shared.expectBatch(mediaNotes.map { ($0.1, $0.2, $0.3, $0.4) })
       kept += mediaNotes.filter { written.contains($0.2) }.map { $0.0 }
-      // Not noted: off the bar again until its Yo comes again (after a restart); a download already there stays.
+      // Not noted: off the bar again until its Yao comes again (after a restart); a download already there stays.
       for note in mediaNotes where !written.contains(note.2) && unseen(id: note.2)?.pending != nil { drop(note.2) }
     }
-    // Who sent the newest, for Yo Back from the Action button, Shortcuts or Siri (ShareBridge.noteLast).
+    // Who sent the newest, for Yao Back from the Action button, Shortcuts or Siri (ShareBridge.noteLast).
     let newest = ShareBridge.yos(
       in: kept, name: { friend($0).name }, group: { bars[$0]?.name ?? "" },
       requests: Set(contacts.filter { !$0.accepted }.map(\.user)))
@@ -797,7 +797,7 @@ final class Inbox {
       _ = try? await Hub.run { client.markRead() }  // shown on the list: off the badge
     default: break
     }
-    // Photos and videos are noted (above) before the core may forget their Yos; fetched from here on.
+    // Photos and videos are noted (above) before the core may forget their Yaos; fetched from here on.
     _ = try? await Hub.run { [kept] in client.acknowledge(events: kept) }
     fetchMedia(client: client)
   }
@@ -817,7 +817,7 @@ final class Inbox {
     }
   }
 
-  /// A Yo notification that arrived while the app is open, or was tapped.
+  /// A Yao notification that arrived while the app is open, or was tapped.
   func received(id: String, from sender: String, senderName: String? = nil) {
     let parts = id.split(separator: "/")
     if parts.count == 3, let senderName, senderName != "?", !senderName.isEmpty {
@@ -835,7 +835,7 @@ final class Inbox {
     }
   }
 
-  /// On opening: the Yo notifications in Notification Center come in, oldest first, and leave it.
+  /// On opening: the Yao notifications in Notification Center come in, oldest first, and leave it.
   @ObservationIgnored private var collectingDelivered = false
   func collectDelivered() async {
     guard !collectingDelivered else { return }
@@ -881,7 +881,7 @@ final class Inbox {
 
   func playYo() { sounds.play() }
 
-  /// Statistics, written a second after the first Yo, once per sender.
+  /// Statistics, written a second after the first Yao, once per sender.
   private func count(from sender: String) {
     uncounted[sender, default: 0] += 1
     guard uncounted.count == 1 && uncounted[sender] == 1 else { return }
@@ -902,7 +902,7 @@ final class Inbox {
     }
   }
 
-  /// The first Yo after a quiet moment goes to the list at once; what comes within `batchSeconds` goes together.
+  /// The first Yao after a quiet moment goes to the list at once; what comes within `batchSeconds` goes together.
   private func show(_ arrival: Arrival) {
     Perf.timed("inbox.show") {
       noteArrival()
@@ -917,7 +917,7 @@ final class Inbox {
         var told = came
         while true {
           try? await Task.sleep(for: .seconds(Self.batchSeconds))
-          guard came != told else { break }  // a quiet moment: the next Yo goes at once again
+          guard came != told else { break }  // a quiet moment: the next Yao goes at once again
           told = came
           PerfProbe.nextFrame { [weak self = self] in self?.arrived += 1 }
         }
@@ -953,7 +953,7 @@ private final class InboxSounds: @unchecked Sendable {
     Perf.timed("inbox.sound.prepare") {
       guard let url = Bundle.main.url(forResource: "yo", withExtension: "caf") else { return }
       try? AVAudioSession.sharedInstance().setCategory(.ambient)
-      try? AVAudioSession.sharedInstance().setActive(true)  // ready before the first Yo, not woken by it
+      try? AVAudioSession.sharedInstance().setActive(true)  // ready before the first Yao, not woken by it
       players = (0..<Self.atOnce).compactMap { _ in
         let player = try? AVAudioPlayer(contentsOf: url)
         player?.prepareToPlay()

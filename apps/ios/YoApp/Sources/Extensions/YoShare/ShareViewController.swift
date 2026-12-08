@@ -236,7 +236,7 @@ final class ShareModel {
     var failed = 0
   }
 
-  /// Sealed, uploaded, then its Yo, as the app's outbox. Without the state (locked, another account, no lock within
+  /// Sealed, uploaded, then its Yao, as the app's outbox. Without the state (locked, another account, no lock within
   /// 5 s) or once the hub cannot take one now, that one and the rest wait in the group's outbox for the app.
   nonisolated private static func send(
     _ made: [Shared], to friend: ShareBridge.Friend, owner: String, stop: Stop
@@ -257,7 +257,7 @@ final class ShareModel {
             plain: file.data, width: UInt16(clamping: file.width), height: UInt16(clamping: file.height))
           received += try client.uploadMediaTo(
             target: sendTarget(to: friend.to), media: sealed.media, ciphertext: sealed.ciphertext)
-          // Offline the Yo waits in the core's outbox, sent by the app later.
+          // Offline the Yao waits in the core's outbox, sent by the app later.
           switch file.kind {
           case .photo: received += try client.send(target: sendTarget(to: friend.to), kind: .photo(media: sealed.media))
           case .video: received += try client.send(target: sendTarget(to: friend.to), kind: .video(media: sealed.media, durationMs: file.durationMs))
@@ -391,7 +391,7 @@ struct ShareView: View {
             .scrollBounceBehavior(.basedOnSize)
           }
         } else {
-          note("Open Yo and sign in first.")
+          note("Open Yao and sign in first.")
         }
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -401,7 +401,7 @@ struct ShareView: View {
       .toolbar {
         ToolbarItem(placement: .principal) {
           VStack(spacing: 0) {
-            Text("Yo").font(.yo(Metrics.titleFont, relativeTo: .largeTitle))
+            Text("Yao").font(.yo(Metrics.titleFont, relativeTo: .largeTitle))
             if model.ready, model.friends?.isEmpty == false, !model.tooLong {
               Text(model.subtitle)
                 .font(.system(size: 11, weight: .semibold))

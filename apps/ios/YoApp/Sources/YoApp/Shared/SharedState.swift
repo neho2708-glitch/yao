@@ -12,7 +12,7 @@ import Foundation
 import YoCore
 
 final class SharedStateFile: StateLock, @unchecked Sendable {
-  /// Nil without an App Group (Yo Dev from dev/push.sh).
+  /// Nil without an App Group (Yao Dev from dev/push.sh).
   static var container: URL? { ShareBridge.container }
 
   static var folder: URL? { container?.appending(path: "yo-state-v3", directoryHint: .isDirectory) }

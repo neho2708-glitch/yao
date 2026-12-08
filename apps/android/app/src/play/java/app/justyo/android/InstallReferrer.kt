@@ -7,7 +7,7 @@ import com.android.installreferrer.api.InstallReferrerStateListener
 
 /**
  * The referrer Google Play kept for this install (Play Install Referrer: the Play Store app on the phone answers, no
- * request of Yo's own). [done] gets the referrer (null: none) and whether that answer is final; a passing failure
+ * request of Yao's own). [done] gets the referrer (null: none) and whether that answer is final; a passing failure
  * (the Play Store busy or gone for a moment) is not, so it is asked again at the next start.
  */
 internal object InstallReferrer {

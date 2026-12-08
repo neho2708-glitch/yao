@@ -7,7 +7,7 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.camera.any" android:required="false" />
-    <application android:name=".YoApplication" android:label="${yoAppLabel}" android:theme="@style/Theme.Yo" android:icon="@mipmap/launcher_standard"
+    <application android:name=".YoApplication" android:label="${yoAppLabel}" android:theme="@style/Theme.Yao" android:icon="@mipmap/launcher_standard"
         android:allowBackup="false" android:fullBackupContent="false" android:dataExtractionRules="@xml/data_extraction_rules"
         android:usesCleartextTraffic="false" android:enableOnBackInvokedCallback="true">
         <receiver android:name=".YoBackReceiver" android:exported="false" />
@@ -47,15 +47,15 @@
                 <category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="yo" />
             </intent-filter>
-            <!-- Invite links justyo.co/NAME as App Links: verified against justyo.co/.well-known/assetlinks.json (the
+            <!-- Invite links yao.example/NAME as App Links: verified against yao.example/.well-known/assetlinks.json (the
                  release signing certificate's SHA-256). One path part without a dot, as the iOS association file;
                  the site's pages live under /p/ (two parts, never taken). On Android 15 with Google the site's
                  dynamic rules leave its old one-part pages (/privacy, /legal …) to the browser; elsewhere they open
-                 Yo, inviteName drops them and MainActivity shows them in the browser at /p/NAME. -->
+                 Yao, inviteName drops them and MainActivity shows them in the browser at /p/NAME. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" /><category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="justyo.co" android:pathAdvancedPattern="/[^/.]+" />
+                <data android:scheme="https" android:host="yao.example" android:pathAdvancedPattern="/[^/.]+" />
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.SEND" /><category android:name="android.intent.category.DEFAULT" />

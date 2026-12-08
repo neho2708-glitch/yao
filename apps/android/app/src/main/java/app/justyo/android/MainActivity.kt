@@ -48,7 +48,7 @@ class YoViewModel(application: Application) : AndroidViewModel(application) {
             if(importShares==null) runCatching { repository.pendingShares.items() }.getOrNull()?.let { shares.value=it }
         }
     }
-    /** yo://camera: the list opens in camera mode (as iOS's Yo Camera). */
+    /** yo://camera: the list opens in camera mode (as iOS's Yao Camera). */
     val openCamera = MutableStateFlow(false)
     fun intent(intent: Intent) {
         if (intent.getBooleanExtra(StuckOffline.OPENED_BY_NOTIFICATION, false)) repository.stuck.tapped()
@@ -186,7 +186,7 @@ class MainActivity : ComponentActivity() {
     }
     override fun onDestroy() { perf?.close(); super.onDestroy() }
     override fun onNewIntent(intent: Intent) { super.onNewIntent(intent); setIntent(intent); sitePage(intent); model.intent(intent) }
-    /** justyo.co/privacy and the other site pages: shown in the browser, at their /p/ address (sitePageLink). */
+    /** yao.example/privacy and the other site pages: shown in the browser, at their /p/ address (sitePageLink). */
     private fun sitePage(intent: Intent) {
         val uri = intent.data?.takeIf { intent.action == Intent.ACTION_VIEW && it.scheme?.lowercase() in setOf("https", "http") } ?: return
         val page = sitePageLink(uri.host, uri.path, uri.encodedFragment) ?: return

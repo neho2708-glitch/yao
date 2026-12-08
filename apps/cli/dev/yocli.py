@@ -1,6 +1,6 @@
 """What the dev bots share: running `yo`, reading `yo listen`, and the volatile limits.
 
-Anyone can write to a bot, so what comes is hostile: a bot acts on a Yo, a photo, a video or a probe and nothing
+Anyone can write to a bot, so what comes is hostile: a bot acts on a Yao, a photo, a video or a probe and nothing
 else, never runs or logs what a message says, and logs counts only, never who.
 """
 
@@ -209,8 +209,8 @@ class Quiet:
             except Failed as failed:
                 if failed.error == "protocol: oneself":
                     continue
-                log(f"--quiet-for {name}: {reason(failed)}" + (", again later" if failed.retryable or failed.error == "not on Yo" else ""))
-                if failed.retryable or failed.error == "not on Yo":
+                log(f"--quiet-for {name}: {reason(failed)}" + (", again later" if failed.retryable or failed.error == "not on Yao" else ""))
+                if failed.retryable or failed.error == "not on Yao":
                     left.append(name)
         self.unresolved = left
 

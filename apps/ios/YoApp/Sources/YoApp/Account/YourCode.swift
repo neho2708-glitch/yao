@@ -5,11 +5,11 @@ import UniformTypeIdentifiers
 import YoCore
 
 /// The invite as a picture and a text, from the code page's Share and a tap on its code: the card in the page's own
-/// look and "Yo me on Yo: https://justyo.co/NAME". The link goes inside the string, not as a URL item: some apps
-/// posted a URL's archived property list ("bplist00…https://justyo.co/NAME…").
+/// look and "Yao me on Yao: https://yao.example/NAME". The link goes inside the string, not as a URL item: some apps
+/// posted a URL's archived property list ("bplist00…https://yao.example/NAME…").
 @MainActor
 enum InviteShare {
-  static func text(name: String) -> String { "Yo me on Yo: \(Invite.link(for: name).absoluteString)" }
+  static func text(name: String) -> String { "Yao me on Yao: \(Invite.link(for: name).absoluteString)" }
 
   static func present(name: String, completion: @escaping @MainActor () -> Void = {}) async {
     let card = await ContactCodeExport.render(name: name)?.image
@@ -21,7 +21,7 @@ enum InviteShare {
   }
 }
 
-/// The share sheet's header: "NAME wants to Yo", the invite link (justyo.co) and Yo's icon as on the Home Screen. Without
+/// The share sheet's header: "NAME wants to Yao", the invite link (yao.example) and Yao's icon as on the Home Screen. Without
 /// the link in it, iOS took the text's link for a web page and showed a browser's compass (#42).
 private struct InviteHeader {
   let name: String
@@ -33,7 +33,7 @@ private struct InviteHeader {
     let metadata = LPLinkMetadata()
     metadata.originalURL = link
     metadata.url = link
-    metadata.title = "\(name) wants to Yo"
+    metadata.title = "\(name) wants to Yao"
     if let card { metadata.imageProvider = NSItemProvider(object: card) }
     if let icon = icon ?? card { metadata.iconProvider = NSItemProvider(object: icon) }
     return metadata
@@ -58,12 +58,12 @@ private final class InviteItem: NSObject, UIActivityItemSource {
 
   func activityViewController(_ controller: UIActivityViewController, subjectForActivityType type: UIActivity.ActivityType?)
     -> String
-  { "\(header.name) wants to Yo" }
+  { "\(header.name) wants to Yao" }
 
   func activityViewControllerLinkMetadata(_ controller: UIActivityViewController) -> LPLinkMetadata? { header.metadata }
 }
 
-/// The code as the page draws it: its modules and whether its centre is cleared for "Yo".
+/// The code as the page draws it: its modules and whether its centre is cleared for "Yao".
 struct InviteCode: Equatable {
   let matrix: QRMatrix
   let cleared: Bool
@@ -94,7 +94,7 @@ private struct ContactCodeExport {
     return result
   }
 
-  /// The picture is read back before it is used; should "Yo" in the centre keep a code from reading, it goes without.
+  /// The picture is read back before it is used; should "Yao" in the centre keep a code from reading, it goes without.
   private static func make(name: String) async -> Self? {
     let url = Invite.link(for: name).absoluteString
     guard let matrix = await Task.detached(priority: .utility, operation: { RecoveryQR.contactMatrix(text: url) }).value
@@ -113,13 +113,13 @@ private struct ContactCodeExport {
   }
 }
 
-/// The page's look, shared with the picture so the two never drift: the name's row, "wants to Yo", the code's card.
+/// The page's look, shared with the picture so the two never drift: the name's row, "wants to Yao", the code's card.
 @MainActor
 enum InviteLayout {
   /// The website's palette (the bars' colours without wisteria), picked by the name's bytes: a name keeps its colour.
   static func color(_ name: String) -> Color { Color.rows[name.utf8.reduce(0) { $0 + Int($1) } % 7] }
 
-  /// The name as large as its row allows, measured once in Montserrat at 100 pt (as justyo.co/NAME does).
+  /// The name as large as its row allows, measured once in Montserrat at 100 pt (as yao.example/NAME does).
   static func nameSize(_ name: String, width: CGFloat, max: CGFloat) -> CGFloat {
     let font = UIFont(name: "Montserrat-Bold", size: 100) ?? .boldSystemFont(ofSize: 100)
     let measured = (name as NSString).size(withAttributes: [.font: font]).width
@@ -156,7 +156,7 @@ struct InviteWants: View {
   let size: CGFloat
 
   var body: some View {
-    Text("wants to Yo")
+    Text("wants to Yao")
       .font(.custom("Montserrat-Bold", fixedSize: size))
       .lineLimit(1)
       .foregroundStyle(.white)
@@ -169,7 +169,7 @@ struct InviteAddress: View {
   let size: CGFloat
 
   var body: some View {
-    Text(verbatim: "justyo.co/\(name)")
+    Text(verbatim: "yao.example/\(name)")
       .font(.custom("Montserrat-Bold", fixedSize: size))
       .lineLimit(1)
       .minimumScaleFactor(0.5)
@@ -177,7 +177,7 @@ struct InviteAddress: View {
   }
 }
 
-/// Square amethyst modules and finder eyes on a white square card, "Yo" in the cleared centre (justyo.co/NAME's).
+/// Square amethyst modules and finder eyes on a white square card, "Yao" in the cleared centre (yao.example/NAME's).
 struct QRCard: View {
   let code: InviteCode
   let side: CGFloat
@@ -213,7 +213,7 @@ struct QRCard: View {
       context.stroke(rings, with: .color(.amethyst), lineWidth: module)
       if code.cleared {
         context.draw(
-          Text("Yo").font(.custom("Montserrat-Bold", fixedSize: module * 6.4)).foregroundStyle(Color.amethyst),
+          Text("Yao").font(.custom("Montserrat-Bold", fixedSize: module * 6.4)).foregroundStyle(Color.amethyst),
           at: CGPoint(x: size.width / 2, y: size.height / 2))
       }
     }
@@ -224,7 +224,7 @@ struct QRCard: View {
   }
 }
 
-/// The shared picture, and the page shows this very bitmap above its buttons: the name's row, "wants to Yo", the code,
+/// The shared picture, and the page shows this very bitmap above its buttons: the name's row, "wants to Yao", the code,
 /// the address, on amethyst; 1124 × 1600 at 4×.
 @MainActor
 private struct InvitePicture: View {
@@ -295,7 +295,7 @@ struct YourCodePage: View {
             }
             .buttonStyle(QRPressStyle())
             .disabled(sharing)
-            .accessibilityLabel("\(name) wants to Yo. Share QR code as picture")
+            .accessibilityLabel("\(name) wants to Yao. Share QR code as picture")
           } else if !loaded {
             ProgressView().tint(.white)
           } else {
@@ -359,7 +359,7 @@ struct YourCodePage: View {
   }
 }
 
-/// The own code's one sheet, full height with a close button, wherever it opens (Yodentity's code button, Invite, Add
+/// The own code's one sheet, full height with a close button, wherever it opens (Yaodentity's code button, Invite, Add
 /// Friends): the picture edge to edge and both buttons above the home indicator on every iPhone.
 struct YourCodeSheet: View {
   let name: String

@@ -9,10 +9,10 @@ import os
 @MainActor @Observable final class DeleteNotice {
   static let shared = DeleteNotice()
   let model = YoList()
-  /// The list model's clock in ms: monotonic through sleep, so a seen Yo's fade runs in real time.
+  /// The list model's clock in ms: monotonic through sleep, so a seen Yao's fade runs in real time.
   nonisolated static var now: UInt64 { clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) / 1_000_000 }
   var receive: ((ListSnapshot) -> Void)?
-  /// One Yo to a bar from outside the list (a group just made), as the list sends it (`FriendList.yoNow`).
+  /// One Yao to a bar from outside the list (a group just made), as the list sends it (`FriendList.yoNow`).
   var yo: ((Friend) -> Void)?
   var banner: String?
   var deletion: ListDeletion?
@@ -116,7 +116,7 @@ struct YoApp: App {
     // A stuck "Offline" reported with the trail of the way to the hub (and one the last run was ended in).
     StuckOffline.start()
     Availability.shared.changed = { StuckOffline.offline($0, local: $1, remote: $2) }
-    // Only once Yo is in front, never in a background launch (Action button, silent push).
+    // Only once Yao is in front, never in a background launch (Action button, silent push).
     Launch.whenActive { MediaSignWarmup.start() }
     // Every turn is revocable, by leaving the foreground or by background time expiring.
     SharedAccess.foreground = { foreground.isActive }
@@ -130,7 +130,7 @@ struct YoApp: App {
       guard task.start(id) else { return nil }
       return { task.end() }
     }
-    // A Yo from the Action button, Shortcuts or Siri: a success tap while Yo is in front.
+    // A Yao from the Action button, Shortcuts or Siri: a success tap while Yao is in front.
     YoSend.sent = {
       Task { @MainActor in
         guard UIApplication.shared.applicationState == .active else { return }
@@ -195,7 +195,7 @@ struct YoApp: App {
         } else if accounts.account == nil {
           Onboarding().transition(.opacity)
         } else if accounts.updating {
-          ProgressView("Yo is updating…").transition(.opacity)
+          ProgressView("Yao is updating…").transition(.opacity)
         } else {
           FriendList().transition(.opacity)
         }
@@ -206,7 +206,7 @@ struct YoApp: App {
       .overlay(alignment: .bottom) {
         if accounts.account == nil || accounts.updating { NoticeBar().padding(.bottom, 10) }
       }
-      // A scene means Yo opens for the screen: open the core now (a background launch opens it only on demand).
+      // A scene means Yao opens for the screen: open the core now (a background launch opens it only on demand).
       .onAppear { accounts.openNow() }
       .onChange(of: Availability.shared.offline, initial: true) { _, _ in updateBanner() }
       .onChange(of: Availability.shared.wrongClock) { _, _ in updateBanner() }
@@ -243,7 +243,7 @@ struct YoApp: App {
           if let me = accounts.account?.username { Invite.shared.signedIn(as: me) }
         }
       }
-      // Invite links (justyo.co/NAME, yo://NAME); yo://camera and yo://open come from Yo's own intents.
+      // Invite links (yao.example/NAME, yo://NAME); yo://camera and yo://open come from Yao's own intents.
       .onOpenURL { url in
         if url.scheme?.lowercased() == "yo", url.host()?.lowercased() == "camera" { AppRoute.shared.camera = true }
         else if url.scheme?.lowercased() == "yo", url.host()?.lowercased() == "open" {}
@@ -253,7 +253,7 @@ struct YoApp: App {
       .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in
         if let url = activity.webpageURL { Invite.shared.open(url) }
       }
-      // A friend or group tapped in Spotlight (FriendSpotlight): Yo opens on their bar.
+      // A friend or group tapped in Spotlight (FriendSpotlight): Yao opens on their bar.
       .onContinueUserActivity(CSSearchableItemActionType) { activity in
         if let target = activity.userInfo?[CSSearchableItemActivityIdentifier] as? String {
           AppRoute.shared.friend = target
@@ -364,7 +364,7 @@ private final class StateAccessTime: StateAccess, @unchecked Sendable {
       // under Face ID for a passkey: the backup's save came back "Busy"). In front, inactive too, the app is not
       // suspended, so the access goes on without it; only the background suspends it.
       // Within an App Intent's request (YoSend from the Action button, Shortcuts, Siri) the request keeps the app up,
-      // as an extension's: refused here, every Yo sent from the background said "open busy" and did not go.
+      // as an extension's: refused here, every Yao sent from the background said "open busy" and did not go.
       guard front() || SharedAccess.inRequest else {
         Logger(subsystem: "app.justyo", category: "state-access").error("background time refused")
         return false
@@ -417,7 +417,7 @@ final class Ended: @unchecked Sendable {
   }
 }
 
-/// In front the app shows a Yo on the sender's row with its sound, not a system banner.
+/// In front the app shows a Yao on the sender's row with its sound, not a system banner.
 final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, Sendable {
   let inbox: Inbox
   let friends: Friends
@@ -436,7 +436,7 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, Se
     withCompletionHandler completionHandler: @escaping @Sendable (UNNotificationPresentationOptions) -> Void
   ) {
     let info = notification.request.content.userInfo
-    // A push that names nobody: the app's own wait at the hub brings the Yo.
+    // A push that names nobody: the app's own wait at the hub brings the Yao.
     guard let sender = info["from"] as? String else { return DispatchQueue.main.async { completionHandler([]) } }
     let senderName = info["sender"] as? String
     let id = info["id"] as? String ?? notification.request.identifier
@@ -449,8 +449,8 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, Se
     }
   }
 
-  /// "Yo Back" on the notification sends without opening the app, also while locked: as a guest in the App Group
-  /// (YoSend), to the notification's `user`, else to the sender of the newest Yo.
+  /// "Yao Back" on the notification sends without opening the app, also while locked: as a guest in the App Group
+  /// (YoSend), to the notification's `user`, else to the sender of the newest Yao.
   func userNotificationCenter(
     _ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse,
     withCompletionHandler completionHandler: @escaping @Sendable () -> Void
@@ -499,7 +499,7 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, Se
   }
 }
 
-/// Work for the screen only, never in a background launch (an App Intent, a silent push), where the intent's own Yo
+/// Work for the screen only, never in a background launch (an App Intent, a silent push), where the intent's own Yao
 /// should have the CPU and shared state. At `App.init` UIKit says `.active` in any launch: the first
 /// `didBecomeActive` is what tells.
 @MainActor enum Launch {
@@ -548,7 +548,7 @@ final class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate, Se
     waiting.append(work)
   }
 
-  /// Work the list needs neither to show nor to send: `seconds` after Yo is in front, at low priority.
+  /// Work the list needs neither to show nor to send: `seconds` after Yao is in front, at low priority.
   static func later(_ seconds: Double = 3, _ work: @escaping @MainActor () async -> Void) {
     whenActive {
       Task(priority: .utility) { @MainActor in
@@ -629,7 +629,7 @@ private final class ForegroundTurns: @unchecked Sendable {
     for expire in expired { expire() }
   }
 
-  /// Once Yo has been active, also while inactive in front (Face ID or a passkey over it, Notification Center pulled
+  /// Once Yao has been active, also while inactive in front (Face ID or a passkey over it, Notification Center pulled
   /// down): iOS may refuse background time there, and a hub step right after Face ID (Delete Account) failed with
   /// "can't reach its server" before the app was active again. Not suspended in front; leaving takes such a turn back.
   func hold(_ expire: @escaping @Sendable () -> Void) -> (@Sendable () -> Void)? {
@@ -670,7 +670,7 @@ enum Reconnect {
   private static var scenes: [NSObjectProtocol] = []
 
   /// In front since the reconnect of the return: a request now goes on the fresh connections. Not yet while a tapped
-  /// notification opens Yo (inactive until then, which may take a while behind Face ID): one made then went on the
+  /// notification opens Yao (inactive until then, which may take a while behind Face ID): one made then went on the
   /// connections from before the suspension.
   static var inFront: Bool { !away }
 
@@ -702,7 +702,7 @@ enum Reconnect {
       away = true
       Availability.shared.background()
       HubTransport.dropPolls()
-    } else if active, away {  // not after Control Center or a notification pulled over Yo: the wait goes on
+    } else if active, away {  // not after Control Center or a notification pulled over Yao: the wait goes on
       away = false
       StuckOffline.returned()
       Availability.shared.foreground()
@@ -746,7 +746,7 @@ enum Reconnect {
         now()
       }
     }
-    monitor.start(queue: DispatchQueue(label: "app.justyo.path"))
+    monitor.start(queue: DispatchQueue(label: "io.github.neho2708glitch.yao.path"))
     self.monitor = monitor
   }
 }

@@ -1,4 +1,4 @@
-// The Dynamic Island pill after a Yo from outside the app (YoIntents.swift). It starts as the intent starts, before
+// The Dynamic Island pill after a Yao from outside the app (YoIntents.swift). It starts as the intent starts, before
 // the state opens, so our pill stands in the island instead of iOS's running mark. Only the app's process may start
 // one, which is why the sending intents are LiveActivityIntents; YoControls draws it (YoLiveActivity.swift).
 import ActivityKit
@@ -11,7 +11,7 @@ struct YoSentAttributes: ActivityAttributes {
   struct ContentState: Codable, Hashable, Sendable {
     enum Outcome: String, Codable, Hashable, Sendable {
       case sending, sent, failed
-      /// Yo Back with no Yo to answer.
+      /// Yao Back with no Yao to answer.
       case nobody
 
       var product: ProductOutcome {
@@ -26,14 +26,14 @@ struct YoSentAttributes: ActivityAttributes {
 
     var outcome: Outcome
     var name: String
-    /// Nil: not on the list, Yo's purple.
+    /// Nil: not on the list, Yao's purple.
     var color: Int?
     var back = false
-    /// Yos to this friend in a row while it showed.
+    /// Yaos to this friend in a row while it showed.
     var count = 1
-    /// Friends Yo'd before this one while it showed, newest first.
+    /// Friends Yao'd before this one while it showed, newest first.
     var others: [String] = []
-    /// One of those whose Yo did not go.
+    /// One of those whose Yao did not go.
     var missed: String?
     var total = 1
   }
@@ -41,7 +41,7 @@ struct YoSentAttributes: ActivityAttributes {
 
 enum YoSentActivity {
   static let shown: Duration = .seconds(Int64(productDisplayTiming().activityShownSecs))
-  /// If no outcome came by then (suspended mid-send), the island says "Yo?" instead of a faded "Yo" for good.
+  /// If no outcome came by then (suspended mid-send), the island says "Yao?" instead of a faded "Yao" for good.
   static let sendingFor: TimeInterval = Double(productDisplayTiming().activityStaleSecs)
 
   /// Intent step timings in the device log ("YoIntentTiming").
@@ -83,7 +83,7 @@ enum YoSentActivity {
         state.missed = old.outcome == .failed && !again ? old.name : old.missed.flatMap { $0 == name ? nil : $0 }
         state.total = old.total + 1
       }
-      _ = Ending.next(current.id)  // its end, due from the Yo before, waits for this one
+      _ = Ending.next(current.id)  // its end, due from the Yao before, waits for this one
       await current.update(ActivityContent(state: state, staleDate: .now + sendingFor))
       return current
     }
@@ -158,11 +158,11 @@ enum YoSentActivity {
       let activity = try Activity.request(attributes: YoSentAttributes(), content: content)
       // An alert opens the island big; the silent file keeps it quiet.
       await activity.update(
-        content, alertConfiguration: AlertConfiguration(title: "Yo", body: "", sound: .named("YoSilent.wav")))
+        content, alertConfiguration: AlertConfiguration(title: "Yao", body: "", sound: .named("YoSilent.wav")))
       return activity
     } catch {
       // "visibility": iOS let no island start now (the intent run where none may show, as a Shortcuts automation at
-      // night); the Yo goes all the same.
+      // night); the Yao goes all the same.
       let reason = String(describing: error)
       failed("request " + reason, expected: reason == "visibility")
       return nil
@@ -173,11 +173,11 @@ enum YoSentActivity {
   private static func endLater(_ activity: Activity<YoSentAttributes>) {
     let id = activity.id
     let generation = Ending.next(id)
-    ProcessInfo.processInfo.performExpiringActivity(withReason: "Yo sent") { expired in
+    ProcessInfo.processInfo.performExpiringActivity(withReason: "Yao sent") { expired in
       let done = DispatchSemaphore(value: 0)
       Task.detached {
         if !expired { try? await Task.sleep(for: shown) }
-        // Updated meanwhile (another Yo): that one's end is due, not this.
+        // Updated meanwhile (another Yao): that one's end is due, not this.
         if expired || Ending.due(id, generation) {
           for running in Activity<YoSentAttributes>.activities where running.id == id {
             await running.end(nil, dismissalPolicy: .immediate)

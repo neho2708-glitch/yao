@@ -8,7 +8,7 @@
 # build to App Review with the release text as What's New, Play skips it (production by hand).
 #
 # A release made with GITHUB_TOKEN starts no other workflow, so the release is created with the secret
-# YO_RELEASE_TOKEN: a fine-grained personal access token for YoAgain/yo with Contents: read and write.
+# YO_RELEASE_TOKEN: a fine-grained personal access token for neho2708-glitch/yao with Contents: read and write.
 name: Release
 
 on:

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Writes YoApp/Resources/Licenses.txt (ignored), the app's Settings › Licenses: the commit this build is made from
-# (its complete corresponding source), Yo's MIT licence, libsignal's AGPL-3.0 notice, and the licence of every Rust
+# (its complete corresponding source), Yao's MIT licence, libsignal's AGPL-3.0 notice, and the licence of every Rust
 # crate the core links for the iPhone, each with the licence files its package carries. Run before every build of the
 # app (dev/push.sh, dev/sim.sh, CI): the commit changes with each one.
 set -euo pipefail
@@ -28,13 +28,13 @@ while todo:
             todo.append(dep["pkg"])
 crates = sorted((packages[i] for i in seen if packages[i]["source"]), key=lambda p: (p["name"], p["version"]))
 out = [
-    f"Source: https://github.com/YoAgain/yo/tree/{commit}{dirty}",
+    f"Source: https://github.com/neho2708-glitch/yao/tree/{commit}{dirty}",
     "",
-    "Yo",
+    "Yao",
     "==",
     (root / "LICENSE.md").read_text().strip(),
     "",
-    "The name Yo, its logo and its sound are not covered by this licence.",
+    "The name Yao, its logo and its sound are not covered by this licence.",
     "",
     "libsignal",
     "=========",

@@ -1,0 +1,16 @@
+{
+  "name": "Yao",
+  "tap_word": "Yao",
+  "credit": "Yao. Based on Yo by YoAgain (MIT)",
+  "operator": "Source: github.com/neho2708-glitch/yao",
+  "repo": "neho2708-glitch/yao",
+  "color": "#0B7A85",
+  "color_alt": "#E8604C",
+  "prefix": "io.github.neho2708glitch.yao",
+  "android": "io.github.neho2708glitch.yao",
+  "web": "yao.example",
+  "app": "yao.example",
+  "hub": "hub.yao.example",
+  "dev_hub": "dev.yao.example",
+  "api": "api.yao.example"
+}

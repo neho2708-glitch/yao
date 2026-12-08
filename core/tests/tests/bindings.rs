@@ -207,18 +207,18 @@ fn the_app_layer_sends_a_photo_to_a_new_friend_and_yos_go_while_it_uploads() {
         std::thread::spawn(move || a.upload_media_to(to, media, sealed.ciphertext))
     };
     waited.recv_timeout(Duration::from_secs(30)).expect("the upload starts");
-    // Meanwhile Yos go: the upload does not hold the client.
+    // Meanwhile Yaos go: the upload does not hold the client.
     let (done, finished) = channel();
     {
         let (a, pc) = (a.clone(), pc.clone());
         std::thread::spawn(move || done.send(a.send_yo(pc).is_ok()).unwrap());
     }
-    assert!(finished.recv_timeout(Duration::from_secs(30)).expect("a Yo does not wait for the upload"));
+    assert!(finished.recv_timeout(Duration::from_secs(30)).expect("a Yao does not wait for the upload"));
     assert!(c.sync(0).unwrap().iter().any(|e| matches!(e, YoEvent::Message { kind: MessageKind::Yo, .. })));
     release.send(()).unwrap();
     uploading.join().unwrap().unwrap();
     a.send_photo(pb.clone(), sealed.media).unwrap();
-    // B: a new chat and a Yo with a photo, opened once.
+    // B: a new chat and a Yao with a photo, opened once.
     let events = b.sync(0).unwrap();
     let media = events
         .iter()
@@ -270,7 +270,7 @@ fn the_app_layer_acknowledges_each_batch_itself_and_sends_a_photo_once() {
     b.acknowledge(again);
     let b = restart();
     assert!(b.sync(0).unwrap().is_empty(), "both acknowledged now");
-    // A photo whose Yo the app sends again (its answer lost before it took it off its queue): it goes once.
+    // A photo whose Yao the app sends again (its answer lost before it took it off its queue): it goes once.
     let sealed = yo::seal_media(b"JPEG".repeat(1000), 800, 600).unwrap();
     a.upload_media_to(yo::send_target(pb.clone()), sealed.media.clone(), sealed.ciphertext).unwrap();
     a.send_photo(pb.clone(), sealed.media.clone()).unwrap();
@@ -279,7 +279,7 @@ fn the_app_layer_acknowledges_each_batch_itself_and_sends_a_photo_once() {
     let events = drain(&b);
     let photos =
         events.iter().filter(|e| matches!(e, YoEvent::Message { kind: MessageKind::Photo { .. }, .. })).count();
-    assert_eq!((photos, yos(&events, &a.user_id())), (1, 1), "the photo once, the Yo after it still");
+    assert_eq!((photos, yos(&events, &a.user_id())), (1, 1), "the photo once, the Yao after it still");
 }
 
 /// The app's transport, holding deliveries to one user until the test lets each go.
@@ -345,7 +345,7 @@ fn the_app_layer_sends_to_one_friend_while_a_delivery_to_another_waits() {
     a.send_yo(pc.clone()).unwrap();
     a.send_yo(pb.clone()).unwrap();
     gate_closed.store(true, std::sync::atomic::Ordering::Relaxed);
-    // A Yo to B waits at the hub's door; meanwhile A sends to C, queues a second Yo to B, reads its contacts.
+    // A Yao to B waits at the hub's door; meanwhile A sends to C, queues a second Yao to B, reads its contacts.
     let waiting = std::thread::spawn({
         let (a, pb) = (a.clone(), pb.clone());
         move || a.send_yo(pb)
@@ -362,15 +362,15 @@ fn the_app_layer_sends_to_one_friend_while_a_delivery_to_another_waits() {
     });
     assert_eq!(finished.recv_timeout(Duration::from_secs(30)).expect("calls do not wait for the delivery"), 2);
     assert_eq!(yos(&drain(&c), &a.user_id()), 2);
-    // Let go: the Yo on its way, then the one queued behind it.
+    // Let go: the Yao on its way, then the one queued behind it.
     release.send(()).unwrap();
-    holding.recv_timeout(Duration::from_secs(30)).expect("the queued Yo follows");
+    holding.recv_timeout(Duration::from_secs(30)).expect("the queued Yao follows");
     release.send(()).unwrap();
     waiting.join().unwrap().unwrap();
     assert_eq!(yos(&drain(&b), &a.user_id()), 3);
 }
 
-/// A name that changed hands: the app's Yo to it goes to whoever has it now (asked of the hub, spec 3.1), not to the
+/// A name that changed hands: the app's Yao to it goes to whoever has it now (asked of the hub, spec 3.1), not to the
 /// contact that had it.
 #[test]
 fn the_app_layer_sends_a_name_to_whoever_has_it_now() {
@@ -401,7 +401,7 @@ impl HttpTransport for Slow {
 }
 
 /// Like the app under a thumb, over a phone's network: A sends bursts to 20 friends at once, each from its own
-/// thread, while those friends send bursts to A and A's inbox waits. Every Yo arrives once, both ways, in bounded time
+/// thread, while those friends send bursts to A and A's inbox waits. Every Yao arrives once, both ways, in bounded time
 /// (sends to several friends and the inbox share the network rather than taking turns); the chats still work.
 #[test]
 fn the_app_layer_sends_and_receives_bursts_with_many_friends_at_once() {
@@ -421,7 +421,7 @@ fn the_app_layer_sends_and_receives_bursts_with_many_friends_at_once() {
             (p, friend)
         })
         .collect();
-    // The chats exist: A's first Yo to each, taken in.
+    // The chats exist: A's first Yao to each, taken in.
     for (p, friend) in &friends {
         a.send_yo(p.clone()).unwrap();
         assert_eq!(yos(&drain(friend), &a.user_id()), 1);
@@ -475,18 +475,18 @@ fn the_app_layer_sends_and_receives_bursts_with_many_friends_at_once() {
     }
     let everyone: Vec<String> = friends.iter().map(|(_, f)| f.user_id()).collect();
     while everyone.iter().any(|user| yos(&got.lock().unwrap(), user) < BURST) {
-        assert!(started.elapsed() < Duration::from_secs(60), "Yos to A are slow to arrive");
+        assert!(started.elapsed() < Duration::from_secs(60), "Yaos to A are slow to arrive");
         std::thread::sleep(Duration::from_millis(50));
     }
     stop.store(true, Ordering::Relaxed);
     listening.join().unwrap();
     for user in &everyone {
-        assert_eq!(yos(&got.lock().unwrap(), user), BURST, "each Yo to A once");
+        assert_eq!(yos(&got.lock().unwrap(), user), BURST, "each Yao to A once");
     }
     for ((_, friend), heard) in friends.iter().zip(&heard) {
         let mut events = std::mem::take(&mut *heard.lock().unwrap());
         events.extend(drain(friend));
-        assert_eq!(yos(&events, &a.user_id()), BURST, "each Yo from A once");
+        assert_eq!(yos(&events, &a.user_id()), BURST, "each Yao from A once");
     }
     assert!(started.elapsed() < Duration::from_secs(60));
     assert_eq!(a.contacts().len(), FRIENDS as usize);
@@ -507,13 +507,13 @@ fn the_app_layer_asks_who_a_typed_name_is_before_the_first_yo() {
         |name: &str| register_on(app(), Disk::new(), vec![7; 32], name.into(), None, None, None, 0, "".into()).unwrap();
     let n = random_u64() % 100_000;
     let (bot, me) = (named(&format!("YoBot{n}")), named(&format!("Ann{n}")));
-    let found = me.whois(format!("yobot{n}")).unwrap().expect("on Yo");
+    let found = me.whois(format!("yobot{n}")).unwrap().expect("on Yao");
     assert_eq!((found.user, found.username), (bot.user_id(), Some(format!("YoBot{n}"))));
     assert!(me.whois(format!("nobody{n}")).unwrap().is_none());
     assert!(me.whois("not a name!".into()).unwrap().is_none(), "a malformed invite name is nobody");
     assert!(me.whois(format!("ann{n}")).is_err(), "oneself");
     assert!(me.contacts().is_empty(), "asking makes no contact");
-    // The first Yo by the user id it gave: the contact has the owner's spelling.
+    // The first Yao by the user id it gave: the contact has the owner's spelling.
     me.send_yo(bot.user_id()).unwrap();
     assert_eq!(me.contacts()[0].handles, vec![format!("YoBot{n}")]);
     assert_eq!(yos(&drain(&bot), &me.user_id()), 1);
@@ -524,7 +524,7 @@ fn the_app_layer_asks_who_a_typed_name_is_before_the_first_yo() {
 #[test]
 fn the_app_layer_sends_a_burst_over_the_hubs_limit_later_in_order() {
     use std::time::{Duration, Instant};
-    // Yos until the hub refuses one (at any machine's pace), then a few more: they wait, and go at a Yo a second.
+    // Yaos until the hub refuses one (at any machine's pace), then a few more: they wait, and go at a Yao a second.
     let mut config = oy_hub::config::Config::for_tests();
     config.limits.anonymous_per_ip_minute = 60;
     let hub = TestHub::start_with(config, "127.0.0.1:0");
@@ -600,7 +600,7 @@ fn the_app_layer_shares_its_state_with_an_extension_in_turns() {
     assert_eq!(yos(&drain(&b), &a.user_id()), 1);
     b.send_yo(pa.clone()).unwrap();
 
-    // A share extension, while the app sleeps: it opens the newest state and sends (receiving B's Yo first); what it
+    // A share extension, while the app sleeps: it opens the newest state and sends (receiving B's Yao first); what it
     // receives stays for the app.
     let guest = |send: &dyn Fn(&YoClient) -> Vec<YoEvent>| {
         let g = guest_client(transport(), &disk);
@@ -616,11 +616,11 @@ fn the_app_layer_shares_its_state_with_an_extension_in_turns() {
         events.extend(g.sync(0).unwrap());
         events
     });
-    assert_eq!(yos(&returned, &b.user_id()), 1, "the guest saw B's Yo");
+    assert_eq!(yos(&returned, &b.user_id()), 1, "the guest saw B's Yao");
     let at_b = drain(&b);
     assert!(at_b.iter().any(|e| matches!(e, YoEvent::Message { kind: MessageKind::Photo { .. }, .. })));
 
-    // A notification extension: one short sync for B's next Yo, returned once; nothing new on a second sync.
+    // A notification extension: one short sync for B's next Yao, returned once; nothing new on a second sync.
     b.send_yo(pa.clone()).unwrap();
     let returned = guest(&|g| {
         let first = g.sync(0).unwrap();
@@ -629,7 +629,7 @@ fn the_app_layer_shares_its_state_with_an_extension_in_turns() {
     });
     assert_eq!(yos(&returned, &b.user_id()), 1);
 
-    // The app, awake again: what the extensions saved, B's two Yos among it, handed to it at once from the state
+    // The app, awake again: what the extensions saved, B's two Yaos among it, handed to it at once from the state
     // (`saved_events`, no request to the hub); then it sends on from the newest state, and B opens all of it.
     let events = a.saved_events().unwrap();
     assert_eq!(yos(&events, &b.user_id()), 2, "what the guests received comes to the app");
@@ -667,7 +667,7 @@ impl HttpTransport for Watch {
 }
 
 /// What waited in the outbox goes with the app's next sync without the turn held, so the notification service is not
-/// kept waiting by envelopes on a slow network; the Yo arrives once.
+/// kept waiting by envelopes on a slow network; the Yao arrives once.
 #[test]
 fn the_app_layer_syncs_its_outbox_without_holding_the_turn() {
     use std::sync::atomic::Ordering;
@@ -700,7 +700,7 @@ fn the_app_layer_syncs_its_outbox_without_holding_the_turn() {
     a.send_yo(pb.clone()).unwrap();
     assert_eq!(yos(&drain(&b), &a.user_id()), 1);
     drain(&a);
-    // Offline: the next Yo waits in the outbox.
+    // Offline: the next Yao waits in the outbox.
     watch.offline.store(true, Ordering::Relaxed);
     _ = a.send_yo(b.user_id());
     assert_eq!(a.waiting(), 1);
@@ -845,7 +845,7 @@ fn the_app_layer_takes_in_what_an_extension_did_while_its_long_poll_waited() {
     seen.extend(g.sync(0).unwrap());
     assert_eq!(yos(&seen, &b.user_id()), 1, "received before its send, once");
     drop(g);
-    // The long poll's answer (B's Yo, received by the extension already) is processed against the newest state.
+    // The long poll's answer (B's Yao, received by the extension already) is processed against the newest state.
     release.send(()).unwrap();
     let events = syncing.join().unwrap().unwrap();
     assert_eq!(yos(&events, &b.user_id()), 1, "once, from the extension's events");
@@ -894,8 +894,8 @@ fn the_app_layer_closes_a_client_whose_shared_state_went_away() {
 }
 
 /// Chaos of two processes on one account, many accounts at once: the app's long poll runs all the time, an
-/// extension opens the state as a guest again and again (sends Yos, syncs like the notification service), the friend
-/// writes meanwhile, and the app reads its contacts without a turn all along. Every Yo arrives exactly once, both
+/// extension opens the state as a guest again and again (sends Yaos, syncs like the notification service), the friend
+/// writes meanwhile, and the app reads its contacts without a turn all along. Every Yao arrives exactly once, both
 /// ways; every turn is given back; the state stays loadable.
 #[test]
 fn the_app_layer_and_its_extensions_take_turns_under_load() {
@@ -929,7 +929,7 @@ fn the_app_layer_and_its_extensions_take_turns_under_load() {
                 let reads = AtomicUsize::new(0);
                 let guest_sent_under_load = std::sync::atomic::AtomicBool::new(false);
                 std::thread::scope(|s| {
-                    // The app: its long poll, and now and then a Yo of its own.
+                    // The app: its long poll, and now and then a Yao of its own.
                     s.spawn(|| {
                         let mut k = 0u32;
                         while Instant::now() < until {
@@ -990,12 +990,12 @@ fn the_app_layer_and_its_extensions_take_turns_under_load() {
                     got_by_friend.fetch_add(yos(&drain(&friend), &me), Relaxed);
                 }
                 let sent = sent_by_app.load(Relaxed) + sent_by_guest.load(Relaxed);
-                // The first Yo was counted before the run.
-                assert_eq!(got_by_friend.load(Relaxed) + 1, sent, "account {i}: the friend got every Yo once");
+                // The first Yao was counted before the run.
+                assert_eq!(got_by_friend.load(Relaxed) + 1, sent, "account {i}: the friend got every Yao once");
                 assert_eq!(
                     got_by_app.load(Relaxed),
                     sent_by_friend.load(Relaxed),
-                    "account {i}: the app got every Yo once"
+                    "account {i}: the app got every Yao once"
                 );
                 // Opening a guest is a WAL read. A successful send needs a write turn, but its
                 // rate also depends on state restoration, SQLite I/O and the hub.
@@ -1050,7 +1050,7 @@ impl HttpTransport for NoBlobs {
     }
 }
 
-/// A first photo opens the chat and receives the Yo waiting there; its upload fails. The Yo is not lost with it: the
+/// A first photo opens the chat and receives the Yao waiting there; its upload fails. The Yao is not lost with it: the
 /// next call (`saved_events`) hands it out.
 #[test]
 fn a_yo_received_while_opening_a_chat_survives_a_failed_upload() {
@@ -1064,7 +1064,7 @@ fn a_yo_received_while_opening_a_chat_survives_a_failed_upload() {
     let sealed = yo::seal_media(b"JPEG".repeat(1000), 800, 600).unwrap();
     assert!(a.upload_media_to(yo::send_target(pb), sealed.media, sealed.ciphertext).is_err());
     let saved = a.saved_events().unwrap();
-    assert_eq!(yos(&saved, &b.user_id()), 1, "the Yo that waited, handed out again");
+    assert_eq!(yos(&saved, &b.user_id()), 1, "the Yao that waited, handed out again");
 }
 
 /// Only a state that does not open (another key) is `State`; the app signs in again only then.
@@ -1095,7 +1095,7 @@ fn a_closed_client_saves_nothing_and_does_nothing() {
     assert_eq!(file.word(), saved, "and nothing is written over the state");
 }
 
-/// Groups through the app's layer (spec 3.4): made, a Yo to it arriving as a group Yo, the group the same everywhere.
+/// Groups through the app's layer (spec 3.4): made, a Yao to it arriving as a group Yao, the group the same everywhere.
 #[test]
 fn the_app_layer_makes_a_group_and_yos_it() {
     let hub = TestHub::start();
@@ -1397,7 +1397,7 @@ impl HttpTransport for LostAnswer {
 }
 
 /// A sign-in again whose answer was lost, and its lookup too: tried again, it finishes the device the hub took (the
-/// Yo that came for it meanwhile arrives) instead of registering yet another one.
+/// Yao that came for it meanwhile arrives) instead of registering yet another one.
 #[test]
 fn a_registration_tried_again_after_a_lost_answer_keeps_its_device() {
     let hub = TestHub::start();
@@ -1430,10 +1430,10 @@ fn a_registration_tried_again_after_a_lost_answer_keeps_its_device() {
     let new = register().unwrap();
     assert_eq!(new.user_id(), old.user_id());
     assert!(disk.db().registered().unwrap());
-    assert_eq!(yos(&drain(&new), &b.user_id()), 1, "the Yo for the device the hub took arrives");
+    assert_eq!(yos(&drain(&new), &b.user_id()), 1, "the Yao for the device the hub took arrives");
 }
 
-/// More Yos to a stranger than a request's bucket holds (spec 4.1, 10 at once a pair): each send is fine, the rest
+/// More Yaos to a stranger than a request's bucket holds (spec 4.1, 10 at once a pair): each send is fine, the rest
 /// waits quietly. The stranger says yes: their key comes, and all that waited goes at once as a contact's, also when
 /// the notification service took the key in while the app slept.
 #[test]
@@ -1455,7 +1455,7 @@ fn the_app_layer_holds_yos_past_a_requests_bucket_until_the_yes() {
     let burst = |to: &YoClient, name: &str| {
         a.send_yo(name.to_owned()).unwrap();
         for i in 1..14 {
-            a.send_yo(to.user_id()).unwrap_or_else(|e| panic!("Yo {i}: {e:?}"));
+            a.send_yo(to.user_id()).unwrap_or_else(|e| panic!("Yao {i}: {e:?}"));
             a.deliver().unwrap_or_else(|e| panic!("deliver {i}: {e:?}"));
         }
         assert!(a.request_held(to.user_id()), "past the bucket they wait");
@@ -1484,7 +1484,7 @@ fn the_app_layer_holds_yos_past_a_requests_bucket_until_the_yes() {
     assert_eq!(a.waiting(), 0, "the key from the extension lets them go");
     assert_eq!(yos(&drain(&c), &a.user_id()), held);
     a.send_yo(c.user_id()).unwrap();
-    assert_eq!(a.waiting(), 0, "a contact's Yo goes at once");
+    assert_eq!(a.waiting(), 0, "a contact's Yao goes at once");
 }
 
 /// HTTP with the answer's headers, as the apps' transports pass them.
@@ -1522,7 +1522,7 @@ fn the_name_field_takes_the_hubs_minimum_by_attestation() {
     let mut config = oy_hub::config::Config::for_tests();
     config.yo_mut().name_attest = true;
     config.yo_mut().attest = true;
-    // Yo's minimum without attestation (Oy's default is 8).
+    // Yao's minimum without attestation (Oy's default is 8).
     config.yo_mut().name_min_unattested = 12;
     let hub = TestHub::start_with(config, "127.0.0.1:0");
     let field = YoNameField::new(Arc::new(Headed(hub.url())));
@@ -1616,7 +1616,7 @@ fn the_app_layer_links_a_new_device_by_its_text() {
     let request = yo::link_start(app()).unwrap();
     assert!(request.text.starts_with("yo-link:"));
     assert!(yo::is_link_code(request.text.clone()) && yo::is_link_code(format!("  {}\n", request.text)));
-    assert!(!yo::is_link_code("https://justyo.co/add/LINA".into()) && !yo::is_link_code("yo-link".into()));
+    assert!(!yo::is_link_code("https://yao.example/add/LINA".into()) && !yo::is_link_code("yo-link".into()));
     // As link_offer reads it: a prefix in other letters is no link code.
     assert!(!yo::is_link_code(request.text.to_uppercase()) && yo::link_offer(request.text.to_uppercase()).is_err());
     let shown = yo::YoLinkRequest {

@@ -142,7 +142,7 @@ struct IntroCard {
   var gesture: IntroGesture? = nil
 
   static let all: [IntroCard] = [
-    IntroCard(title: "Tap to Send Yo", picture: "IntroTap", gesture: .tap(y: 0.456)),  // the "Sent Yo" bar
+    IntroCard(title: "Tap to Send Yao", picture: "IntroTap", gesture: .tap(y: 0.456)),  // the "Sent Yao" bar
     IntroCard(title: "Swipe for Pictures", picture: "IntroTap", gesture: .swipe),
     IntroCard(title: "Add Friends", picture: "IntroTap", gesture: .tap(y: 0.868)),  // the "+" bar
   ]

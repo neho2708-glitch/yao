@@ -684,7 +684,7 @@ impl yo::StateLock for Alone {
     fn unlock(&self, _saved: bool) {}
 }
 
-/// A Yo told apart from others by a short tag: a photo whose key and hash carry it (no blob is ever fetched). The id
+/// A Yao told apart from others by a short tag: a photo whose key and hash carry it (no blob is ever fetched). The id
 /// is new each time, so the same tag twice is two messages.
 pub fn tagged(tag: String) -> yo_core::Content {
     assert!(tag.len() <= 64, "a tag of at most 64 bytes");
@@ -699,7 +699,7 @@ pub fn tagged(tag: String) -> yo_core::Content {
 
 const TAG_MARK: &[u8; 8] = b"yo-tag\0\0";
 
-/// The tag of a `tagged` Yo.
+/// The tag of a `tagged` Yao.
 pub fn tag_of(content: &yo_core::Content) -> Option<String> {
     let yo_core::Content::Photo(media) = content.clone() else { return None };
     if &media.id[8..] != TAG_MARK {

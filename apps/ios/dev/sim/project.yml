@@ -1,4 +1,4 @@
-# The Simulator build of Yo Dev (dev/sim.sh, on a Mac): XcodeGen makes YoSim.xcodeproj (ignored) from this.
+# The Simulator build of Yao Dev (dev/sim.sh, on a Mac): XcodeGen makes YoSim.xcodeproj (ignored) from this.
 # The app's own sources and resources, its notification service (YoNotify), share extension (YoShare), controls and
 # widgets (YoControls), the iMessage stickers (YoStickers), the core built for the Simulator
 # (YO_CORE_TARGET=aarch64-apple-ios-sim dev/core.sh), and YoDriver: a UI test that drives the app by commands from a
@@ -25,7 +25,7 @@ targets:
       - sdk: libsqlite3.tbd  # the core's state (StateDb), as YoCore/Package.swift links it
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.justyo.ios.dev.YoCore
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.neho2708glitch.yao.ios.dev.YoCore
         GENERATE_INFOPLIST_FILE: YES
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "1"
@@ -63,9 +63,9 @@ targets:
       - target: YoStickers
     settings:
       base:
-        # Yo Dev: the dev hub (Hub.isDevApp), with its notification service and Yo Dev's App Group (the Simulator
-        # needs no profile for it): "Yo from …" on a push (simctl push, or APNs' sandbox).
-        PRODUCT_BUNDLE_IDENTIFIER: app.justyo.ios.dev
+        # Yao Dev: the dev hub (Hub.isDevApp), with its notification service and Yao Dev's App Group (the Simulator
+        # needs no profile for it): "Yao from …" on a push (simctl push, or APNs' sandbox).
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.neho2708glitch.yao.ios.dev
         PRODUCT_NAME: YoApp
         # The generated Info.plist drops Info.plist's versions without these (About showed "?").
         MARKETING_VERSION: "1.0.0"
@@ -86,7 +86,7 @@ targets:
       - {target: YoCore, embed: false}
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.justyo.ios.dev.notify
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.neho2708glitch.yao.ios.dev.notify
         PRODUCT_NAME: YoNotify
         # An extension without versions does not install.
         MARKETING_VERSION: "1.0.0"  # as the app
@@ -95,7 +95,7 @@ targets:
         GENERATE_INFOPLIST_FILE: YES
         CODE_SIGN_ENTITLEMENTS: YoNotify.entitlements
         LD_RUNPATH_SEARCH_PATHS: ["$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks"]
-  # The share sheet's "Yo" (photos from Photos to a friend) and the controls and widgets, as in xtool.yml.
+  # The share sheet's "Yao" (photos from Photos to a friend) and the controls and widgets, as in xtool.yml.
   YoShare:
     type: app-extension
     platform: iOS
@@ -106,7 +106,7 @@ targets:
       - {target: YoCore, embed: false}
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.justyo.ios.dev.share
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.neho2708glitch.yao.ios.dev.share
         PRODUCT_NAME: YoShare
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "1"
@@ -120,14 +120,14 @@ targets:
     sources:
       - ../../YoApp/Sources/Extensions/YoControls
       - {path: ../../YoApp/Resources/Montserrat-Bold.ttf, buildPhase: resources}  # the widgets' names (UIAppFonts)
-      - {path: ../../YoApp/Resources/Symbols.xcassets, buildPhase: resources}  # the controls' Yo symbols
+      - {path: ../../YoApp/Resources/Symbols.xcassets, buildPhase: resources}  # the controls' Yao symbols
     dependencies:
       - {target: YoCore, embed: false}
       - sdk: WidgetKit.framework
       - sdk: SwiftUI.framework
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.justyo.ios.dev.controls
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.neho2708glitch.yao.ios.dev.controls
         PRODUCT_NAME: YoControls
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "1"
@@ -142,7 +142,7 @@ targets:
     sources: [../../YoApp/Resources/Stickers.xcassets]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.justyo.ios.dev.stickers
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.neho2708glitch.yao.ios.dev.stickers
         PRODUCT_NAME: YoStickers
         MARKETING_VERSION: "1.0.0"
         CURRENT_PROJECT_VERSION: "1"
@@ -161,7 +161,7 @@ targets:
       - {target: YoCore, embed: true}
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.justyo.ios.dev.probe
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.neho2708glitch.yao.ios.dev.probe
         PRODUCT_NAME: YoNotifyProbe
         GENERATE_INFOPLIST_FILE: YES
         MARKETING_VERSION: "1.0.0"  # as the app
@@ -174,7 +174,7 @@ targets:
     dependencies: [{target: YoApp}]
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.justyo.ios.driver
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.neho2708glitch.yao.ios.driver
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: YoApp
 schemes:

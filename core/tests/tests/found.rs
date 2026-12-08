@@ -82,7 +82,7 @@ fn a_send_goes_into_the_outbox_when_receiving_first_is_refused_for_now() {
     assert_eq!(texts(&b.sync(0).unwrap()), ["first", "second", "third"]);
 }
 
-/// A friend who deleted the account: the Yo went nowhere and the app was told it was sent; the name, taken by a
+/// A friend who deleted the account: the Yao went nowhere and the app was told it was sent; the name, taken by a
 /// stranger since, still meant the old friend. Now the send says `NotOnYo`, the contact is gone, and its name is
 /// asked of the hub again.
 #[test]
@@ -254,7 +254,7 @@ fn group_yos_from(events: &[Event], from: &str) -> usize {
     events.iter().filter(|e| matches!(e, Event::GroupMessage { user, .. } if user == from)).count()
 }
 
-/// A group Yo to a member this device had no session with yet, whose lookup the hub refused for now (`401`: a
+/// A group Yao to a member this device had no session with yet, whose lookup the hub refused for now (`401`: a
 /// clock off for a while; also a full disk), went to the others and never to that member, and the send said it went
 /// (yo-scale). A refusal for now fails the send now, as the hub's `429` or no network did already.
 #[test]

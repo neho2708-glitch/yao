@@ -23,7 +23,7 @@ enum Attestation {
         let key = try await service.generateKey()
         let query: [String: Any] = [
           kSecClass as String: kSecClassGenericPassword,
-          kSecAttrService as String: "app.justyo.app-attest",
+          kSecAttrService as String: "io.github.neho2708glitch.yao.app-attest",
           kSecAttrAccount as String: "key",
         ]
         guard Keychain.put(query, Data(key.utf8), accessible: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly) == errSecSuccess
@@ -48,7 +48,7 @@ enum Attestation {
         let key = try await service.generateKey()
         let query: [String: Any] = [
           kSecClass as String: kSecClassGenericPassword,
-          kSecAttrService as String: "app.justyo.app-attest",
+          kSecAttrService as String: "io.github.neho2708glitch.yao.app-attest",
           kSecAttrAccount as String: "key",
         ]
         guard Keychain.put(query, Data(key.utf8), accessible: kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly) == errSecSuccess

@@ -1,5 +1,5 @@
 //! Groups (spec 3.4): Signal's Groups v2 at the hub, zkgroup. The hub keeps each group encrypted with its revision;
-//! members change it one revision on (the hub's compare and swap settles two at once), Yos go over the members'
+//! members change it one revision on (the hub's compare and swap settles two at once), Yaos go over the members'
 //! sessions, sealed with group send endorsements where the sender lacks a member's profile key.
 
 use yo_core::SendYo;
@@ -16,7 +16,7 @@ fn take(c: &mut Client) -> Vec<Event> {
     (0..3).flat_map(|_| c.sync(0).unwrap()).collect()
 }
 
-/// The group Yos in events: (group, from).
+/// The group Yaos in events: (group, from).
 fn group_yos(events: &[Event]) -> Vec<(String, String)> {
     events
         .iter()
@@ -38,8 +38,8 @@ fn ids(cs: &[&Client]) -> Vec<String> {
 }
 
 /// Ann makes a group with Ben and Cleo, who do not know each other: everyone fetches the same group from the hub,
-/// each Yo reaches the other two, and nobody becomes a 1:1 chat of anyone through it. Both say yes (their keys into
-/// their entries, spec 3.4); Ben has no profile key of Cleo's yet: his Yo to her goes sealed on the group's send
+/// each Yao reaches the other two, and nobody becomes a 1:1 chat of anyone through it. Both say yes (their keys into
+/// their entries, spec 3.4); Ben has no profile key of Cleo's yet: his Yao to her goes sealed on the group's send
 /// endorsement, which the hub issues for members with their key only.
 #[test]
 fn a_group_yo_reaches_every_member_also_without_their_profile_key() {
@@ -91,7 +91,7 @@ fn members_come_and_go_and_who_is_out_gets_nothing() {
     take(d);
     assert!(view(c, &id).left, "removed");
     assert_eq!(view(b, &id).members, ids(&[a, b, d]));
-    // A Yo after it: to Ben and Dana, not to Cleo.
+    // A Yao after it: to Ben and Dana, not to Cleo.
     a.send_group(&id, Content::Yo).unwrap();
     assert_eq!(group_yos(&take(b)).len(), 1);
     assert_eq!(group_yos(&take(d)).len(), 1);
@@ -153,7 +153,7 @@ fn a_strangers_group_is_a_request_a_contacts_is_joined() {
     assert!(view(a, &id).accepted);
     assert!(view(b, &id).accepted, "added by a contact holding his key");
     assert!(!view(c, &id).accepted, "added by a stranger: a request");
-    // A Yo into it shows, as part of the request.
+    // A Yao into it shows, as part of the request.
     a.send_group(&id, Content::Yo).unwrap();
     assert_eq!(group_yos(&take(c)).len(), 1);
     c.accept_group(&id).unwrap();
@@ -219,7 +219,7 @@ fn the_same_group_photo_goes_to_each_member_once() {
     assert_eq!((photos(&take(b)), photos(&take(c))), (0, 0), "who had it does not get it again");
 }
 
-/// A blocked member's group Yos are not shown; the group stays one.
+/// A blocked member's group Yaos are not shown; the group stays one.
 #[test]
 fn a_blocked_member_is_not_heard_but_the_group_stays_one() {
     let hub = TestHub::start();
@@ -283,7 +283,7 @@ fn a_new_phone_gets_its_groups_back_before_any_yo() {
     assert!(!ben.groups().iter().any(|g| g.id == id));
     assert!(!ben.groups().iter().any(|g| g.id == gone), "{:?}", ben.groups());
 
-    // And it works: Ann's Yo from her new phone reaches the others.
+    // And it works: Ann's Yao from her new phone reaches the others.
     ann.send_group(&id, Content::Yo).unwrap();
     assert_eq!(group_yos(&take(c)), [(id.clone(), a.user_id().to_owned())]);
 }
@@ -322,7 +322,7 @@ fn contacts_and_a_bot(hub: &TestHub) -> ([Client; 3], [std::sync::Arc<Http>; 3],
     ([a, b, c], https, id)
 }
 
-/// A group's Yo as the app sends it (`YoClient::send_group_yo`): split around its network step where it can, else
+/// A group's Yao as the app sends it (`YoClient::send_group_yo`): split around its network step where it can, else
 /// whole.
 fn send_group_as_the_app(c: &mut Client, id: &str) -> Vec<Event> {
     let Some(mut deliveries) = c.send_group_begin(id, Content::Yo) else {
@@ -338,7 +338,7 @@ fn send_group_as_the_app(c: &mut Client, id: &str) -> Vec<Event> {
 }
 
 /// Two accepted contacts in a group with a third member who is neither's contact (as YoGPT, who answers into the
-/// group) fire many Yos into it, fast: each goes as a contact's (sealed, the access key or the group's endorsement),
+/// group) fire many Yaos into it, fast: each goes as a contact's (sealed, the access key or the group's endorsement),
 /// none as a request, so the hub's request bucket (ten per pair) never holds one back, and all arrive.
 #[test]
 fn contacts_in_a_group_send_many_yos_fast_and_none_is_a_request() {
@@ -358,7 +358,7 @@ fn contacts_in_a_group_send_many_yos_fast_and_none_is_a_request() {
         };
         at_a.extend(send(&mut a));
         at_b.extend(send(&mut b));
-        // The third member answers each Yo into the group, as YoGPT does.
+        // The third member answers each Yao into the group, as YoGPT does.
         for _ in group_yos(&take(&mut c)) {
             c.send_group(&id, Content::Yo).unwrap();
         }
@@ -374,7 +374,7 @@ fn contacts_in_a_group_send_many_yos_fast_and_none_is_a_request() {
     assert_eq!((from(&at_a, &c), from(&at_b, &c)), (2 * N, 2 * N));
 }
 
-/// A burst of Yos into a group costs its deliveries alone, as a burst to one friend does: while the inbox is up to
+/// A burst of Yaos into a group costs its deliveries alone, as a burst to one friend does: while the inbox is up to
 /// date no inbox read and no acknowledgement goes before each (a round trip each, with the client held meanwhile),
 /// one delivery per member, the members side by side.
 #[test]
@@ -400,7 +400,7 @@ fn a_burst_into_a_group_costs_its_deliveries_alone() {
     let paths: Vec<String> = ha.sent.lock().unwrap()[sent_before..].iter().map(|(_, p, _)| p.clone()).collect();
     let to = |x: &Client| oyip::net::api::deliver_path(&yo_tests::user_id(x.user_id()));
     assert!(paths.iter().all(|p| *p == to(&b) || *p == to(&c)), "deliveries only: {paths:?}");
-    assert_eq!(paths.len(), 2 * N, "one per member and Yo");
+    assert_eq!(paths.len(), 2 * N, "one per member and Yao");
     assert_eq!(a.waiting(), 0);
     let from_a = |x: &mut Client| group_yos(&take(x)).iter().filter(|(_, u)| u == a.user_id()).count();
     assert_eq!((from_a(&mut b), from_a(&mut c)), (N + 1, N + 1));
@@ -470,7 +470,7 @@ fn a_commitment_the_hub_lacks_is_told_again_and_not_asked_for_after_every_read()
     assert!(before <= 2, "its own credential asked for {before} times");
     rounds(&mut c, 10);
     assert_eq!(asked(&https[1], oyip::net::api::GROUP_CREDENTIAL), before, "keyed: not asked for again");
-    // And the group works for it: Ann's Yo reaches the bot.
+    // And the group works for it: Ann's Yao reaches the bot.
     a.send_group(&id, Content::Yo).unwrap();
     assert_eq!(group_yos(&take(&mut c)), [(id.clone(), a.user_id().to_owned())]);
     hub.stop();
@@ -515,7 +515,7 @@ fn an_own_credential_refused_for_good_is_asked_for_after_a_pause_only() {
 
 /// Audit M1 (spec 1, 3.4): the hub never learns who is in a group. Every group request but the day's auth credential
 /// goes unsigned, on the connection that names no account (`api::anonymous`): making, fetching, changing, the yes,
-/// leaving, the profile key credentials; a Yo and a photo to the group go as ever.
+/// leaving, the profile key credentials; a Yao and a photo to the group go as ever.
 #[test]
 fn group_requests_name_no_account() {
     let hub = TestHub::start();

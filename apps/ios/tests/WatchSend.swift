@@ -39,15 +39,15 @@ func deliver(_ session: FakeSession, reachableWait: Duration = .zero,
 }
 
 // The texts the watch shows: as short as the others.
-precondition(WatchSendOutcome.sent.text == "Sent Yo!")
+precondition(WatchSendOutcome.sent.text == "Sent Yao!")
 precondition(WatchSendOutcome.notSent.text == "Not Sent")
-precondition(WatchSendOutcome.noPhone.text == "Couldn't Yo")
+precondition(WatchSendOutcome.noPhone.text == "Couldn't Yao")
 
-// No iPhone (not near, or a Wi-Fi away): nothing sent, nothing queued, never "Sent Yo!" (#31).
+// No iPhone (not near, or a Wi-Fi away): nothing sent, nothing queued, never "Sent Yao!" (#31).
 var session = FakeSession()
 var got = WatchSendOutcome.sent
 got = await deliver(session)
-precondition(got == .noPhone && session.sent.isEmpty, "unreachable: Couldn't Yo")
+precondition(got == .noPhone && session.sent.isEmpty, "unreachable: Couldn't Yao")
 
 // Not activated (yet): nothing either, even if it says reachable.
 session = FakeSession()
@@ -64,7 +64,7 @@ session.becomeReachable()
 got = await deliver(session, reachableWait: .seconds(2))
 precondition(got == .sent && session.sent.count == 1, "waits for the link")
 
-// Never reachable within the wait: Couldn't Yo, after about the wait.
+// Never reachable within the wait: Couldn't Yao, after about the wait.
 session = FakeSession()
 let start = ContinuousClock.now
 got = await deliver(session, reachableWait: .milliseconds(300))
@@ -86,13 +86,13 @@ session.reply = false
 got = await deliver(session)
 precondition(got == .notSent, "the iPhone could not")
 
-// An error on the way: Couldn't Yo.
+// An error on the way: Couldn't Yao.
 session = FakeSession()
 session.isReachable = true
 got = await deliver(session)
 precondition(got == .noPhone && session.sent.count == 1)
 
-// No answer in time (silent, or too late): Couldn't Yo at the deadline, a late "ok" does not change it.
+// No answer in time (silent, or too late): Couldn't Yao at the deadline, a late "ok" does not change it.
 session = FakeSession()
 session.isReachable = true
 session.silent = true

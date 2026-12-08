@@ -267,7 +267,7 @@ sealed interface MediaTouch {
                         if (target?.group != null) {
                             uiResources.getString(R.string.media_sender_in_group,
                                 sender ?: uiResources.getString(R.string.media_unknown_sender), target.name)
-                        } else target?.name ?: sender ?: "Yo"
+                        } else target?.name ?: sender ?: "Yao"
                     }.orEmpty()
                     Text(title, Modifier.weight(1f), color = Color.White, fontFamily = YoFont, fontSize = 17.sp,
                         maxLines = 1, overflow = TextOverflow.Ellipsis)

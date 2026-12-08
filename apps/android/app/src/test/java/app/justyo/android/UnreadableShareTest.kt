@@ -6,7 +6,7 @@ import org.junit.Test
 
 class UnreadableShareTest {
     @Test fun aMissingGrantOrFileIsAnUnreadableShare() {
-        assertTrue(unreadableShare(SecurityException("app.justyo.android.dev has no access to content://media/external/images/media/39")))
+        assertTrue(unreadableShare(SecurityException("io.github.neho2708glitch.yao.dev has no access to content://media/external/images/media/39")))
         assertTrue(unreadableShare(java.io.FileNotFoundException("content://com.android.chrome.FileProvider/images/x.png")))
     }
 

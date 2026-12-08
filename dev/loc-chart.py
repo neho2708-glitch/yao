@@ -9,7 +9,7 @@ Each day counts the tree of main's last commit that day (first parents, UTC days
 without commits carries the day before), up to today: lines of source per part, blanks and comments included, binary
 files skipped. A mark is a commit drawn at its own time, with the line just before it and just after it, so a jump
 there has its reason beside it: the day the server and the protocol left for Oy (from then on the line counts only
-what is still in Yo). Test code counts apart as Tests: files in test directories or named as tests, and in Rust files
+what is still in Yao). Test code counts apart as Tests: files in test directories or named as tests, and in Rust files
 everything from `#[cfg(test)]` on. Only committed main history counts, never the working tree.
 """
 from datetime import datetime, timedelta, timezone
@@ -26,7 +26,7 @@ SOURCE = {".rs", ".swift", ".kt", ".kts", ".py", ".sh", ".bash", ".c", ".h", ".c
 TITLE = "Lines of code per day, without tests"
 # Today's parts, in the bar's order, and the brackets over them.
 GROUPS = (("Apps", ("Core", "iOS", "Android", "CLI")), ("Services", ("Services",)), ("Tests", ("Tests",)))
-COLORS = {"Core": "#9b59b6", "iOS": "#e67e22", "Android": "#2ecc71", "CLI": "#f1c40f", "Services": "#3498db",
+COLORS = {"Core": "#0b7a85", "iOS": "#e67e22", "Android": "#2ecc71", "CLI": "#f1c40f", "Services": "#3498db",
           "Tests": "#59636e"}
 # Commits marked on the line: (commit, label).
 MARKS = (("c6d64bb1", "Oy split out"),)

@@ -1,5 +1,5 @@
 [Unit]
-Description=Yo service (%i)
+Description=Yao service (%i)
 Requires=yo-script-%i.socket
 After=network.target time-sync.target yo-script-%i.socket
 

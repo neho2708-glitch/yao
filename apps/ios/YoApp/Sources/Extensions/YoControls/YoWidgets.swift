@@ -1,6 +1,6 @@
 // Widgets: the list's bars on the Home Screen (one widget for every size, so the size can change in place), and on the
-// Lock Screen: Yo to one friend (round and wide), Yo Back (round and wide, "Yo back · Sora, 2m"), Open Yo (round, and
-// "Yo from Sora · 2m" above the clock) and Yo Camera. Only Yo opens Yo; a name sends. They read ShareBridge.List and
+// Lock Screen: Yao to one friend (round and wide), Yao Back (round and wide, "Yao back · Sora, 2m"), Open Yao (round, and
+// "Yao from Sora · 2m" above the clock) and Yao Camera. Only Yao opens Yao; a name sends. They read ShareBridge.List and
 // LastYo, which the app and the notification service reload them for.
 import AppIntents
 import Foundation
@@ -13,20 +13,20 @@ struct YoEntry: TimelineEntry {
   let list: ShareBridge.List?
   let sent: WidgetSent?
   var picked: [FriendEntity?] = []
-  /// Who sent the last Yo to this account.
+  /// Who sent the last Yao to this account.
   var last: ShareBridge.LastYo? = nil
 
-  /// "2m" in Yo Back, at this entry's time.
+  /// "2m" in Yao Back, at this entry's time.
   var lastAge: String? { last.map { ShareBridge.age($0.date, now: date) } }
 
-  /// The last sender as the list shows them now, as Yo Back names them (IntentYo.back).
+  /// The last sender as the list shows them now, as Yao Back names them (IntentYo.back).
   var lastName: String? {
     last.map { last in ShareBridge.Friend.title(friends.first { $0.to == last.to }?.name ?? last.name, to: last.to) }
   }
 
   var friends: [ShareBridge.Friend] { list?.friends ?? [] }
 
-  /// The last sender's name now, for the Yo Back control; nil if none (or another account's).
+  /// The last sender's name now, for the Yao Back control; nil if none (or another account's).
   static func lastSender() -> String? {
     let list = ShareBridge.readList()
     let last = ShareBridge.readLastYo().flatMap { list == nil || $0.owner == list?.owner ? $0 : nil }
@@ -35,7 +35,7 @@ struct YoEntry: TimelineEntry {
 
   var friend: ShareBridge.Friend? { shown(1, else: 1).first }
 
-  /// Picks match by target, else by name: a target turns from a name into a user id after the first Yo.
+  /// Picks match by target, else by name: a target turns from a name into a user id after the first Yao.
   func shown(_ count: Int, else top: Int) -> [ShareBridge.Friend] {
     let friends = self.friends
     return productWidgetSelection(
@@ -47,17 +47,17 @@ struct YoEntry: TimelineEntry {
 
   func justSent(_ friend: ShareBridge.Friend) -> Bool { sent?.to == friend.to }
 
-  /// "Sent Yo!" for a moment after a Yo, else the name.
+  /// "Sent Yao!" for a moment after a Yao, else the name.
   func barText(_ friend: ShareBridge.Friend) -> String {
     justSent(friend) ? productSendWords(mark: productCounted(count: 1), sending: false, lang: .english) : friend.title
   }
 
-  /// `ageing`: an entry at each change of the last Yo's age ("2m", "3m", … "1h"), the next 60 of them, then a reload.
+  /// `ageing`: an entry at each change of the last Yao's age ("2m", "3m", … "1h"), the next 60 of them, then a reload.
   static func timeline(picked: [FriendEntity?] = [], ageing: Bool = false) -> Timeline<YoEntry> {
     let now = Date.now
     let list = ShareBridge.readList()
     let sent = WidgetSent.read(now: now)
-    // Another account's last Yo is not this one's.
+    // Another account's last Yao is not this one's.
     let last = ageing ? ShareBridge.readLastYo().flatMap { list == nil || $0.owner == list?.owner ? $0 : nil } : nil
     var dates = [now]
     if let sent { dates.append(sent.until) }
@@ -93,8 +93,8 @@ struct YoEntry: TimelineEntry {
 
 struct YoFriendConfiguration: WidgetConfigurationIntent {
   // The App Intents metadata extractor reads these compile-time values.
-  static let title: LocalizedStringResource = "Yo a Friend"
-  static let description = IntentDescription("Sends a Yo to a friend or group.")
+  static let title: LocalizedStringResource = "Yao a Friend"
+  static let description = IntentDescription("Sends a Yao to a friend or group.")
   static let isDiscoverable = false
 
   @Parameter(title: "Friend or Group")
@@ -105,7 +105,7 @@ struct YoFriendConfiguration: WidgetConfigurationIntent {
 
 struct YoFriendWidget: Widget {
   var body: some WidgetConfiguration {
-    AppIntentConfiguration(kind: "app.justyo.ios.widget.friend", intent: YoFriendConfiguration.self, provider: Provider()) {
+    AppIntentConfiguration(kind: "io.github.neho2708glitch.yao.ios.widget.friend", intent: YoFriendConfiguration.self, provider: Provider()) {
       YoFriendView(entry: $0)
     }
     .configurationDisplayName(LocalizedStringResource(String.LocalizationValue(productText(text: .widgetFriend, lang: .english))))
@@ -138,7 +138,7 @@ struct YoFriendView: View {
           if entry.justSent(friend) {
             SentLabel(wide: family == .accessoryRectangular)
           } else if family == .accessoryRectangular {
-            // "Yo Sora": the wordmark, then the name in the brand's font.
+            // "Yao Sora": the wordmark, then the name in the brand's font.
             HStack(spacing: 6) {
               Wordmark(size: 30)
               Text(verbatim: friend.title).font(.yo(22, relativeTo: .title2)).lineLimit(1).minimumScaleFactor(0.5)
@@ -154,7 +154,7 @@ struct YoFriendView: View {
         }
         .buttonStyle(.plain)
       } else {
-        // Signed out or no friend yet: Yo only, so a tap opens Yo.
+        // Signed out or no friend yet: Yao only, so a tap opens Yao.
         Wordmark(size: family == .accessoryRectangular ? 30 : 26)
       }
     }
@@ -166,7 +166,7 @@ struct YoFriendView: View {
 
 /// One set for every size: the metadata knows no per-size parameters.
 struct YoListConfiguration: WidgetConfigurationIntent {
-  static let title: LocalizedStringResource = "Yo"
+  static let title: LocalizedStringResource = "Yao"
   static let description = IntentDescription("Your friends and groups, in your order. None: the top of your list.")
   static let isDiscoverable = false
 
@@ -199,7 +199,7 @@ struct YoListConfiguration: WidgetConfigurationIntent {
 
 struct YoListWidget: Widget {
   var body: some WidgetConfiguration {
-    AppIntentConfiguration(kind: "app.justyo.ios.widget.list", intent: YoListConfiguration.self, provider: Provider()) {
+    AppIntentConfiguration(kind: "io.github.neho2708glitch.yao.ios.widget.list", intent: YoListConfiguration.self, provider: Provider()) {
       YoListView(entry: $0)
     }
     .configurationDisplayName(LocalizedStringResource(String.LocalizationValue(productText(text: .yo, lang: .english))))
@@ -249,7 +249,7 @@ struct YoListView: View {
     if friends.isEmpty {
       SignedOut()
     } else if family == .systemSmall, friends.count == 1, let friend = friends.first {
-      // One friend on a small widget: Yo's own purple, whatever their bar colour on the list.
+      // One friend on a small widget: Yao's own purple, whatever their bar colour on the list.
       Button(intent: SendYoNowIntent(friend: FriendEntity(friend))) {
         BarLabel(text: entry.barText(friend), size: 28)
       }
@@ -274,11 +274,11 @@ struct YoListView: View {
   }
 }
 
-// MARK: - Yo Back (Lock Screen)
+// MARK: - Yao Back (Lock Screen)
 
 struct YoBackWidget: Widget {
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: "app.justyo.ios.widget.back", provider: Provider()) { YoBackView(entry: $0) }
+    StaticConfiguration(kind: "io.github.neho2708glitch.yao.ios.widget.back", provider: Provider()) { YoBackView(entry: $0) }
       .configurationDisplayName(LocalizedStringResource(String.LocalizationValue(productText(text: .yoBack, lang: .english))))
       .description(LocalizedStringResource(String.LocalizationValue(productText(text: .widgetBackDescription, lang: .english))))
       .supportedFamilies([.accessoryCircular, .accessoryRectangular])
@@ -307,7 +307,7 @@ struct YoBackView: View {
       if entry.sent?.back == true {
         SentLabel(wide: family == .accessoryRectangular)
       } else if family == .accessoryRectangular {
-        // The Yo-back symbol says what it does; beside it just who Yo'd you last ("Sora").
+        // The Yao-back symbol says what it does; beside it just who Yao'd you last ("Sora").
         HStack(spacing: 8) {
           Image("yo.back").font(.system(size: 30, weight: .bold)).widgetAccentable()
           VStack(alignment: .leading, spacing: 0) {
@@ -322,7 +322,7 @@ struct YoBackView: View {
       } else {
         VStack(spacing: 1) {
           Image("yo.back").font(.system(size: 18, weight: .bold)).widgetAccentable()
-          // Who it would Yo back (the symbol says what), as the friend widget shows its friend.
+          // Who it would Yao back (the symbol says what), as the friend widget shows its friend.
           if let name = entry.lastName {
             Text(verbatim: name).font(.yo(11, relativeTo: .caption)).lineLimit(1).minimumScaleFactor(0.6)
           }
@@ -335,13 +335,13 @@ struct YoBackView: View {
   }
 }
 
-// MARK: - Open Yo (Lock Screen): Yo alone, and "Yo from Sora · 2m" above the clock
+// MARK: - Open Yao (Lock Screen): Yao alone, and "Yao from Sora · 2m" above the clock
 
 struct YoOpenWidget: Widget {
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: "app.justyo.ios.widget.open", provider: YoBackWidget.Provider()) { YoOpenView(entry: $0) }
-      .configurationDisplayName("Open Yo")
-      .description("Opens Yo. Above the clock: who sent you the last Yo.")
+    StaticConfiguration(kind: "io.github.neho2708glitch.yao.ios.widget.open", provider: YoBackWidget.Provider()) { YoOpenView(entry: $0) }
+      .configurationDisplayName("Open Yao")
+      .description("Opens Yao. Above the clock: who sent you the last Yao.")
       .supportedFamilies([.accessoryCircular, .accessoryInline])
   }
 }
@@ -370,13 +370,13 @@ struct YoOpenView: View {
   }
 }
 
-// MARK: - Yo Camera (Lock Screen)
+// MARK: - Yao Camera (Lock Screen)
 
 struct YoCameraWidget: Widget {
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: "app.justyo.ios.widget.camera", provider: Provider()) { _ in YoCameraView() }
-      .configurationDisplayName("Yo Camera")
-      .description("Opens Yo in the camera.")
+    StaticConfiguration(kind: "io.github.neho2708glitch.yao.ios.widget.camera", provider: Provider()) { _ in YoCameraView() }
+      .configurationDisplayName("Yao Camera")
+      .description("Opens Yao in the camera.")
       .supportedFamilies([.accessoryCircular])
   }
 
@@ -398,7 +398,7 @@ struct YoCameraView: View {
       Text(verbatim: productText(text: .yo, lang: .english)).font(.yo(11, relativeTo: .caption))
     }
     .padding(4)
-    // yo://camera: the app opens in the camera (YoApp's onOpenURL), as Yo Camera's control does.
+    // yo://camera: the app opens in the camera (YoApp's onOpenURL), as Yao Camera's control does.
     .widgetURL(URL(string: "yo://camera"))
     .containerBackground(for: .widget) { AccessoryWidgetBackground() }
   }
@@ -423,7 +423,7 @@ private struct BarLabel: View {
   }
 }
 
-/// Yo's wordmark (the custom symbol yo.wordmark, as on the controls), the widget's accent on a tinted Lock Screen.
+/// Yao's wordmark (the custom symbol yo.wordmark, as on the controls), the widget's accent on a tinted Lock Screen.
 private struct Wordmark: View {
   let size: CGFloat
 
@@ -435,7 +435,7 @@ private struct Wordmark: View {
   }
 }
 
-/// "Sent Yo!" for a moment after a tap: stacked in a circle, one line in a rectangle.
+/// "Sent Yao!" for a moment after a tap: stacked in a circle, one line in a rectangle.
 private struct SentLabel: View {
   let wide: Bool
 

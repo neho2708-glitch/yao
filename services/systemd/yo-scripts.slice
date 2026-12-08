@@ -1,5 +1,5 @@
 [Unit]
-Description=All Yo scripts together: the hub stays undisturbed
+Description=All Yao scripts together: the hub stays undisturbed
 
 [Slice]
 MemoryMax=512M

@@ -1,5 +1,5 @@
 // Photos and videos (spec 3.2, 4.3): sealed by the core, kept in an outbox until the hub has the blob, only then their
-// Yo goes. What arrives is fetched at once, kept until seen once, then deleted.
+// Yao goes. What arrives is fetched at once, kept until seen once, then deleted.
 import AVFoundation
 import CryptoKit
 import Foundation
@@ -162,18 +162,18 @@ struct StoredMedia: Codable, Sendable {
   var media: YoMedia { YoMedia(id: id, key: key, sha256: sha256, size: size, width: width, height: height) }
 }
 
-/// Outgoing media, kept on disk until the hub has the blob and the Yo is sent; none is given up, also not one from the
+/// Outgoing media, kept on disk until the hub has the blob and the Yao is sent; none is given up, also not one from the
 /// camera: a try that failed keeps it (across restarts too), its bar says "Not Sent · Tap to Retry" (`unsentTo`) and
 /// the banner why (`Problems`); "not now" tries again by itself, a refusal waits for the tap. Uploads run a few
-/// side by side without holding the core; the Yos to each friend go in the order taken, each once its upload and
-/// those before it are done. A Yo resent after a crash goes once: the core knows its blob's id.
+/// side by side without holding the core; the Yaos to each friend go in the order taken, each once its upload and
+/// those before it are done. A Yao resent after a crash goes once: the core knows its blob's id.
 @MainActor @Observable
 final class MediaOutbox {
   private struct Item: Codable {
     let id: UUID
     /// The sending account's user id: only that one sends it.
     let owner: String
-    /// User id, or name before the first Yo.
+    /// User id, or name before the first Yao.
     let to: String
     let kind: MediaFile.Kind
     let media: StoredMedia
@@ -193,7 +193,7 @@ final class MediaOutbox {
   }
 
   private(set) var waiting = 0
-  /// Recipients (user id, or name before the first Yo) with something that did not go at its last try.
+  /// Recipients (user id, or name before the first Yao) with something that did not go at its last try.
   private(set) var unsentTo: Set<String> = []
   /// A photo or video that did not go at first went now (`to`, its kind): its bar tells it.
   @ObservationIgnored var wentLater: (@MainActor (String, MediaFile.Kind) -> Void)?
@@ -309,7 +309,7 @@ final class MediaOutbox {
   }
 
   /// From `client`, the account the gesture began in. True once blob and queue are on disk. An `id` already in line
-  /// is not added again; `at` orders the Yos to each friend.
+  /// is not added again; `at` orders the Yaos to each friend.
   func send(
     _ file: MediaFile, to friend: String, from client: YoClient?, accounts: AccountStore, id: UUID = UUID(),
     at: Date = .now
@@ -382,7 +382,7 @@ final class MediaOutbox {
     wake?.cancel()
   }
 
-  /// Up to `together` uploads side by side, then the Yos each friend's queue lets go (`releasable`). "Not now" waits
+  /// Up to `together` uploads side by side, then the Yaos each friend's queue lets go (`releasable`). "Not now" waits
   /// 30 s, doubling to half an hour. After a 426 nothing more is sent.
   func flush(accounts: AccountStore) {
     self.accounts = accounts
@@ -409,7 +409,7 @@ final class MediaOutbox {
             return
           }
         }
-        var held: Set<String> = []  // a friend whose Yo did not go: their next ones wait behind it
+        var held: Set<String> = []  // a friend whose Yao did not go: their next ones wait behind it
         for item in releasable() where !held.contains(item.to) {
           let outcome = await send(item, client: client, generation: generation)
           guard generation == self.generation, settle(item, outcome, client: client, accounts: accounts) else {
@@ -576,7 +576,7 @@ final class MediaOutbox {
     } catch YoError.Replaced {
       return .replaced
     } catch YoError.Outdated {
-      return .sent  // the friend's app too old: the Yo waits in the core's outbox until they update
+      return .sent  // the friend's app too old: the Yao waits in the core's outbox until they update
     } catch YoError.Refused(let status) where status == 426 {
       return .stopped  // this build too old: kept, for the build after it
     } catch YoError.Blocked, YoError.Unconfirmed {
@@ -584,16 +584,16 @@ final class MediaOutbox {
     } catch let error as YoError where retryLater(error: error) {
       return .later(Problems.problem(of: error))
     } catch {
-      return .refused(Problems.problem(of: error))  // not on Yo, or refused for good: kept for a tap
+      return .refused(Problems.problem(of: error))  // not on Yao, or refused for good: kept for a tap
     }
   }
 }
 
 /// Received media, kept until seen once. Each is noted (with its key) in `media.json` before the core may forget its
-/// Yo, then fetched a few at a time (each fetch counts at the hub), kept with complete protection, deleted once seen.
-/// Broken fetches retry soon and at the next Yo, then rest (a minute, doubling to half an hour). A download that does
+/// Yao, then fetched a few at a time (each fetch counts at the hub), kept with complete protection, deleted once seen.
+/// Broken fetches retry soon and at the next Yao, then rest (a minute, doubling to half an hour). A download that does
 /// not write stays in memory and is never fetched again. Until the manifest reads (locked since boot) nothing is
-/// written or deleted and the core keeps the Yo.
+/// written or deleted and the core keeps the Yao.
 actor ReceivedMedia {
   static let shared = ReceivedMedia()
 
@@ -736,7 +736,7 @@ actor ReceivedMedia {
   }
 
   /// Serial writes; migration and sign-out drain the queue before their synchronous work. Protection until first
-  /// unlock, so a Yo that comes while locked is still noted (the media files have complete protection).
+  /// unlock, so a Yao that comes while locked is still noted (the media files have complete protection).
   private static let writes = DispatchQueue(label: "yo.received.manifest", qos: .utility)
   static func drainWrites() { writes.sync {} }
 
@@ -799,7 +799,7 @@ actor ReceivedMedia {
     return written
   }
 
-  /// A waiting retry tries now: the next Yo came, so the network is back.
+  /// A waiting retry tries now: the next Yao came, so the network is back.
   func fetchWaiting(
     client: YoClient, arrived: @escaping @MainActor (Arrival) -> Void,
     dropped: @escaping @MainActor (String) -> Void = { _ in }
@@ -891,7 +891,7 @@ actor ReceivedMedia {
         guard generation == self.generation else { return }
       }
       guard let data else {
-        // Gone at the hub or does not open: its Yo came without it.
+        // Gone at the hub or does not open: its Yao came without it.
         Prefetch.done(media)
         pending.removeAll { $0.id == one.id }
         resting[one.id] = nil

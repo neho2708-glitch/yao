@@ -1,5 +1,5 @@
 [Unit]
-Description=Yo entrance (api.justyo.app)
+Description=Yao entrance (api.yao.example)
 After=network.target
 
 # HTTP from the tunnel, handed to the executors' sockets: no account, no keys, no book.

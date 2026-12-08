@@ -75,7 +75,7 @@ enum RecoveryCode {
 
 /// The backup (spec 2.4): the core makes and opens the record (`YoBackup`); this is what its key K seals.
 enum BackupRecord {
-  /// One salt for all Yo passkeys, so a new phone asks once before it knows who it is.
+  /// One salt for all Yao passkeys, so a new phone asks once before it knows who it is.
   static let prfSalt = Data(SHA256.hash(data: Data("yo backup v1".utf8)))
 
   static func newKey() -> Data { SymmetricKey(size: .bits256).withUnsafeBytes { Data($0) } }
@@ -235,7 +235,7 @@ final class AccountStore {
     updating = KeychainV1.pending(account: account, saved: saved)
     if account != nil {
       // Opened when the first scene connects; a background launch opens only on demand (`openNow`), because the
-      // Action button's Yo (YoSend) opens the state itself and would wait for ours.
+      // Action button's Yao (YoSend) opens the state itself and would wait for ours.
       Launch.whenScene { [weak self] in self?.openNow() }
     }
     Launch.whenActive { [weak self] in self?.openNow() }
@@ -399,9 +399,9 @@ final class AccountStore {
         if await Self.surely(&tries) { broken = true }
       } catch {
         Availability.shared.local = true
-        // Counted only while Yo is on the screen: in the background (launched by a widget's, the Action button's or a
+        // Counted only while Yao is on the screen: in the background (launched by a widget's, the Action button's or a
         // push's request) iOS may refuse every access its background time, and 30 s of that signed the account out
-        // and registered it again, the Yo just sent from the widget lost with the state.
+        // and registered it again, the Yao just sent from the widget lost with the state.
         if UIApplication.shared.isProtectedDataAvailable, Self.onScreen {
           unavailableTries += 1
           let now = ContinuousClock.now
@@ -431,7 +431,7 @@ final class AccountStore {
   /// A full disk or an unfinished registration: never a reason to sign in again, which would replace this device.
   nonisolated private static func notNow(_ error: YoError) -> Bool { retryLater(error: error) }
 
-  /// A scene of Yo's in front (active or not): not a background launch, nor Yo left.
+  /// A scene of Yao's in front (active or not): not a background launch, nor Yao left.
   private static var onScreen: Bool {
     UIApplication.shared.connectedScenes.contains { $0.activationState != .background && $0.activationState != .unattached }
   }
@@ -1139,7 +1139,7 @@ final class AccountStore {
     Task { await addAuthKeys() }
   }
 
-  /// One-time sign-in of an old install (KeychainV1), in the foreground once unlocked; retried with backoff while Yo is
+  /// One-time sign-in of an old install (KeychainV1), in the foreground once unlocked; retried with backoff while Yao is
   /// in front. Nothing old goes before the new state is in. Never in a background launch (a silent push): that waits
   /// for the next opening (owner's decision, PLAN).
   private func migrate() async {
@@ -1401,7 +1401,7 @@ final class AccountStore {
 
   /// This phone forgets the account (the hub keeps the backup; the iCloud Keychain keeps it for the phone that has it).
   /// `signedOut`: this phone's device stays the account's at the hub, so the hub is told to stop waking the phone for
-  /// it (as Android's sign-out), confirmed; else each of its Yos showed "You may have received a Yo" here. Not
+  /// it (as Android's sign-out), confirmed; else each of its Yaos showed "You may have received a Yao" here. Not
   /// confirmed now, the state is kept aside and asks again until the hub confirms (`PushOff`).
   func reset(fullLocalReset: Bool = false, signedOut: Bool = false) {
     Diagnostics.clear()
@@ -1447,7 +1447,7 @@ final class AccountStore {
       if !pushCleared, available { PushOff.park() }
       StateFile.forget()
       // A database that no longer opens ("file is not a database") cannot be cleared: it goes, else every sign-in
-      // and sign-up after registered into it and failed ("Something went wrong") until Yo was deleted.
+      // and sign-up after registered into it and failed ("Something went wrong") until Yao was deleted.
       if available, shared.flatMap({ db in Diagnostics.attempt({ try db.clear() }) }) == nil {
         SharedStateFile.removeDatabase()
       }
@@ -1469,11 +1469,11 @@ enum AccountError: LocalizedError {
     case .taken: "That name is taken. Try another."
     case .restoreLater: "Couldn’t restore. Try again."
     case .noBackup: "We couldn’t find your account. Try another passkey or recovery key."
-    case .noPRF: "This passkey can’t be used to sign in to Yo. Try a different password manager."
+    case .noPRF: "This passkey can’t be used to sign in to Yao. Try a different password manager."
     case .tooMany: "Too many tries. Try again later."
     case .busy: "Signing in already. Wait a moment."
-    case .keychain: "Yo can’t use the keychain right now. Unlock your device and try again."
-    case .hub(.Network): "Yo can’t reach its server. Check your connection and try again."
+    case .keychain: "Yao can’t use the keychain right now. Unlock your device and try again."
+    case .hub(.Network): "Yao can’t reach its server. Check your connection and try again."
     case .hub(.Replaced): "Your account is in use on another device."
     case .hub(.Clock): productProblemText(problem: .wrongClock, lang: .english)
     // The raw error goes to the error log (Hub.run records it), never on screen.
@@ -1488,7 +1488,7 @@ enum NewAccountKey {
   private static func query(_ name: String) -> [String: Any] {
     [
       kSecClass as String: kSecClassGenericPassword,
-      kSecAttrService as String: "app.justyo.new-account-key",
+      kSecAttrService as String: "io.github.neho2708glitch.yao.new-account-key",
       kSecAttrAccount as String: Username.skeleton(name),
     ]
   }
@@ -1514,7 +1514,7 @@ enum RecoveryWords {
   private static var query: [String: Any] {
     [
       kSecClass as String: kSecClassGenericPassword,
-      kSecAttrService as String: "app.justyo.recovery-words",
+      kSecAttrService as String: "io.github.neho2708glitch.yao.recovery-words",
       kSecAttrAccount as String: "recovery-key",
     ]
   }
@@ -1560,7 +1560,7 @@ enum SyncedAccount {
   static var base: [String: Any] {
     [
       kSecClass as String: kSecClassGenericPassword,
-      kSecAttrService as String: "app.justyo.account",
+      kSecAttrService as String: "io.github.neho2708glitch.yao.account",
       kSecAttrSynchronizable as String: kCFBooleanTrue as Any,
     ]
   }
@@ -1625,7 +1625,7 @@ enum SyncedAccount {
   // The keychain door's secret in the dry run (issue #20): an item of its own (another service, which an app of before
   // never reads), synced too, beside the item of before, which stays the account's until the hub has the old path off.
   private static func asideQuery(_ userID: Data) -> [String: Any] {
-    query(userID).merging([kSecAttrService as String: "app.justyo.account-door"]) { $1 }
+    query(userID).merging([kSecAttrService as String: "io.github.neho2708glitch.yao.account-door"]) { $1 }
   }
 
   /// Keeps the keychain door's secret beside the item of before. False: not taken now.

@@ -1,6 +1,6 @@
-//! A bar's Yos at the small size, when they do not fit in one line at the bar's size: a group's senders, newest
-//! first, flowing over two lines ("2× Yo from TOM, 3× ANNA," / "4× PETER, LUKAS +2"), or one sender whose line is
-//! too long ("3× Yo from" / "MAXIMILIAN_MUELL"). The platform measures the pieces at the small size and renders the
+//! A bar's Yaos at the small size, when they do not fit in one line at the bar's size: a group's senders, newest
+//! first, flowing over two lines ("2× Yao from TOM, 3× ANNA," / "4× PETER, LUKAS +2"), or one sender whose line is
+//! too long ("3× Yao from" / "MAXIMILIAN_MUELL"). The platform measures the pieces at the small size and renders the
 //! two lines; the core decides what goes where. Names are never cut; whatever does not fit ends the second line as
 //! " +N".
 use crate::{arrival_line, counted, Language};
@@ -8,7 +8,7 @@ use crate::{arrival_line, counted, Language};
 /// The pieces a platform measures, in the bar's small font.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Flow {
-    /// The newest sender's Yos, with its space: "2× Yo from ", "Yo von ".
+    /// The newest sender's Yaos, with its space: "2× Yao from ", "Yao von ".
     pub prefix: String,
     /// One per sender, newest first: the newest's name ("TOM"), then each with its count ("3× ANNA", "LUKAS").
     pub tokens: Vec<String>,
@@ -30,8 +30,8 @@ pub struct FlowWidths {
     pub more: Vec<f32>,
 }
 
-/// The senders' Yos on the bar, newest first: name and count. One sender is the bar's own arrival line at the
-/// small size ("3× Yo from MAXIMILIAN_MUELL").
+/// The senders' Yaos on the bar, newest first: name and count. One sender is the bar's own arrival line at the
+/// small size ("3× Yao from MAXIMILIAN_MUELL").
 pub fn sender_flow(senders: &[(String, u32)], lang: Language) -> Flow {
     let first = senders.first().map_or(1, |(_, count)| *count);
     Flow {
@@ -113,7 +113,7 @@ pub fn bar_title(name: &str, group: bool, bot: bool) -> String {
     }
 }
 
-/// A bar's title in words, for two small lines when it does not fit in one ("Yo Request from" /
+/// A bar's title in words, for two small lines when it does not fit in one ("Yao Request from" /
 /// "MAXIMILIAN_MUELL"). Every bar title: the bar's size if it fits, else the small size, else two small lines.
 pub fn title_words(text: &str) -> Vec<String> {
     text.split(' ').filter(|word| !word.is_empty()).map(str::to_string).collect()
@@ -170,11 +170,11 @@ mod tests {
     #[test]
     fn the_count_goes_before_the_name_and_speaks_german() {
         let flow = sender_flow(&senders(&[("TOM", 2), ("ANNA", 3), ("LUKAS", 1)]), Language::English);
-        assert_eq!(flow.prefix, "2× Yo from ");
+        assert_eq!(flow.prefix, "2× Yao from ");
         assert_eq!(flow.tokens, ["TOM", "3× ANNA", "LUKAS"]);
         assert_eq!(flow.more, [" +1", " +2"]);
-        assert_eq!(sender_flow(&senders(&[("MIA", 1)]), Language::German).prefix, "Yo von ");
-        assert_eq!(sender_flow(&senders(&[("MIA", 4)]), Language::German).prefix, "4× Yo von ");
+        assert_eq!(sender_flow(&senders(&[("MIA", 1)]), Language::German).prefix, "Yao von ");
+        assert_eq!(sender_flow(&senders(&[("MIA", 4)]), Language::German).prefix, "4× Yao von ");
     }
 
     /// Whole lines for a list and a room: the owner's example, the last name instead of "+1", a long first name
@@ -183,25 +183,25 @@ mod tests {
     fn senders_flow_over_two_lines() {
         type Case<'a> = (&'a [(&'a str, u32)], f32, [&'a str; 2]);
         let cases: [Case; 7] = [
-            (&[("TOM", 1), ("IDA", 2)], 40.0, ["Yo from TOM, 2× IDA", ""]),
+            (&[("TOM", 1), ("IDA", 2)], 40.0, ["Yao from TOM, 2× IDA", ""]),
             (
                 &[("TOM", 2), ("ANNA", 3), ("PETER", 4), ("LUKAS", 1), ("SAM", 1), ("KAI", 1)],
                 24.0,
-                ["2× Yo from TOM, 3× ANNA,", "4× PETER, LUKAS, SAM +1"],
+                ["2× Yao from TOM, 3× ANNA,", "4× PETER, LUKAS, SAM +1"],
             ),
             (
                 &[("TOM", 1), ("IDA", 1), ("BEN", 1), ("SAM", 1), ("KAI", 1)],
                 22.0,
-                ["Yo from TOM, IDA, BEN,", "SAM, KAI"],
+                ["Yao from TOM, IDA, BEN,", "SAM, KAI"],
             ),
-            (&[("ALEXANDRAWINTERS", 2), ("IDA", 1)], 27.0, ["2× Yo from", "ALEXANDRAWINTERS, IDA"]),
+            (&[("ALEXANDRAWINTERS", 2), ("IDA", 1)], 27.0, ["2× Yao from", "ALEXANDRAWINTERS, IDA"]),
             (
                 &[("ALEXANDRAWINTERS", 2), ("KONSTANTIN_BERG_", 2), ("IDA", 1)],
                 22.0,
-                ["2× Yo from", "ALEXANDRAWINTERS +2"],
+                ["2× Yao from", "ALEXANDRAWINTERS +2"],
             ),
-            (&[("MAXIMILIAN_MUELL", 3)], 30.0, ["3× Yo from MAXIMILIAN_MUELL", ""]),
-            (&[("MAXIMILIAN_MUELL", 3)], 20.0, ["3× Yo from", "MAXIMILIAN_MUELL"]),
+            (&[("MAXIMILIAN_MUELL", 3)], 30.0, ["3× Yao from MAXIMILIAN_MUELL", ""]),
+            (&[("MAXIMILIAN_MUELL", 3)], 20.0, ["3× Yao from", "MAXIMILIAN_MUELL"]),
         ];
         for (list, room, want) in cases {
             assert_eq!(lines(list, room), want, "{list:?} in {room}");
@@ -213,7 +213,7 @@ mod tests {
         let flow = sender_flow(&senders(&[("A", 1), ("LONGNAMEXX", 1), ("C", 1)]), Language::English);
         let mut widths = widths(&flow);
         widths.tokens[1] = 100.0;
-        assert_eq!(flow_two_lines(&flow, &widths, 12.0), ["Yo from A,", "+2"]);
+        assert_eq!(flow_two_lines(&flow, &widths, 12.0), ["Yao from A,", "+2"]);
     }
 
     #[test]
@@ -234,8 +234,8 @@ mod tests {
 
     #[test]
     fn a_name_too_wide_alone_is_placed_whole_never_cut() {
-        assert_eq!(flow(&[("MAXIMILIAN_MUELL", 1), ("IDA", 1)], 10.0), ["Yo from", "MAXIMILIAN_MUELL +1"]);
-        assert_eq!(flow(&[("MAXIMILIAN_MUELL", 3)], 10.0), ["3× Yo from", "MAXIMILIAN_MUELL"]);
+        assert_eq!(flow(&[("MAXIMILIAN_MUELL", 1), ("IDA", 1)], 10.0), ["Yao from", "MAXIMILIAN_MUELL +1"]);
+        assert_eq!(flow(&[("MAXIMILIAN_MUELL", 3)], 10.0), ["3× Yao from", "MAXIMILIAN_MUELL"]);
     }
 
     #[test]
@@ -254,12 +254,12 @@ mod tests {
             let widths: Vec<f32> = words.iter().map(|w| w.chars().count() as f32).collect();
             wrap_two_lines(&words, &widths, 1.0, room)
         };
-        assert_eq!(wrap("Yo Request from MAXIMILIAN_MUELL", 20.0), ["Yo Request from", "MAXIMILIAN_MUELL"]);
-        assert_eq!(wrap("Yo Request from CHRISTOPHERJONES", 32.0), ["Yo Request from CHRISTOPHERJONES", ""]);
-        assert_eq!(wrap("Yo Request: #LANGENAMENGRUPPE", 16.0), ["Yo Request:", "#LANGENAMENGRUPPE"]);
+        assert_eq!(wrap("Yao Request from MAXIMILIAN_MUELL", 20.0), ["Yao Request from", "MAXIMILIAN_MUELL"]);
+        assert_eq!(wrap("Yao Request from CHRISTOPHERJONES", 32.0), ["Yao Request from CHRISTOPHERJONES", ""]);
+        assert_eq!(wrap("Yao Request: #LANGENAMENGRUPPE", 16.0), ["Yao Request:", "#LANGENAMENGRUPPE"]);
         // A 16-character name alone is one word: never cut, at worst shrunk by the platform.
         assert_eq!(wrap("ALEXANDRAWINTERS", 10.0), ["ALEXANDRAWINTERS", ""]);
-        assert_eq!(title_words("  Sent  3× Yo! "), ["Sent", "3×", "Yo!"]);
+        assert_eq!(title_words("  Sent  3× Yao! "), ["Sent", "3×", "Yao!"]);
     }
 
     #[test]
@@ -270,6 +270,6 @@ mod tests {
         let shown = out.iter().map(|l| l.matches("NAME_").count()).sum::<usize>();
         let more: usize = out[1].rsplit('+').next().unwrap().parse().unwrap();
         assert_eq!(shown + more, 16);
-        assert!(out[0].starts_with("Yo from NAME_00") && out[0].ends_with(','));
+        assert!(out[0].starts_with("Yao from NAME_00") && out[0].ends_with(','));
     }
 }

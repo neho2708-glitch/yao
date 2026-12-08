@@ -28,7 +28,7 @@ pub fn locator(key: &str) -> [u8; oyip::net::api::LOCATOR_LEN] {
     core::locator(&pool(key))
 }
 
-/// The salt every Yo passkey is asked with.
+/// The salt every Yao passkey is asked with.
 pub fn prf_salt() -> [u8; 32] {
     sha2::Sha256::digest(b"yo backup v1").into()
 }

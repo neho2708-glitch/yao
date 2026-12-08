@@ -21,7 +21,7 @@ class WrongClockTest {
         assertTrue(refusedForDates(handshake(CertPathValidatorException("timestamp check failed", null, null, -1,
             CertPathValidatorException.BasicReason.NOT_YET_VALID))))
         assertFalse(refusedForDates(handshake(CertPathValidatorException("Trust anchor for certification path not found."))))
-        assertFalse(refusedForDates(java.net.UnknownHostException("dev.justyo.app")))
+        assertFalse(refusedForDates(java.net.UnknownHostException("dev.yao.example")))
     }
 
     @Test fun aWrongClockStaysUntilTheHubAnswers() {

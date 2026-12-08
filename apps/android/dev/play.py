@@ -14,7 +14,7 @@ import sys
 from google.auth.transport.requests import AuthorizedSession
 from google.oauth2 import service_account
 
-PACKAGE = "app.justyo.android"
+PACKAGE = "io.github.neho2708glitch.yao"
 API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}"
 UPLOAD = f"https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{PACKAGE}"
 

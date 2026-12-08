@@ -1,5 +1,5 @@
-// The Live Activity of a Yo sent from outside the app (YoActivity.swift starts it). It cannot animate by itself, so
-// "sending" is a steady faded "Yo", not a pulse.
+// The Live Activity of a Yao sent from outside the app (YoActivity.swift starts it). It cannot animate by itself, so
+// "sending" is a steady faded "Yao", not a pulse.
 import ActivityKit
 import SwiftUI
 import WidgetKit
@@ -60,7 +60,7 @@ private struct Bar: View {
       back: state.back, lang: .english)
   }
 
-  /// Owner's pick: white on the island's black, the brand colour only in "Yo!".
+  /// Owner's pick: white on the island's black, the brand colour only in "Yao!".
   private var line: Text {
     let plain = state.outcome == .failed || state.outcome == .nobody
     if plain || !words.hasSuffix(productText(text: .yoBang, lang: .english)) {
@@ -117,13 +117,13 @@ private struct Word: View {
       .foregroundStyle(color)
       .opacity(state.outcome == .sending && !stale ? 0.45 : 1)
       .lineLimit(1)
-      .fixedSize()  // "Yo" never shrinks
+      .fixedSize()  // "Yao" never shrinks
       .contentTransition(.numericText(value: Double(long && !state.others.isEmpty ? state.total : state.count)))
       .animation(.default, value: text)
   }
 }
 
-/// `all`: everyone Yo'd while it showed, oldest first.
+/// `all`: everyone Yao'd while it showed, oldest first.
 private struct Name: View {
   let state: YoSentAttributes.ContentState
   let size: CGFloat
@@ -140,7 +140,7 @@ private struct Name: View {
   }
 
   var body: some View {
-    if !text.isEmpty {  // no gap beside "No Yo back"
+    if !text.isEmpty {  // no gap beside "No Yao back"
       Text(verbatim: text)
         .font(.custom("Montserrat-Bold", fixedSize: size))  // fixed: the island does not grow with Dynamic Type
         .foregroundStyle(color)

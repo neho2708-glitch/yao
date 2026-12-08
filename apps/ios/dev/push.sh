@@ -3,7 +3,7 @@
 #   ios/dev/push.sh PHONE        PHONE: the phone's IP address or tailnet name (or set YO_PHONE)
 # Once before, with omarchy-apple-dev (OAD, default ../omarchy-apple-dev next to this repo or set OAD):
 # pair the phone over USB (tools/tailnet-tunnel.py pair) and make the development identity
-# (tools/provision-dev.py --bundle-id app.justyo.ios.dev). Both stay outside the repository. No sudo: dev/wireless.py
+# (tools/provision-dev.py --bundle-id io.github.neho2708glitch.yao.ios.dev). Both stay outside the repository. No sudo: dev/wireless.py
 # tunnels in userspace. PY (or local.env) names pymobiledevice3's Python, default ~/pymobile3-venv/bin/python.
 set -euo pipefail
 # Settings of this machine (YO_PHONE, OAD) may sit in dev/local.env, which git ignores.
@@ -19,18 +19,18 @@ PATH="$(dirname "$(readlink -f "$(command -v swift)")"):$HOME/.local/bin:$PATH"
 "$here/licenses.sh"   # Settings › Licenses, with this build's commit
 cd "$app"
 YO_DEV_BUILD=1 xtool dev build --configuration release   # optimised: SwiftUI in debug is noticeably slower
-# What this script installs is "Yo Dev": its own app id (beside "Yo" from TestFlight or the App Store), named Yo like the other,
+# What this script installs is "Yao Dev": its own app id (beside "Yao" from TestFlight or the App Store), named Yao like the other,
 # the icon inverted, and the dev hub (Hub.isDevApp). TestFlight and App Store builds are left as they are.
 python3 -I - xtool/YoApp.app/Info.plist <<'PY'
 import plistlib, sys
 info = plistlib.load(open(sys.argv[1], "rb"))
 info["CFBundleIdentifier"] = info["CFBundleIdentifier"].removesuffix(".dev") + ".dev"
-info["CFBundleDisplayName"] = "Yo"
+info["CFBundleDisplayName"] = "Yao"
 plistlib.dump(info, open(sys.argv[1], "wb"))
 PY
 cp AppIcon-dev.png xtool/YoApp.app/AppIcon.png
 # App Intents metadata (Metadata.appintents), as ship.sh step 5 makes it: without it Shortcuts, Siri and the Action
-# button do not list Yo's actions. From the .swiftconstvalues swift-build writes. Training the App Shortcuts' phrases
+# button do not list Yao's actions. From the .swiftconstvalues swift-build writes. Training the App Shortcuts' phrases
 # needs Xcode's SiriSSUKitModel resources (SSU_RESOURCES, or install-toolchain.sh's copy); without them the actions
 # are still there and only the tool's last step fails, which is said and not fatal.
 ssu=${SSU_RESOURCES:-$(ls -dt "$HOME"/.cache/xtool/darwin-*.xtoolsdk.SiriSSUKitModel 2>/dev/null | head -n1 || true)}
@@ -39,7 +39,7 @@ darwin_sdk="${darwin_sdk:-$HOME/.swiftpm}/swift-sdks/darwin.artifactbundle"
 mapfile -t constvals < <(find .build/out/Intermediates.noindex \
   -path "*/Release-iphoneos/YoApp-t.build/Objects-normal/arm64/*.swiftconstvalues" 2>/dev/null | sort)
 if [ "${#constvals[@]}" = 0 ]; then
-  echo "warning: no .swiftconstvalues for YoApp: Yo Dev goes without its App Intents metadata" >&2
+  echo "warning: no .swiftconstvalues for YoApp: Yao Dev goes without its App Intents metadata" >&2
 else
   rm -rf xtool/YoApp.app/Metadata.appintents
   "${PY:-$HOME/pymobile3-venv/bin/python}" -I "$OAD/tools/appintentsmeta.py" --module-name YoApp \
@@ -47,11 +47,11 @@ else
     --output xtool/YoApp.app --binary-file xtool/YoApp.app/YoApp \
     --sdk-root "$darwin_sdk/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS.sdk" \
     ${ssu:+--ssu-resources "$ssu"} --const-values "${constvals[@]}" ||
-    echo "warning: App Shortcuts not trained (no SiriSSUKitModel resources): Siri may not know Yo's phrases" >&2
+    echo "warning: App Shortcuts not trained (no SiriSSUKitModel resources): Siri may not know Yao's phrases" >&2
 fi
-# Without the extensions (share sheet, notification service): they share the state through an App Group (Yo Dev's
-# would be group.app.justyo.ios.dev, ShareBridge.group), which Yo Dev's development profiles do not grant; Yo Dev finds
-# no group and keeps its state to itself, and its pushes show the hub's own text, "You may have received a Yo"
+# Without the extensions (share sheet, notification service): they share the state through an App Group (Yao Dev's
+# would be group.io.github.neho2708glitch.yao.ios.dev, ShareBridge.group), which Yao Dev's development profiles do not grant; Yao Dev finds
+# no group and keeps its state to itself, and its pushes show the hub's own text, "You may have received a Yao"
 # (push.ALERT), never the sender.
 # Frameworks/ (libYoCore.dylib) stays: the app links it dynamically.
 rm -rf xtool/YoApp.app/PlugIns

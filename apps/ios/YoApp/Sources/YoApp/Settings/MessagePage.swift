@@ -1,12 +1,12 @@
 import SwiftUI
 import YoCore
 
-/// The red dot of an unread reply from the Yo team: on the Yo button and Send Feedback, until the chat
+/// The red dot of an unread reply from the Yao team: on the Yao button and Send Feedback, until the chat
 /// is opened (a dot, not a count: one reply or three, the way there is the same).
 @MainActor
 struct SupportBadge: View {
   /// What VoiceOver says: the list's English, Settings' own language from Settings.
-  var label = "Unread reply from the Yo team"  // l10n: core (the list's)
+  var label = "Unread reply from the Yao team"  // l10n: core (the list's)
   @Environment(AccountStore.self) private var accounts
   var body: some View {
     if accounts.supportUnread > 0 {
@@ -78,7 +78,7 @@ struct MessagePage: View {
         .safeAreaInset(edge: .bottom, spacing: 0) { composer }
       }
       .background(Color(.systemBackground))
-      .navigationTitle(tr("Yo Team"))
+      .navigationTitle(tr("Yao Team"))
       .navigationBarTitleDisplayMode(.inline)
       .toolbar {
         ToolbarItem(placement: .cancellationAction) {
@@ -101,7 +101,7 @@ struct MessagePage: View {
   /// The team's greeting, always the first message, with the sender's name over it as Messages shows it.
   private var greeting: some View {
     VStack(alignment: .leading, spacing: 2) {
-      Text(tr("Yo Team"))
+      Text(tr("Yao Team"))
         .font(.caption2)
         .foregroundStyle(.secondary)
         .padding(.leading, 14)
@@ -110,7 +110,7 @@ struct MessagePage: View {
     .frame(maxWidth: .infinity, alignment: .leading)
   }
 
-  /// A bubble like Messages: yours right in Yo purple, the team's left in gray; consecutive ones close together.
+  /// A bubble like Messages: yours right in Yao purple, the team's left in gray; consecutive ones close together.
   private func bubble(_ message: SupportMessage, grouped: Bool) -> some View {
     HStack {
       if !message.fromTeam { Spacer(minLength: 60) }
@@ -142,7 +142,7 @@ struct MessagePage: View {
         .buttonStyle(.plain)
       }
       HStack(alignment: .bottom, spacing: 6) {
-        TextField(tr("Message the Yo team"), text: $text, axis: .vertical)
+        TextField(tr("Message the Yao team"), text: $text, axis: .vertical)
           .lineLimit(1...6)
           .focused($focused)
           .disabled(sending)

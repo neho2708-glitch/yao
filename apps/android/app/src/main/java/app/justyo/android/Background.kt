@@ -95,8 +95,8 @@ class YoWork(context: Context, parameters: WorkerParameters) : CoroutineWorker(c
     }
 
     /** As Signal's fetch after a push: the inbox pass is tried again while the phone's network wakes up (out of Doze,
-     *  back on Wi-Fi: its first requests fail at once), for up to a minute, before the fallback says a Yo may have
-     *  come. Two tries 3 s apart showed it for a network that took longer, and the Yo came with WorkManager's retry. */
+     *  back on Wi-Fi: its first requests fail at once), for up to a minute, before the fallback says a Yao may have
+     *  come. Two tries 3 s apart showed it for a network that took longer, and the Yao came with WorkManager's retry. */
     private suspend fun syncWithRetries(repo: Repository) {
         val deadline = SystemClock.elapsedRealtime() + 60_000
         for (pause in INBOX_PAUSES) {
@@ -136,7 +136,7 @@ class YoWork(context: Context, parameters: WorkerParameters) : CoroutineWorker(c
                 // got no token, so no push, for those hours. Asking for the token again is harmless.
                 "token" -> manager.enqueueUniqueWork("yo-token", ExistingWorkPolicy.REPLACE, builder.build())
                 // The same for a push's inbox pass: one waiting (a retry WorkManager times by the wall clock, and
-                // after the clock was set back and a restart, for hours: no Yo was notified meanwhile) is replaced
+                // after the clock was set back and a restart, for hours: no Yao was notified meanwhile) is replaced
                 // and the new one runs now; one running is followed, not cut (what it took in would go unnotified).
                 "inbox" -> manager.enqueueUniqueWork("yo-inbox", inboxPolicy(runCatching {
                     manager.getWorkInfosForUniqueWork("yo-inbox").get(2, TimeUnit.SECONDS).map { it.state }

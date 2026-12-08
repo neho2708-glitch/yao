@@ -10,7 +10,7 @@ import subprocess
 import time
 import xml.etree.ElementTree as ET
 
-PACKAGE = "app.justyo.android.dev.soak"
+PACKAGE = "io.github.neho2708glitch.yao.dev.soak"
 ACTIVITY = f"{PACKAGE}/app.justyo.android.DefaultIcon"
 
 
@@ -157,7 +157,7 @@ class Run:
 
     def recovery(self):
         self.screen("welcome", "Sign Up")
-        self.visit("sign-in", "Got Yo?", "Not listed?")
+        self.visit("sign-in", "Got Yao?", "Not listed?")
         # Closed while a saved account is listed: "Not listed? Use a Key" opens the passkey and the key field.
         if not any(node.get("text") == "Passkey" for node in self.phone.nodes()):
             self.phone.tap("Not listed?")
@@ -222,7 +222,7 @@ class Run:
         self.visit("recovery-guide", "How Account Recovery Works", "Done")
         self.phone.tap("Done")
         self.phone.tap("Back")
-        self.visit("delete-form", "Leaving Yo for good?", f"Type {account} to confirm.")
+        self.visit("delete-form", "Leaving Yao for good?", f"Type {account} to confirm.")
         self.phone.edit(account)
         self.screen("delete-typed", account)
         self.phone.input("keyevent", "KEYCODE_BACK")
@@ -240,8 +240,8 @@ class Run:
             ("appearance", ("App Icon",), "Appearance"),
             ("blocked", (account, "Blocked"), "No Blocked Friends"),
             ("media-settings", (account, "Media"), "Keep Sent Photos"),
-            ("statistics", (account, "Statistics"), "Yos Sent"),
-            ("contact-us", ("Help & About", "Contact Us"), "Yo Team"),
+            ("statistics", (account, "Statistics"), "Yaos Sent"),
+            ("contact-us", ("Help & About", "Contact Us"), "Yao Team"),
             ("crash-reports", ("Help & About", "Status", "Crash Reports"), "Crash Reports"),
         )
 

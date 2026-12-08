@@ -1,8 +1,8 @@
-Yo 1.0.2
+Yao 1.0.2
 
-• Yo on more than one device: link another phone to your account in Yodentity › Devices
+• Yao on more than one device: link another phone to your account in Yaodentity › Devices
 • More private: requests are sealed end to end, so the network in between can't see what you do
-• Faster Yos: Yo stays connected, so your Yos go out quicker
+• Faster Yaos: Yao stays connected, so your Yaos go out quicker
 • Your code opens full screen and looks exactly like the picture you share
 • Invite opens your code with the share sheet ready (and on iOS, Add Friends too)
 • Bots show a "/" before their name, as groups show "#"

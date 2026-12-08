@@ -5,7 +5,7 @@
     <application>
         <service android:name=".YoConnectionService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Keeps the connection to the Yo hub so Yos arrive without Google push" />
+                android:value="Keeps the connection to the Yao hub so Yaos arrive without Google push" />
         </service>
         <service android:name=".YoUnifiedPushService" android:exported="false">
             <intent-filter>

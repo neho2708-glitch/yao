@@ -169,7 +169,7 @@ class CrashReports(context: Context, private val transport: HttpTransport) {
     private fun done(status: Int): Boolean {
         if (status in 200..299) return true
         if (status !in 400..499 || status == 426 || status == 429) return false
-        android.util.Log.w("Yo", "diagnostics: a report dropped, the hub answered $status")
+        android.util.Log.w("Yao", "diagnostics: a report dropped, the hub answered $status")
         // Turned off meanwhile: nothing counted any more.
         synchronized(this) { if (enabled) save(Dropped.add(preferences.all, Dropped.today(), status)) }
         return true

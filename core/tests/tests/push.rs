@@ -14,7 +14,7 @@ pub(crate) fn hub() -> TestHub {
         key_pem: include_str!("../fixtures/test-apns.p8").into(),
         key_id: "KEYID12345".into(),
         team_id: "TEAMID1234".into(),
-        topic: "co.justyo.app".into(),
+        topic: "io.github.neho2708glitch.yao.test".into(),
     });
     let account = serde_json::json!({
         "project_id": "yo-test",
@@ -51,7 +51,7 @@ fn apns_and_fcm_are_woken_without_content() {
     let _android = with_push(&hub, &username(n + 2), PUSH_FCM, "fcm-token");
     a.send_yo(&username(n + 1)).unwrap();
     a.send_yo(&username(n + 2)).unwrap();
-    // The iPhone gets one push (the Yo, which starts the session), the Android phone too, after one OAuth exchange.
+    // The iPhone gets one push (the Yao, which starts the session), the Android phone too, after one OAuth exchange.
     let sent = wait_for(&hub, 3);
     let apns: Vec<_> = sent.iter().filter(|r| r.url.contains("push.apple.com")).collect();
     let fcm: Vec<_> = sent.iter().filter(|r| r.url.contains("fcm.googleapis.com")).collect();
@@ -60,7 +60,7 @@ fn apns_and_fcm_are_woken_without_content() {
     let first = apns[0];
     assert_eq!(first.url, "https://api.push.apple.com/3/device/a1b2c3");
     let header = |name: &str| first.headers.iter().find(|(n, _)| n == name).map(|(_, v)| v.as_str());
-    assert_eq!(header("apns-topic"), Some("co.justyo.app"));
+    assert_eq!(header("apns-topic"), Some("io.github.neho2708glitch.yao.test"));
     assert_eq!(header("apns-push-type"), Some("alert"));
     assert!(header("authorization").unwrap().starts_with("bearer ey"));
     // Every APNs push is the same bytes: nothing about sender, chat or content.
@@ -101,7 +101,7 @@ fn an_apns_token_that_is_not_hex_never_reaches_a_url() {
     let _android = with_push(&hub, &username(n + 2), PUSH_FCM, "fcm-token");
     a.send_yo(&username(n + 1)).unwrap();
     a.send_yo(&username(n + 2)).unwrap();
-    // The Android phone's pushes come (OAuth, the Yo); the iPhone's token is refused before any request.
+    // The Android phone's pushes come (OAuth, the Yao); the iPhone's token is refused before any request.
     let sent = wait_for(&hub, 2);
     std::thread::sleep(Duration::from_millis(200));
     let sent = sent.len().max(hub.push.sent.lock().unwrap().len());

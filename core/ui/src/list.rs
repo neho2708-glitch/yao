@@ -2,11 +2,11 @@
 //!
 //! Times are monotonic milliseconds supplied by the caller. Call `tick` at `next_tick`,
 //! and report viewport/foreground changes before suspending. No networking or wall clock; the caller's
-//! clock must keep counting while the device sleeps (a seen Yo's clock runs in real time).
+//! clock must keep counting while the device sleeps (a seen Yao's clock runs in real time).
 //!
 //! Order: latest activity first. Reordering waits through presses, recording, undo rings, flights and a camera
 //! session, then applies in one batch; arrival clocks start after it. Media stays until seen; a request shows no
-//! counts or media until accepted. A plain Yo loses one "!" per Yo after the first.
+//! counts or media until accepted. A plain Yao loses one "!" per Yao after the first.
 //! The notice bar shows the highest current notice: a pending deletion (with Undo), hub offline, the latest send
 //! failure. Clearing one reveals the next; replacing it or going to the background commits a pending deletion.
 use crate::{Language, Text, MOST_BANGS};
@@ -14,7 +14,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 pub const YO_SOLID_MS: u64 = 3_000;
 pub const YO_FADE_MS: u64 = 2_000;
-/// A Yo counts as seen once its bar was on screen this long at a stretch while the app was active. From then on
+/// A Yao counts as seen once its bar was on screen this long at a stretch while the app was active. From then on
 /// its solid+fade clock runs in real time (background, off screen, camera); before, a glimpse leaves it fresh.
 pub const YO_SEEN_MS: u64 = 1_000;
 pub const UNDO_MS: u64 = 2_000;
@@ -112,7 +112,7 @@ pub enum Input {
         id: String,
         user: String,
     },
-    /// A group reply keeps its Yos on the bar for another solid period.
+    /// A group reply keeps its Yaos on the bar for another solid period.
     KeepAlive(String),
     Delete(String),
     UndoDelete,
@@ -142,22 +142,22 @@ pub struct Row {
     pub clock_running: bool,
     pub media_sign: String,
     pub mark_count: u32,
-    /// What the bar's one line tells: the newest of a send and a Yo.
+    /// What the bar's one line tells: the newest of a send and a Yao.
     pub line: Line,
 }
-/// A bar is always one line high and tells the newest: what was sent (or the name) in `title`, or the Yos that
-/// came after it. When the Yos are over, it is the name again (never the older send).
+/// A bar is always one line high and tells the newest: what was sent (or the name) in `title`, or the Yaos that
+/// came after it. When the Yaos are over, it is the name again (never the older send).
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Line {
     /// `title` at the bar's size: the name, a send's words, a notice, "Recording", a request.
     Title,
-    /// One sender: "3× Yo from MIA" (`arrival_lines`) at the bar's size.
+    /// One sender: "3× Yao from MIA" (`arrival_lines`) at the bar's size.
     Arrival { count: u32, name: String },
     /// A group's two or more senders since it last showed its name, newest first, flowing over two lines at the
     /// small size (`line::sender_flow`, `line::flow_two_lines`).
     Senders { senders: Vec<Sender> },
 }
-/// Who sent a group's Yos since its bar last showed its name (or the user's own send), oldest first.
+/// Who sent a group's Yaos since its bar last showed its name (or the user's own send), oldest first.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Sender {
     pub user: String,
@@ -211,15 +211,15 @@ struct State {
     sent: Option<Sent>,
     outgoing: Option<(Kind, u32, u64)>,
     unsent: bool,
-    /// Photos and videos sent to it while the camera is open (`Kept`): the bar says "Sent Yo!" (counted, with the
-    /// photo) until the camera closes, so nobody sends the same photo twice by mistake; then it rises as after a Yo.
+    /// Photos and videos sent to it while the camera is open (`Kept`): the bar says "Sent Yao!" (counted, with the
+    /// photo) until the camera closes, so nobody sends the same photo twice by mistake; then it rises as after a Yao.
     kept: Option<Kept>,
-    /// Yos since the bar last showed its name or the user's own send (a friend's count).
+    /// Yaos since the bar last showed its name or the user's own send (a friend's count).
     heard: u32,
-    /// When a Yo last came and when the bar last told of a send or notice (`List::sequence`): the newer wins.
+    /// When a Yao last came and when the bar last told of a send or notice (`List::sequence`): the newer wins.
     arrival_at: u64,
     told_at: u64,
-    /// A group's newest sender ever (kept when the senders start over): a Yo whose sender the platform could not
+    /// A group's newest sender ever (kept when the senders start over): a Yao whose sender the platform could not
     /// tell is still told as from someone, never from the group itself.
     last_sender: Option<String>,
 }
@@ -246,8 +246,8 @@ pub struct List {
     proposed: Vec<String>,
     source_order: Vec<String>,
     /// Bars added after the list was first given (a contact added or a request, a group made or joined), oldest
-    /// first: they stand at the bottom, whatever place the platform gave them, until a Yo lifts them (the person's
-    /// add sends one: "Sent Yo" there, then it rises).
+    /// first: they stand at the bottom, whatever place the platform gave them, until a Yao lifts them (the person's
+    /// add sends one: "Sent Yao" there, then it rises).
     fresh: Vec<String>,
     states: BTreeMap<String, State>,
     rising: Vec<String>,
@@ -290,8 +290,8 @@ impl List {
         match input {
             Input::Friends(friends) => {
                 self.deleted.retain(|id| friends.iter().any(|f| &f.id == id));
-                // A new bar starts below all others (the add row's neighbour); the Yo the person's add sends says
-                // "Sent Yo" there and lifts it, as any Yo sent does.
+                // A new bar starts below all others (the add row's neighbour); the Yao the person's add sends says
+                // "Sent Yao" there and lifts it, as any Yao sent does.
                 if !self.friends.is_empty() {
                     for f in &friends {
                         if !self.friends.contains_key(&f.id) && !self.fresh.contains(&f.id) {
@@ -425,7 +425,7 @@ impl List {
             Input::Camera(on) => {
                 self.camera = on;
                 if !on {
-                    // The camera closed: the bars that kept "Sent" rise as after a Yo, in the order they were sent.
+                    // The camera closed: the bars that kept "Sent" rise as after a Yao, in the order they were sent.
                     let mut kept: Vec<_> = self
                         .states
                         .iter_mut()
@@ -578,7 +578,7 @@ impl List {
                 && !self.friends.get(id).is_some_and(|f| f.request);
             let seen = state.run.as_ref().is_some_and(|r| r.seen) && !self.friends.get(id).is_some_and(|f| f.request);
             if !watched && !seen {
-                // A glimpse shorter than YO_SEEN_MS leaves the Yo fresh.
+                // A glimpse shorter than YO_SEEN_MS leaves the Yao fresh.
                 if let Some(run) = &mut state.run {
                     run.elapsed = 0;
                 }
@@ -683,7 +683,7 @@ impl List {
                 let s = self.states.get(id).unwrap_or(&empty);
                 let mut title = f.name.clone();
                 let mut count = 1;
-                // A Yo came after the last send or notice: that one is over for the bar, whatever its timer.
+                // A Yao came after the last send or notice: that one is over for the bar, whatever its timer.
                 let arrival_newer = s.arrival_at >= s.told_at;
                 if let Some(kept) = s.kept.filter(|_| !arrival_newer) {
                     title = Text::SentYo.get(Language::English).into();
@@ -758,7 +758,7 @@ impl List {
                 } else {
                     let newest = s.senders.last().filter(|_| f.group);
                     Line::Arrival {
-                        // Photos waiting count as Yos.
+                        // Photos waiting count as Yaos.
                         count: if s.media.is_empty() {
                             newest.map_or(s.heard, |sender| sender.count).max(1)
                         } else {
@@ -791,7 +791,7 @@ impl List {
                     yo_title: run.map_or(String::new(), |r| {
                         let bangs = r.count.saturating_sub(1);
                         format!(
-                            "Yo{}{}",
+                            "Yao{}{}",
                             "!".repeat(bangs.min(MOST_BANGS) as usize),
                             if bangs > MOST_BANGS { format!(" +{}", bangs - MOST_BANGS) } else { String::new() }
                         )
@@ -939,17 +939,17 @@ mod tests {
         l.apply(0, receive("c"));
         l.apply(300, Input::Tick);
         assert_eq!(order(&l), ["c", "a", "b"]);
-        // Wherever the platform puts the new bar, it stands at the bottom, quiet, until its Yo.
+        // Wherever the platform puts the new bar, it stands at the bottom, quiet, until its Yao.
         l.apply(400, Input::Friends(friends(&["n", "c", "a", "b"])));
         assert_eq!(order(&l), ["c", "a", "b", "n"]);
         assert_eq!(row(&l, "n").title, "N");
-        // The add sends the first Yo (a request): "Sent Yo" where it stands, as a tapped bar.
+        // The add sends the first Yao (a request): "Sent Yao" where it stands, as a tapped bar.
         l.apply(450, Input::SendFinished { id: "n".into(), kind: Kind::Yo });
-        assert_eq!(row(&l, "n").title, "Sent Yo");
+        assert_eq!(row(&l, "n").title, "Sent Yao");
         assert_eq!(row(&l, "n").notice_deadline, Some(450 + SENT_MS));
         l.apply(450 + SENT_MS - 1, Input::Tick);
         assert_eq!(order(&l), ["c", "a", "b", "n"]);
-        // The notice over: on top, its name again, as after any Yo sent.
+        // The notice over: on top, its name again, as after any Yao sent.
         l.apply(450 + SENT_MS, Input::Tick);
         assert_eq!(order(&l), ["n", "c", "a", "b"]);
         assert_eq!(row(&l, "n").title, "N");
@@ -963,7 +963,7 @@ mod tests {
         l.apply(0, Input::Friends(friends(&["a", "b", "c"])));
         l.apply(100, Input::Friends(friends(&["n", "a", "b", "c"])));
         assert_eq!(order(&l), ["a", "b", "c", "n"]);
-        // Told as sent while it goes (iOS), then the hub refuses: the failure replaces "Sent Yo", no rise.
+        // Told as sent while it goes (iOS), then the hub refuses: the failure replaces "Sent Yao", no rise.
         l.apply(200, Input::SendFinished { id: "n".into(), kind: Kind::Yo });
         l.apply(300, Input::SendFailed { id: "n".into(), text: Text::NotSent.get(Language::English).into() });
         assert_eq!(row(&l, "n").title, Text::NotSent.get(Language::English));
@@ -977,17 +977,17 @@ mod tests {
     #[test]
     fn accepting_a_request_sends_a_yo_and_rises_after_it() {
         let mut l = model();
-        // A request the platform lists (not by a Yo of its own here): at the bottom, no move.
+        // A request the platform lists (not by a Yao of its own here): at the bottom, no move.
         let mut fs = friends(&["n", "a", "b", "c"]);
         fs[0].request = true;
         l.apply(0, Input::Friends(fs.clone()));
         assert_eq!(order(&l), ["a", "b", "c", "n"]);
-        // Accepted: the Yo it sends says "Sent Yo" where it stands, then lifts it.
+        // Accepted: the Yao it sends says "Sent Yao" where it stands, then lifts it.
         fs[0].request = false;
         l.apply(100, Input::Friends(fs));
         assert_eq!(order(&l), ["a", "b", "c", "n"]);
         l.apply(200, Input::SendFinished { id: "n".into(), kind: Kind::Yo });
-        assert_eq!(row(&l, "n").title, "Sent Yo");
+        assert_eq!(row(&l, "n").title, "Sent Yao");
         assert_eq!(order(&l), ["a", "b", "c", "n"]);
         l.apply(200 + SENT_MS, Input::Tick);
         assert_eq!(order(&l), ["n", "a", "b", "c"]);
@@ -1000,13 +1000,13 @@ mod tests {
         l.apply(0, Input::Friends(fs.clone()));
         assert_eq!(order(&l), ["a", "b", "c", "g"]);
         assert_eq!(row(&l, "g").title, "Team");
-        // Made with members: its first Yo goes, "Sent Yo" where it stands, then it rises.
+        // Made with members: its first Yao goes, "Sent Yao" where it stands, then it rises.
         l.apply(100, Input::SendFinished { id: "g".into(), kind: Kind::Yo });
-        assert_eq!(row(&l, "g").title, "Sent Yo");
+        assert_eq!(row(&l, "g").title, "Sent Yao");
         assert_eq!(order(&l), ["a", "b", "c", "g"]);
         l.apply(100 + SENT_MS, Input::Tick);
         assert_eq!(order(&l), ["g", "a", "b", "c"]);
-        // A group bar new without a Yo (made empty, or elsewhere): at the bottom, quiet, its name only.
+        // A group bar new without a Yao (made empty, or elsewhere): at the bottom, quiet, its name only.
         fs.push(Friend { id: "h".into(), name: "Other".into(), request: false, group: true });
         l.apply(2_000, Input::Friends(fs));
         l.apply(2_000 + SENT_MS, Input::Tick);
@@ -1038,7 +1038,7 @@ mod tests {
         for _ in 0..3 {
             l.apply(0, receive("a"));
         }
-        assert_eq!(row(&l, "a").yo_title, "Yo!!");
+        assert_eq!(row(&l, "a").yo_title, "Yao!!");
         l.apply(300, Input::Tick);
         l.apply(3299, Input::Tick);
         assert_eq!(row(&l, "a").yo_count, 3);
@@ -1152,7 +1152,7 @@ mod tests {
         l.apply(0, Input::Camera(true));
         l.apply(100, receive("c"));
         l.apply(200, receive("c"));
-        assert_eq!(row(&l, "c").yo_title, "Yo!");
+        assert_eq!(row(&l, "c").yo_title, "Yao!");
         l.apply(50_000, Input::Tick);
         assert_eq!(row(&l, "c").yo_count, 2);
         assert_eq!(order(&l), ["a", "b", "c"]);
@@ -1199,13 +1199,13 @@ mod tests {
         let mut l = model();
         l.apply(0, Input::Press { id: "b".into(), down: true });
         l.apply(1, receive("c"));
-        l.apply(10, Input::Notice { id: "b".into(), text: "Sent Yo".into(), rise: true });
+        l.apply(10, Input::Notice { id: "b".into(), text: "Sent Yao".into(), rise: true });
         l.apply(400, Input::Tick);
         assert_eq!(order(&l), ["a", "b", "c"]);
         let s = l.apply(410, Input::Press { id: "b".into(), down: false });
         assert_eq!(order(&l), ["c", "a", "b"]);
         assert_eq!(s.locked_row.as_deref(), Some("b"));
-        l.apply(500, Input::Notice { id: "b".into(), text: "Sent Yo".into(), rise: true });
+        l.apply(500, Input::Notice { id: "b".into(), text: "Sent Yao".into(), rise: true });
         assert_eq!(row(&l, "b").count, 2);
         l.apply(1510, Input::Tick);
         assert_eq!(order(&l), ["c", "a", "b"]);
@@ -1220,13 +1220,13 @@ mod tests {
                 l.apply(0, Input::SendFinished { id: "b".into(), kind });
             }
             let r = row(&l, "b");
-            assert_eq!(r.title, "Sent Yo");
+            assert_eq!(r.title, "Sent Yao");
             assert_eq!(r.count, 3);
         }
         l.apply(0, Input::SendStarted { id: "c".into(), kind: Kind::Photo, undo_ms: 2000 });
         l.apply(1, Input::SendStarted { id: "c".into(), kind: Kind::Photo, undo_ms: 2000 });
         let r = row(&l, "c");
-        assert_eq!(r.title, "Sent Yo");
+        assert_eq!(r.title, "Sent Yao");
         assert_eq!(r.count, 2);
         assert_eq!(r.undo_deadline, Some(2001));
         assert!(r.sending);
@@ -1253,7 +1253,7 @@ mod tests {
         assert_eq!(row(&l, "c").title, "Not Sent · Tap to Retry");
         // A new send tells itself meanwhile, then the bar tells what still waits.
         l.apply(600_001, Input::SendFinished { id: "c".into(), kind: Kind::Yo });
-        assert_eq!(row(&l, "c").title, "Sent Yo");
+        assert_eq!(row(&l, "c").title, "Sent Yao");
         l.apply(602_000, Input::Tick);
         assert_eq!(row(&l, "c").title, "Not Sent · Tap to Retry");
         l.apply(602_001, Input::Unsent { id: "c".into(), on: false });
@@ -1271,7 +1271,7 @@ mod tests {
         l.apply(0, Input::RowsVisible(vec!["d".into()]));
         l.apply(50_000, Input::Tick);
         let r = row(&l, "d");
-        assert_eq!(r.title, "Yo Request: #D");
+        assert_eq!(r.title, "Yao Request: #D");
         assert_eq!(r.count, 0);
         assert_eq!(r.yo_count, 0);
         assert_eq!(r.media_sign, "");
@@ -1325,11 +1325,11 @@ mod tests {
         l.apply(2000, Input::Tick);
         l.apply(2100, Input::SendStarted { id: "b".into(), kind: Kind::Video, undo_ms: 2000 });
         l.apply(2200, Input::SendFinished { id: "b".into(), kind: Kind::Photo });
-        assert_eq!(row(&l, "b").title, "Sent Yo");
+        assert_eq!(row(&l, "b").title, "Sent Yao");
         assert_eq!(row(&l, "b").undo_deadline, Some(4100));
         l.apply(2300, Input::SendFailed { id: "b".into(), text: "Not Sent".into() });
         assert!(row(&l, "b").sending);
-        assert_eq!(row(&l, "b").title, "Sent Yo");
+        assert_eq!(row(&l, "b").title, "Sent Yao");
     }
     #[test]
     fn metadata_refresh_does_not_undo_activity_order() {
@@ -1342,7 +1342,7 @@ mod tests {
         fs[2].request = true;
         l.apply(600, Input::Friends(fs));
         assert_eq!(order(&l), ["c", "a", "b"]);
-        assert_eq!(row(&l, "c").title, "Yo Request from RENAMED");
+        assert_eq!(row(&l, "c").title, "Yao Request from RENAMED");
     }
     #[test]
     fn late_send_callback_for_removed_row_is_ignored() {
@@ -1382,7 +1382,7 @@ mod tests {
     #[test]
     fn tap_lock_expires_without_another_user_event() {
         let mut l = model();
-        l.apply(0, Input::Notice { id: "b".into(), text: "Sent Yo".into(), rise: true });
+        l.apply(0, Input::Notice { id: "b".into(), text: "Sent Yao".into(), rise: true });
         let s = l.apply(1500, Input::Tick);
         assert_eq!(s.locked_row.as_deref(), Some("b"));
         assert_eq!(s.next_tick, Some(1501));
@@ -1492,14 +1492,14 @@ mod tests {
         l.apply(0, receive("a"));
         l.apply(0, receive("a"));
         assert_eq!(row(&l, "a").line, Line::Arrival { count: 2, name: "A".into() });
-        // The user's own send is newer: its words, and the Yos counted so far are forgotten.
+        // The user's own send is newer: its words, and the Yaos counted so far are forgotten.
         l.apply(500, Input::SendStarted { id: "a".into(), kind: Kind::Yo, undo_ms: UNDO_MS });
         assert_eq!(row(&l, "a").line, Line::Title);
-        assert_eq!(row(&l, "a").title, "Sent Yo");
-        // A Yo after it wins again, counted from one.
+        assert_eq!(row(&l, "a").title, "Sent Yao");
+        // A Yao after it wins again, counted from one.
         l.apply(1000, receive("a"));
         assert_eq!(row(&l, "a").line, Line::Arrival { count: 1, name: "A".into() });
-        // Its undo window still running, the send's words would be older than the Yo: the name under it.
+        // Its undo window still running, the send's words would be older than the Yao: the name under it.
         assert_eq!(row(&l, "a").title, "A");
         // Over: the name, never the older send again.
         l.apply(60_000, Input::Tick);
@@ -1513,9 +1513,9 @@ mod tests {
         l.apply(0, receive("a"));
         l.apply(100, Input::SendFinished { id: "a".into(), kind: Kind::Yo });
         assert_eq!(row(&l, "a").line, Line::Title);
-        assert_eq!(row(&l, "a").title, "Sent Yo");
+        assert_eq!(row(&l, "a").title, "Sent Yao");
         l.apply(100 + SENT_MS, Input::Tick);
-        assert_eq!(row(&l, "a").title, "A", "after the send's words, the name; the older Yo does not come back");
+        assert_eq!(row(&l, "a").title, "A", "after the send's words, the name; the older Yao does not come back");
         assert_eq!(row(&l, "a").line, Line::Title);
     }
 
@@ -1536,7 +1536,7 @@ mod tests {
         assert_eq!(names(&row(&l, "g").line), [("TOM".into(), 2), ("MIA".into(), 1)]);
         group_yo(0, &mut l, "u1");
         assert_eq!(names(&row(&l, "g").line), [("MIA".into(), 2), ("TOM".into(), 2)]);
-        // An own send forgets them; the next Yo starts over with its sender alone.
+        // An own send forgets them; the next Yao starts over with its sender alone.
         l.apply(100, Input::SendStarted { id: "g".into(), kind: Kind::Yo, undo_ms: UNDO_MS });
         assert_eq!(row(&l, "g").line, Line::Title);
         assert!(row(&l, "g").senders.is_empty());
@@ -1544,7 +1544,7 @@ mod tests {
         assert_eq!(row(&l, "g").line, Line::Arrival { count: 1, name: "IDA".into() });
         group_yo(300, &mut l, "u2");
         assert_eq!(names(&row(&l, "g").line), [("TOM".into(), 1), ("IDA".into(), 1)]);
-        // Faded: the name, and the next Yo starts a new collection.
+        // Faded: the name, and the next Yao starts a new collection.
         l.apply(600, Input::Tick);
         l.apply(60_000, Input::Tick);
         assert_eq!(row(&l, "g").line, Line::Title);
@@ -1568,7 +1568,7 @@ mod tests {
         l.apply(0, Input::Received { id: "a".into(), kind: Kind::Photo, token: "p".into(), sender: None });
         l.apply(0, Input::Received { id: "a".into(), kind: Kind::Photo, token: "q".into(), sender: None });
         l.apply(60_000, Input::Tick);
-        assert_eq!(row(&l, "a").line, Line::Arrival { count: 2, name: "A".into() }, "photos waiting count as Yos");
+        assert_eq!(row(&l, "a").line, Line::Arrival { count: 2, name: "A".into() }, "photos waiting count as Yaos");
     }
 
     #[test]
@@ -1613,10 +1613,10 @@ mod tests {
         l.apply(0, Input::SendStarted { id: "c".into(), kind: Kind::Photo, undo_ms: 2_000 });
         l.apply(3_000, Input::SendFinished { id: "c".into(), kind: Kind::Photo });
         let r = row(&l, "c");
-        assert_eq!((r.title.as_str(), r.count, r.notice_deadline), ("Sent Yo", 1, None));
+        assert_eq!((r.title.as_str(), r.count, r.notice_deadline), ("Sent Yao", 1, None));
         // Long after a plain notice would be over: still sent, nothing moved, nothing to tick for.
         let s = l.apply(60_000, Input::Tick);
-        assert_eq!(row(&l, "c").title, "Sent Yo");
+        assert_eq!(row(&l, "c").title, "Sent Yao");
         assert_eq!(order(&l), ["a", "b", "c"]);
         assert_eq!(s.next_tick, None);
         // Tapped again: sent again, counted.
@@ -1624,21 +1624,21 @@ mod tests {
         l.apply(64_000, Input::SendFinished { id: "c".into(), kind: Kind::Photo });
         l.apply(64_000, Input::SendStarted { id: "b".into(), kind: Kind::Video, undo_ms: 2_000 });
         l.apply(67_000, Input::SendFinished { id: "b".into(), kind: Kind::Video });
-        assert_eq!((row(&l, "c").title.as_str(), row(&l, "c").count), ("Sent Yo", 2));
-        assert_eq!((row(&l, "b").title.as_str(), row(&l, "b").count), ("Sent Yo", 1));
+        assert_eq!((row(&l, "c").title.as_str(), row(&l, "c").count), ("Sent Yao", 2));
+        assert_eq!((row(&l, "b").title.as_str(), row(&l, "b").count), ("Sent Yao", 1));
         // An undone send says so for a moment, then the bar is sent again (what went before still went).
         l.apply(68_000, Input::SendStarted { id: "c".into(), kind: Kind::Photo, undo_ms: 2_000 });
         l.apply(68_500, Input::SendUndone("c".into()));
         assert_eq!(row(&l, "c").title, "Canceled");
         l.apply(70_500, Input::Tick);
-        assert_eq!((row(&l, "c").title.as_str(), row(&l, "c").count), ("Sent Yo", 2));
-        // A Yo from them is newer: their Yos, then the name.
+        assert_eq!((row(&l, "c").title.as_str(), row(&l, "c").count), ("Sent Yao", 2));
+        // A Yao from them is newer: their Yaos, then the name.
         l.apply(71_000, receive("a"));
         l.apply(71_000, Input::SendStarted { id: "a".into(), kind: Kind::Photo, undo_ms: 0 });
         l.apply(71_000, Input::SendFinished { id: "a".into(), kind: Kind::Photo });
         l.apply(72_000, receive("a"));
         assert_ne!(row(&l, "a").line, Line::Title);
-        // Closed: the names again, the sent bars on top as after a Yo, the newest send first.
+        // Closed: the names again, the sent bars on top as after a Yao, the newest send first.
         l.apply(80_000, Input::Camera(false));
         assert_eq!(order(&l), ["a", "b", "c"]);
         assert_eq!(row(&l, "c").title, "C");
@@ -1660,7 +1660,7 @@ mod tests {
         assert_eq!(order(&l), ["a", "b", "c"]);
         l.apply(10, Input::Camera(false));
         assert_eq!(order(&l), ["c", "a", "b"]);
-        // A plain Yo sent in camera mode is still the short notice.
+        // A plain Yao sent in camera mode is still the short notice.
         l.apply(20, Input::Camera(true));
         l.apply(20, Input::SendFinished { id: "b".into(), kind: Kind::Yo });
         assert_eq!(row(&l, "b").notice_deadline, Some(20 + SENT_MS));

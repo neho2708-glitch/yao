@@ -1,13 +1,13 @@
 //! The iOS path against LIVE (ignored, by hand): the bindings, a state database, OHTTP and the pins as Hub.swift sets
-//! them. YO_LIVE_PHASE=make (run from v1.0.2: two accounts, Yos both ways, the databases kept in YO_LIVE_DIR) or
-//! open (run from 1.0.3-RC1: the databases opened, the app's start steps, Yos both ways).
+//! them. YO_LIVE_PHASE=make (run from v1.0.2: two accounts, Yaos both ways, the databases kept in YO_LIVE_DIR) or
+//! open (run from 1.0.3-RC1: the databases opened, the app's start steps, Yaos both ways).
 
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use yo::{HttpResult, HttpTransport, MessageKind, YoClient, YoEvent};
 use yo_tests::{Disk, Http, Process};
 
-const LIVE: &str = "https://hub.justyo.app";
+const LIVE: &str = "https://hub.yao.example";
 const SWIFT: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/../../apps/ios/YoApp/Sources/YoApp/Shared/Hub.swift");
 
 struct App(Arc<Http>);
@@ -24,14 +24,14 @@ impl HttpTransport for App {
     }
 }
 
-/// The quoted values after `"hub.justyo.app":` in each of Hub.swift's tables (keys, trustRoots, zkParams).
+/// The quoted values after `"hub.yao.example":` in each of Hub.swift's tables (keys, trustRoots, zkParams).
 fn swift_values() -> Vec<Vec<String>> {
     let text = std::fs::read_to_string(SWIFT).unwrap();
     let mut tables = Vec::new();
     let mut rest = text.as_str();
-    while let Some(at) = rest.find("\"hub.justyo.app\":") {
-        rest = &rest[at + "\"hub.justyo.app\":".len()..];
-        let end = rest.find("\n    \"dev.justyo.app\"").or_else(|| rest.find("\"dev.justyo.app\"")).unwrap();
+    while let Some(at) = rest.find("\"hub.yao.example\":") {
+        rest = &rest[at + "\"hub.yao.example\":".len()..];
+        let end = rest.find("\n    \"dev.yao.example\"").or_else(|| rest.find("\"dev.yao.example\"")).unwrap();
         let chunk = &rest[..end];
         let values: Vec<String> = chunk
             .split('"')

@@ -23,13 +23,13 @@ android {
     compileSdk { version = release(37) { minorApiLevel = 2 } }
     buildToolsVersion = "37.0.0"
     defaultConfig {
-        applicationId = "app.justyo.android"
+        applicationId = "io.github.neho2708glitch.yao"
         minSdk = 34
         targetSdk = 37
         versionCode = yoVersionCode
         versionName = yoVersionName
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
-        buildConfigField("String", "HUB", "\"https://dev.justyo.app\"")
+        buildConfigField("String", "HUB", "\"https://dev.yao.example\"")
         // As the phone's "android/0<build>": PLATFORM/BUILD, digits (OyIP 4.1), never taken for a release's minute;
         // Transport.kt's yoAppWire puts the app in front, "yo/wearos/0<build>" on the wire.
         buildConfigField("String", "YO_APP", "\"wearos/0$yoBuild\"")
@@ -45,7 +45,7 @@ android {
             providers.gradleProperty("yoWearHub").orNull?.let { buildConfigField("String", "HUB", "\"$it\"") }
         }
         release {
-            buildConfigField("String", "HUB", "\"https://hub.justyo.app\"")
+            buildConfigField("String", "HUB", "\"https://hub.yao.example\"")
             buildConfigField("String", "YO_APP", "\"wearos/$yoBuild\"")
         }
     }

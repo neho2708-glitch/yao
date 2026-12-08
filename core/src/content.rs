@@ -1,7 +1,7 @@
-//! YoIP – Yo over OyIP: what a Yo carries (core/SPEC.md): the plaintext of a message between Yo devices, a typed content, never
-//! free-form bytes. Built on OyIP's frame and control messages (`oyip::seal::control`): a Yo (type 1) with a photo
-//! (`With` 4) or a video (`With` 5), and a service's connection (type 14) are Yo's; a name, a receipt, a group's
-//! change, a profile key, a probe and a sync are OyIP's control messages, here under the names Yo has always used.
+//! YoIP – Yao over OyIP: what a Yao carries (core/SPEC.md): the plaintext of a message between Yao devices, a typed content, never
+//! free-form bytes. Built on OyIP's frame and control messages (`oyip::seal::control`): a Yao (type 1) with a photo
+//! (`With` 4) or a video (`With` 5), and a service's connection (type 14) are Yao's; a name, a receipt, a group's
+//! change, a profile key, a probe and a sync are OyIP's control messages, here under the names Yao has always used.
 
 use oy_client::AppContent;
 use oyip::seal::control::{self, Control, Frame};
@@ -15,12 +15,12 @@ use oyip::Error;
 use serde::{Deserialize, Serialize};
 use tls_codec::{TlsDeserializeBytes, TlsSerialize, TlsSize};
 
-/// What a Yo carries (spec 3.2, `With`): kinds, sorted, each once. 1-3 (text, link, location) are reserved; 6 and 7
+/// What a Yao carries (spec 3.2, `With`): kinds, sorted, each once. 1-3 (text, link, location) are reserved; 6 and 7
 /// (the group, the sender's profile key) are OyIP's.
 pub const WITH_PHOTO: u16 = 4;
 pub const WITH_VIDEO: u16 = 5;
 
-/// A Yo: with nothing, a photo or a video, to a contact or a group.
+/// A Yao: with nothing, a photo or a video, to a contact or a group.
 pub const TYPE_YO: u16 = 1;
 /// Silent, between a user and a service: a connection with another one, `uint8 kind` and its 32-byte code.
 pub const TYPE_CONNECT: u16 = 14;
@@ -29,12 +29,12 @@ pub use crate::connect::{CONNECT, CONNECTED, CONNECT_DECLINED, CONNECT_END, CONN
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Content {
-    /// A Yo with nothing: the plain message.
+    /// A Yao with nothing: the plain message.
     #[default]
     Yo,
-    /// A Yo with a photo (JPEG or HEIC).
+    /// A Yao with a photo (JPEG or HEIC).
     Photo(Media),
-    /// A Yo with a short video (MP4 or QuickTime), `duration_ms` long.
+    /// A Yao with a short video (MP4 or QuickTime), `duration_ms` long.
     Video {
         media: Media,
         duration_ms: u32,
@@ -119,8 +119,8 @@ impl From<Photo> for Media {
     }
 }
 
-/// A Yo's body: empty, or what it carries, sorted by kind, each kind once, at least one. Kinds this version does not
-/// know are skipped (the Yo still shows); of a photo and a video, the photo; and the group it goes to, if any.
+/// A Yao's body: empty, or what it carries, sorted by kind, each kind once, at least one. Kinds this version does not
+/// know are skipped (the Yao still shows); of a photo and a video, the photo; and the group it goes to, if any.
 fn read_yo(body: &[u8]) -> Result<(Content, Option<GroupTag>), Error> {
     let with = control::attachments(body)?;
     let mut content = None;
@@ -139,7 +139,7 @@ fn read_yo(body: &[u8]) -> Result<(Content, Option<GroupTag>), Error> {
     Ok((content.unwrap_or(Content::Yo), control::group_in(&with)?))
 }
 
-/// The message of before, now Oy's (`oy_client::Message`) with Yo's content.
+/// The message of before, now Oy's (`oy_client::Message`) with Yao's content.
 pub type Message = oy_client::Message<Content>;
 
 impl AppContent for Content {
@@ -158,7 +158,7 @@ impl AppContent for Content {
         }
     }
 
-    /// A Yo, with a photo or video or not: what a person sent.
+    /// A Yao, with a photo or video or not: what a person sent.
     fn shown(&self) -> bool {
         matches!(self, Content::Yo | Content::Photo(_) | Content::Video { .. })
     }
@@ -180,7 +180,7 @@ impl AppContent for Content {
         }
     }
 
-    /// A service's connection is Yo's to take (`connect`), never a message.
+    /// A service's connection is Yao's to take (`connect`), never a message.
     fn app_only(&self) -> bool {
         matches!(self, Content::Connect { .. })
     }
@@ -191,7 +191,7 @@ impl AppContent for Content {
         }
     }
 
-    /// A content message carries the sender's profile key (`WITH_PROFILE_KEY`) in a Yo's `With` list (spec 3.2);
+    /// A content message carries the sender's profile key (`WITH_PROFILE_KEY`) in a Yao's `With` list (spec 3.2);
     /// receipts, names, and group and key messages carry none.
     fn encode(&self, sent_at_ms: u64, group: Option<GroupTag>, profile_key: Option<KeyedBy>) -> Result<Vec<u8>, Error> {
         let key = profile_key.map(|keyed| (WITH_PROFILE_KEY, control::profile_key_data(keyed)));
@@ -216,7 +216,7 @@ impl AppContent for Content {
         Ok(Frame::new(sent_at_ms, kind, body).encode())
     }
 
-    /// The sender's profile key a message carries, with its generation, if it does: only a Yo carries one.
+    /// The sender's profile key a message carries, with its generation, if it does: only a Yao carries one.
     fn profile_key_of(bytes: &[u8]) -> Option<KeyedBy> {
         let frame = Frame::decode(bytes).ok()?;
         let body = frame.body.as_slice();
@@ -304,9 +304,9 @@ mod tests {
         // Unknown kinds around a photo: the photo.
         let decoded = Message::decode(&yo(vec![other(1), photo(), other(99)])).unwrap();
         assert_eq!(decoded.content, Content::Photo(media(3)));
-        // Nothing known: a plain Yo.
+        // Nothing known: a plain Yao.
         assert_eq!(Message::decode(&yo(vec![other(99)])).unwrap().content, Content::Yo);
-        // The sender's profile key on a Yo: read beside it, skipped by `decode` (and so by apps before it).
+        // The sender's profile key on a Yao: read beside it, skipped by `decode` (and so by apps before it).
         let group = GroupTag { key: [3; 32], revision: 2 };
         let keyed = Message { sent_at_ms: 5, group: Some(group), content: Content::Photo(media(3)) };
         let bytes = keyed.encode_with_key(Some(([7; 32], 3))).unwrap();
@@ -315,7 +315,7 @@ mod tests {
         assert_eq!(Message::profile_key_of(&keyed.encode().unwrap()), None);
         let plain = Message { sent_at_ms: 5, group: None, content: Content::Yo };
         let bytes = plain.encode_with_key(Some(([8; 32], 1))).unwrap();
-        assert_eq!(Message::decode(&bytes).unwrap(), plain, "a plain Yo with only the key is a plain Yo");
+        assert_eq!(Message::decode(&bytes).unwrap(), plain, "a plain Yao with only the key is a plain Yao");
         assert_eq!(Message::profile_key_of(&bytes), Some(([8; 32], 1)));
         assert_eq!(bytes.len(), 53, "spec 3.2: 13 bytes, 53 with the key");
         let receipt = Message { sent_at_ms: 5, group: None, content: Content::Receipt };
@@ -365,7 +365,7 @@ mod tests {
         }
     }
 
-    /// The bytes of every kind, as the content of before (yoip's, protocol/content.rs) wrote them: Yo and OyIP split
+    /// The bytes of every kind, as the content of before (yoip's, protocol/content.rs) wrote them: Yao and OyIP split
     /// the code, never the wire.
     #[test]
     fn the_wire_is_the_one_of_before() {

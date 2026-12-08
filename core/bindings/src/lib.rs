@@ -40,15 +40,15 @@ pub enum YoError {
     /// certificate for its dates: the user checks them. Nothing was lost.
     #[error("the phone's clock is off")]
     Clock,
-    #[error("not on Yo")]
+    #[error("not on Yao")]
     NotOnYo,
     #[error("blocked")]
     Blocked,
-    /// A Yo to a group with no other member left: nobody to send it to (leave it instead).
+    /// A Yao to a group with no other member left: nobody to send it to (leave it instead).
     #[error("the group is empty")]
     GroupEmpty,
-    /// The contact's app is too old: the Yo waits in the outbox until it is updated.
-    #[error("the contact must update Yo")]
+    /// The contact's app is too old: the Yao waits in the outbox until it is updated.
+    #[error("the contact must update Yao")]
     Outdated,
     /// A verified contact's key changed: `confirm_identity` first.
     #[error("identity not confirmed")]
@@ -418,7 +418,7 @@ impl yo_core::Transport for Http {
     }
 }
 
-/// A photo or video a Yo carries (spec 3.2); the app keeps the key until it is seen. UniFFI has no fixed-size arrays.
+/// A photo or video a Yao carries (spec 3.2); the app keeps the key until it is seen. UniFFI has no fixed-size arrays.
 #[derive(uniffi::Record, Clone, PartialEq)]
 pub struct YoMedia {
     pub id: Vec<u8>,
@@ -459,7 +459,7 @@ impl TryFrom<YoMedia> for yo_core::Media {
     }
 }
 
-/// A photo or video sealed under a new key: what its Yo carries, and the ciphertext to upload (spec 4.3).
+/// A photo or video sealed under a new key: what its Yao carries, and the ciphertext to upload (spec 4.3).
 #[derive(uniffi::Record)]
 pub struct SealedMedia {
     pub media: YoMedia,
@@ -517,11 +517,11 @@ pub fn send_target(to: String) -> SendTarget {
 #[derive(uniffi::Enum, PartialEq)]
 pub enum MessageKind {
     Yo,
-    /// A Yo with a photo (JPEG or HEIC).
+    /// A Yao with a photo (JPEG or HEIC).
     Photo {
         media: YoMedia,
     },
-    /// A Yo with a short video (MP4 or QuickTime).
+    /// A Yao with a short video (MP4 or QuickTime).
     Video {
         media: YoMedia,
         duration_ms: u32,
@@ -581,7 +581,7 @@ pub enum YoEvent {
     IdentityChanged {
         user: String,
     },
-    /// A Yo from `user` to a group (id): `groups()` describes it.
+    /// A Yao from `user` to a group (id): `groups()` describes it.
     GroupMessage {
         group: String,
         user: String,
@@ -600,7 +600,7 @@ pub enum YoEvent {
     ConnectionChanged {
         user: String,
     },
-    /// Another device of this account sent this to `user`: the thread shows it as sent ("Sent Yo!").
+    /// Another device of this account sent this to `user`: the thread shows it as sent ("Sent Yao!").
     Sent {
         user: String,
         sent_at_ms: u64,
@@ -620,7 +620,7 @@ impl From<Event> for YoEvent {
             }
             Event::GroupChanged { group } => YoEvent::GroupChanged { group },
             Event::DeviceAdded { user } => YoEvent::DeviceAdded { user },
-            // Yo's one app field is its services' connections (`s`).
+            // Yao's one app field is its services' connections (`s`).
             Event::AppChanged { user, .. } => YoEvent::ConnectionChanged { user },
             Event::Sent { user, sent_at_ms, content } => YoEvent::Sent { user, sent_at_ms, kind: content.into() },
         }
@@ -1153,7 +1153,7 @@ impl YoNameField {
     }
 }
 
-/// A message to the Yo team by the install id. `Refused` 429: the day's are used up, or the thread is full.
+/// A message to the Yao team by the install id. `Refused` 429: the day's are used up, or the thread is full.
 #[uniffi::export]
 pub fn help_send(
     transport: Arc<dyn HttpTransport>,
@@ -1164,7 +1164,7 @@ pub fn help_send(
     Ok(yo_core::help::send_message(&*wire(transport), &install, &text, &app_version)?)
 }
 
-/// The install's thread with the Yo team (empty before its first message).
+/// The install's thread with the Yao team (empty before its first message).
 #[uniffi::export]
 pub fn help_thread(transport: Arc<dyn HttpTransport>, install: String) -> Result<SupportThread, YoError> {
     let thread = yo_core::help::thread(&*wire(transport), &install)?;
@@ -1320,7 +1320,7 @@ impl yo_core::shared::Locked for YoClient {
 
 #[uniffi::export]
 impl YoClient {
-    /// A silent Yo-to-Yo probe. Each step gives the client back; inbox consumers go on receiving meanwhile.
+    /// A silent Yao-to-Yao probe. Each step gives the client back; inbox consumers go on receiving meanwhile.
     pub fn round_trip_probe(&self, target: String, timeout_ms: u64) -> Result<Option<u64>, YoError> {
         let _probe = self.probe.try_lock().map_err(|_| YoError::State)?;
         let mut probe = self.with(|c| c.round_trip_probe_begin(&target, timeout_ms))??;
@@ -1336,8 +1336,8 @@ impl YoClient {
         }
     }
 
-    /// Whether a connect link's service (its name) is on Yo, asked of the hub before "Connect …?": `false` only when the
-    /// hub says it is not ("Not on Yo", nothing asked); offline or any other failure is `true` (asked as before).
+    /// Whether a connect link's service (its name) is on Yao, asked of the hub before "Connect …?": `false` only when the
+    /// hub says it is not ("Not on Yao", nothing asked); offline or any other failure is `true` (asked as before).
     pub fn service_on_yo(&self, service: String) -> bool {
         self.with(|c| c.service_on_yo(&service)).unwrap_or(true)
     }
@@ -1533,13 +1533,13 @@ impl YoClient {
         events(Ok(shared::deliver(self, deliveries)?))
     }
 
-    /// A Yo, with a photo or video or not. Its way to the hub does not hold the client where a session is in place.
+    /// A Yao, with a photo or video or not. Its way to the hub does not hold the client where a session is in place.
     pub fn send(&self, target: SendTarget, kind: MessageKind) -> Result<Vec<YoEvent>, YoError> {
         let content = Content::try_from(kind)?;
         events(Ok(shared::send(self, &target.into(), content)?))
     }
 
-    /// Uploads a sealed photo or video for its Yo to `target`: the chat or the group's sessions opened first if
+    /// Uploads a sealed photo or video for its Yao to `target`: the chat or the group's sessions opened first if
     /// needed, the upload without the client. What opening received.
     pub fn upload_media_to(
         &self,
@@ -1568,12 +1568,12 @@ impl YoClient {
         self.look(|c| c.request_held(&user)).unwrap_or(false)
     }
 
-    /// Yos received since the app last showed them, by the app or the notification service: the badge.
+    /// Yaos received since the app last showed them, by the app or the notification service: the badge.
     pub fn unread(&self) -> u32 {
         self.look(|c| c.unread()).unwrap_or(0)
     }
 
-    /// The app showed every Yo received: the badge is empty.
+    /// The app showed every Yao received: the badge is empty.
     pub fn mark_read(&self) {
         _ = self.with(|c| c.mark_read());
     }
@@ -1658,7 +1658,7 @@ impl YoClient {
         // and every other step waiting as long as the envelopes took (past their 10 s, the push showed unread), and a
         // long turn is one iOS may suspend the app in (0xdead10cc). What does not go now waits for the next sync.
         // A fetch that does not wait (a push's pass) sends it beside the inbox's request, not before: the receipt for the
-        // last Yo no longer holds up the new one (a round trip, ~150 ms on a phone). A long poll sends it first, so what
+        // last Yao no longer holds up the new one (a round trip, ~150 ms on a phone). A long poll sends it first, so what
         // it delivered is not held for the poll's seconds.
         let (mut delivered, response) = if wait_s == 0 {
             std::thread::scope(|scope| {
@@ -1852,7 +1852,7 @@ impl YoClient {
         events(self.with(|c| c.accept(&who))?)
     }
 
-    /// Says no to a request: gone from the list; a later Yo from them is a request again.
+    /// Says no to a request: gone from the list; a later Yao from them is a request again.
     pub fn decline(&self, who: String) -> Result<(), YoError> {
         Ok(self.with(|c| c.decline(&who))??)
     }

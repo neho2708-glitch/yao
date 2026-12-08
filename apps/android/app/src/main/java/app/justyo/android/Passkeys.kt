@@ -16,7 +16,7 @@ import org.json.JSONObject
 import java.security.MessageDigest
 
 internal object Passkeys {
-    private const val RP = "justyo.app"
+    private const val RP = "yao.example"
     private const val FLAGS = Base64.URL_SAFE or Base64.NO_WRAP or Base64.NO_PADDING
     private fun encode(bytes: ByteArray) = Base64.encodeToString(bytes, FLAGS)
     private fun decode(encoded: String) = Base64.decode(encoded, FLAGS)
@@ -31,11 +31,11 @@ internal object Passkeys {
         error is CreatePublicKeyCredentialDomException && error.domError is InvalidStateError
 
     /** Saves a new passkey in the password manager; its id, for [confirm]. Not every manager gives the PRF output
-     *  Yo needs, and asking for it up front isn't reliable: it is known only once the passkey is tried. */
+     *  Yao needs, and asking for it up front isn't reliable: it is known only once the passkey is tried. */
     suspend fun create(context: Context, name: String, user: ByteArray, exclude: List<ByteArray> = emptyList()): String {
         val request = JSONObject()
             .put("challenge", challenge())
-            .put("rp", JSONObject().put("id", RP).put("name", "Yo"))
+            .put("rp", JSONObject().put("id", RP).put("name", "Yao"))
             .put("user", JSONObject().put("id", encode(user)).put("name", name).put("displayName", name))
             .put("pubKeyCredParams", JSONArray(listOf(-7, -257).map {
                 JSONObject().put("type", "public-key").put("alg", it)

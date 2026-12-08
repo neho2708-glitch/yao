@@ -1,14 +1,14 @@
 version: 1
 # xtool prefixes it with XTL-<team> for its development builds.
-bundleID: app.justyo.ios
+bundleID: io.github.neho2708glitch.yao.ios
 product: YoApp
 # Display name, the font (UIAppFonts), export compliance.
 infoPath: Info.plist
 # The original icon of YoApp/yo-ios was a plain purple square; this one follows the brand guide's logo instead:
-# a white "Yo" in Montserrat Bold on Amethyst #9B59B6 (yo-lore/press-kit), 1024 px and opaque, centred by its
+# a white "Yao" in Montserrat Bold on Amethyst #0B7A85 (yo-lore/press-kit), 1024 px and opaque, centred by its
 # ink (not the font's metrics), its box a hair above the middle (3 px), where it looks centred.
 iconPath: AppIcon.png
-# At the bundle's root: the font (Info.plist UIAppFonts) and the original Yo sound (a notification sound must be
+# At the bundle's root: the font (Info.plist UIAppFonts) and the original Yao sound (a notification sound must be
 # in the main bundle; .caf, from yo-ios's yo.mp3).
 resources:
   - Resources/Montserrat-Bold.ttf
@@ -23,7 +23,7 @@ resources:
   # them itself; not lproj, so the rest of the app stays English).
   - Resources/Settings
   # The app icons to choose from in Appearance (Info.plist CFBundleAlternateIcons; loose PNGs at the root, 60 pt):
-  # the negative (purple Yo on white), the icon purple alone (Full Color), OG 2014 (a plain Amethyst square, the App
+  # the negative (purple Yao on white), the icon purple alone (Full Color), OG 2014 (a plain Amethyst square, the App
   # Store icon of 2014) and 2015 (plain Lilac, the App Store icon of 2015 to 2021);
   # IconStandard only shows the default.
   - Resources/IconLilac2015@2x.png
@@ -42,33 +42,33 @@ resources:
   # Each bundle's privacy manifest at its root (Resources/Privacy/<target>): no tracking, the data the hub gets, the
   # required-reason APIs that target's sources use.
   - Resources/Privacy/YoApp/PrivacyInfo.xcprivacy
-# "Yo" in the share sheet (Sources/Extensions/YoShare, YoShare-Info.plist): photos and videos sent to a friend from there; and the
+# "Yao" in the share sheet (Sources/Extensions/YoShare, YoShare-Info.plist): photos and videos sent to a friend from there; and the
 # notification service (Sources/Extensions/YoNotify, YoNotify-Info.plist): the sender and their initial on a push. Both use the app's state in
-# the App Group group.app.justyo.ios (SharedState.swift). App Store and TestFlight only: dev/push.sh drops them from
-# Yo Dev.
+# the App Group group.io.github.neho2708glitch.yao.ios (SharedState.swift). App Store and TestFlight only: dev/push.sh drops them from
+# Yao Dev.
 extensions:
   - product: YoShare
-    bundleID: app.justyo.ios.share
+    bundleID: io.github.neho2708glitch.yao.ios.share
     infoPath: YoShare-Info.plist
     resources:
       - Resources/Montserrat-Bold.ttf
       - Resources/Privacy/YoShare/PrivacyInfo.xcprivacy
   - product: YoNotify
-    bundleID: app.justyo.ios.notify
+    bundleID: io.github.neho2708glitch.yao.ios.notify
     infoPath: YoNotify-Info.plist
     resources:
       - Resources/Montserrat-Bold.ttf  # the initial on the sender's avatar
       - Resources/Privacy/YoNotify/PrivacyInfo.xcprivacy
-  # The controls (Sources/Extensions/YoControls, YoControls-Info.plist): Send Yo, Yo Back, Yo Camera and Open Yo in Control Center,
+  # The controls (Sources/Extensions/YoControls, YoControls-Info.plist): Send Yao, Yao Back, Yao Camera and Open Yao in Control Center,
   # on the Lock Screen and on the Action button; and the widgets (YoWidgets.swift): the friends' bars on the Home
-  # Screen, Yo and Yo Back on the Lock Screen. They read the friends and the state in the App Group too.
+  # Screen, Yao and Yao Back on the Lock Screen. They read the friends and the state in the App Group too.
   - product: YoControls
-    bundleID: app.justyo.ios.controls
+    bundleID: io.github.neho2708glitch.yao.ios.controls
     infoPath: YoControls-Info.plist
     resources:
       - Resources/Montserrat-Bold.ttf
       - Resources/Privacy/YoControls/PrivacyInfo.xcprivacy
-# Not listed here: the iMessage sticker pack YoStickers (app.justyo.ios.stickers; Resources/Stickers.xcassets,
+# Not listed here: the iMessage sticker pack YoStickers (io.github.neho2708glitch.yao.ios.stickers; Resources/Stickers.xcassets,
 # YoStickers-Info.plist). It has no code, Apple's stub runs it, so xtool has nothing to build; dev/stickers.sh puts it
 # into the TestFlight build (testflight.yml) and dev/sim/project.yml into the Simulator's.
 # YoWatch is built separately with Xcode because xtool builds iOS only. dev/watch.sh embeds it after ship.sh.

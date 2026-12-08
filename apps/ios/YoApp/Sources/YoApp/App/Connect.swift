@@ -1,4 +1,4 @@
-// yo://services/NAME/connect?code=CODE, from a service's connect page (justyo.co/p/services/NAME): the app asks,
+// yo://services/NAME/connect?code=CODE, from a service's connect page (yao.example/p/services/NAME): the app asks,
 // then tells that service's account the code, end-to-end encrypted.
 import Foundation
 import Observation
@@ -13,11 +13,11 @@ final class Connect {
     var id: String { code }
   }
 
-  /// On from Yo 1.1: a connect link asks, then sends the code. Which services there are is the hub's (a service's
+  /// On from Yao 1.1: a connect link asks, then sends the code. Which services there are is the hub's (a service's
   /// connect page); off, a connect link is swallowed and nothing is asked or sent.
   nonisolated static let enabled = true
 
-  /// A link opened, not asked yet: the hub is asked first whether the service is on Yo (FriendList).
+  /// A link opened, not asked yet: the hub is asked first whether the service is on Yao (FriendList).
   var opened: Request?
   /// One that is (or the hub could not be asked): "Connect …?".
   var pending: Request?

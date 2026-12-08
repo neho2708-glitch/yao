@@ -1,4 +1,4 @@
-//! The executor against a hub in-process, with the real `yo`: people Yo a bot as core clients. A script runs per
+//! The executor against a hub in-process, with the real `yo`: people Yao a bot as core clients. A script runs per
 //! connection, as yo-services' runner.py does it (in a fork).
 
 use std::io::Write;
@@ -279,7 +279,7 @@ fn it_does_not_start_with_another_account_or_a_bad_toml() {
     }
 }
 
-/// Anna connects the service; the other side Yos her, is told of her Yo and asks for it.
+/// Anna connects the service; the other side Yaos her, is told of her Yao and asks for it.
 fn epoch_ms() -> u64 {
     std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as u64
 }
@@ -287,7 +287,7 @@ fn epoch_ms() -> u64 {
 #[test]
 fn a_connection_both_ways() {
     let hub = TestHub::start();
-    // The other side: takes one call, which the script makes for a Yo of a connected user.
+    // The other side: takes one call, which the script makes for a Yao of a connected user.
     let code =
         "if e['trigger'] == 'webhook' and e['path'] == 'yos': a = [{'reply': {'yos': e['yos'], 'out': e['out']}}]\n\
                 elif e['trigger'] == 'webhook' and e['out']: a = [{'send': 'yo'}, {'reply': {'id': e['id']}}]\n\
@@ -343,7 +343,7 @@ fn a_connection_both_ways() {
     };
     let asked = |poll: &str| {
         let answer = http.post(format!("{base}/allowed")).body(format!(r#"{{"poll":"{poll}"}}"#)).send().unwrap();
-        assert_eq!(&answer.headers()["access-control-allow-origin"], "https://justyo.co");
+        assert_eq!(&answer.headers()["access-control-allow-origin"], "https://yao.example");
         answer.text().unwrap()
     };
     let call = |path: &str, key: &str| {
@@ -361,7 +361,7 @@ fn a_connection_both_ways() {
         let (status, to) = connect(&format!("&client_id=other-client&state={state}"));
         assert_eq!(status, 303);
         let told = to.split_once('#').unwrap();
-        assert_eq!(told.0, format!("https://justyo.co/services/{}", bot.name.to_lowercase()));
+        assert_eq!(told.0, format!("https://yao.example/services/{}", bot.name.to_lowercase()));
         let (code, poll) = told.1.strip_prefix("code=").unwrap().split_once("&poll=").unwrap();
         (code.to_owned(), oyip::unb64(code).unwrap(), poll.to_owned())
     };
@@ -371,7 +371,7 @@ fn a_connection_both_ways() {
     assert_eq!(asked(&link), r#"{"request":"over"}"#, "the link tells nothing");
     let page = http.request(reqwest::Method::OPTIONS, format!("{base}/allowed")).send().unwrap();
     assert_eq!(
-        (page.status(), &page.headers()["access-control-allow-origin"] == "https://justyo.co"),
+        (page.status(), &page.headers()["access-control-allow-origin"] == "https://yao.example"),
         (reqwest::StatusCode::NO_CONTENT, true)
     );
     let wrong = http.post(format!("{base}/allowed")).body(r#"{"poll":"x"}"#).send().unwrap();
@@ -466,7 +466,7 @@ fn a_connection_both_ways() {
 fn the_real_services_run() {
     let Some(services) = std::env::var_os("YO_SERVICES").map(|dir| PathBuf::from(dir).join("yo")) else { return };
     let hub = TestHub::start();
-    for (file, wanted) in [("ping", "Yo"), ("yogpt", "Photo")] {
+    for (file, wanted) in [("ping", "Yao"), ("yogpt", "Photo")] {
         let bot = Bot::new(&hub, "", false);
         let source = services.join(file).join(file);
         std::fs::copy(source.with_extension("py"), bot.file("py")).unwrap();
@@ -601,8 +601,8 @@ fn a_service_connected_on_one_device_is_a_friend_on_the_others() {
     assert!(contact.accepted, "a friend on B, not a request: {contact:?}");
 }
 
-/// A connect link's service is looked up before the app asks: a bot is on Yo; no such account, or one that is no
-/// service, is not ("Not on Yo", nothing asked); a hub that does not answer is asked as before.
+/// A connect link's service is looked up before the app asks: a bot is on Yao; no such account, or one that is no
+/// service, is not ("Not on Yao", nothing asked); a hub that does not answer is asked as before.
 #[test]
 fn a_connect_links_service_is_looked_up_before_it_is_asked() {
     let hub = TestHub::start();
@@ -612,7 +612,7 @@ fn a_connect_links_service_is_looked_up_before_it_is_asked() {
     let transport = Http::new(hub.url());
     let mut user = register(transport.clone(), &username(random_u64() % 1_000_000_000), None);
 
-    assert!(user.service_on_yo(&bot.name), "a bot is on Yo");
+    assert!(user.service_on_yo(&bot.name), "a bot is on Yao");
     assert!(user.service_on_yo(&bot.name.to_lowercase()), "in any spelling");
     assert!(!user.service_on_yo("NOSUCH"), "no such account");
     assert!(!user.service_on_yo(&person_name), "an account that is no service");

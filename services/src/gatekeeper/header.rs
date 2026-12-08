@@ -5,7 +5,7 @@ use serde::Deserialize;
 #[derive(Debug, Clone, PartialEq, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Header {
-    /// The Yo names of its accounts; the first is its folder's.
+    /// The Yao names of its accounts; the first is its folder's.
     pub names: Vec<String>,
     pub about: String,
     pub triggers: Vec<Trigger>,

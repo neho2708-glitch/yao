@@ -1,12 +1,12 @@
-//! yo-yops: how many Yos one core makes and opens, in memory, without a hub or a network.
+//! yo-yops: how many Yaos one core makes and opens, in memory, without a hub or a network.
 //!
 //!   cargo run --release -p yo-tests --bin yo-yops [-- --ms 1000]
 //!
-//! The client's own steps as `Client` takes them (`encrypt_for`, `receive`), on its own stores: send (the Yo
+//! The client's own steps as `Client` takes them (`encrypt_for`, `receive`), on its own stores: send (the Yao
 //! encoded, Double Ratchet encrypted for each device, the payload padded and sealed to the account key), receive
-//! (opened, decrypted, parsed), the round trip Alice to Bob, fan-out to 2 and 5 recipient devices, and the first Yo
+//! (opened, decrypted, parsed), the round trip Alice to Bob, fan-out to 2 and 5 recipient devices, and the first Yao
 //! of a chat (Bob's prekeys made, PQXDH with Kyber, Bob opens the PreKeySignalMessage). Each alone and with the
-//! client state sealed after every Yo, as the app saves it. One thread; the numbers depend on the machine. The last
+//! client state sealed after every Yao, as the app saves it. One thread; the numbers depend on the machine. The last
 //! column is the same case on the MLS core (commit 930e34e), measured once on the same machine.
 
 use libsignal_protocol::{
@@ -95,7 +95,7 @@ impl Device {
             unread_at: Default::default(),
             bots: Default::default(),
             bot: false,
-            // No vault (Oy spec 2.6): Yo's hub does not turn it on.
+            // No vault (Oy spec 2.6): Yao's hub does not turn it on.
             vault: None,
             mailbox_seed: None,
             hub_password: None,
@@ -176,7 +176,7 @@ impl Device {
         yo_tests::saved_bytes(&self.state, self.records.export()).len()
     }
 
-    /// A Yo for every device of `to` (one account), sealed to it: one envelope.
+    /// A Yao for every device of `to` (one account), sealed to it: one envelope.
     fn send(&mut self, to: &[Device]) -> Vec<u8> {
         let content = Message { sent_at_ms: 1, group: None, content: Content::Yo }.encode().unwrap();
         let plain = encode(&Plain { to: None, content: content.into() });
@@ -248,7 +248,7 @@ impl Device {
 }
 
 /// Alice and an account of `devices` devices, a session with each, the first message already answered (so the
-/// sessions are past their PreKeySignalMessage, as a chat's after its first Yo).
+/// sessions are past their PreKeySignalMessage, as a chat's after its first Yao).
 fn pair(devices: u8) -> (Device, Vec<Device>) {
     let mut alice = Device::account(1).remove(0);
     let mut bob = Device::account(devices);
@@ -308,7 +308,7 @@ fn main() {
     };
     row(0, "send (encode, encrypt, pad, seal)", send(false), send(true));
 
-    // Receive alone: Yos made in batches outside the measured span, then opened in order.
+    // Receive alone: Yaos made in batches outside the measured span, then opened in order.
     let receive = |save: bool| {
         let (mut alice, mut bob) = pair(1);
         let (mut total, mut n) = (Duration::ZERO, 0u64);
@@ -356,7 +356,7 @@ fn main() {
         row(i, &format!("send, fan-out to {n} devices"), fan(false), fan(true));
     }
 
-    // The first Yo: Bob's prekeys made, Alice's PQXDH (Kyber1024), her PreKeySignalMessage opened by Bob.
+    // The first Yao: Bob's prekeys made, Alice's PQXDH (Kyber1024), her PreKeySignalMessage opened by Bob.
     let first = |save: bool| {
         let mut alice = Device::account(1).remove(0);
         let mut bob = Device::account(1);
@@ -375,5 +375,5 @@ fn main() {
             }
         })
     };
-    row(5, "first Yo with PQXDH setup (Kyber)", first(false), first(true));
+    row(5, "first Yao with PQXDH setup (Kyber)", first(false), first(true));
 }

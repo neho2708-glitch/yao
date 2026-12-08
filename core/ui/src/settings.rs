@@ -20,8 +20,8 @@ pub struct Section {
     pub items: &'static [Item],
 }
 
-pub const TERMS_URL: &str = "https://justyo.co/p/legal#terms";
-pub const PRIVACY_URL: &str = "https://justyo.co/p/legal#privacy";
+pub const TERMS_URL: &str = "https://yao.example/p/legal#terms";
+pub const PRIVACY_URL: &str = "https://yao.example/p/legal#privacy";
 
 const MOBILE: &[Platform] = &[Platform::Ios, Platform::Android];
 const ALL: &[Platform] = &[Platform::Ios, Platform::Android, Platform::Cli];

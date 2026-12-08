@@ -20,21 +20,21 @@ td.s { width: 44px; text-align: center; font-size: 16px; }
 .card .t { font-size: 18px; font-weight: bold; margin: 4px 0 6px; }
 .card .d { color: #ccc; font-size: 12.5px; line-height: 1.45; }
 </style></head><body><main>
-<h1>Where Yo stands (7 Dec 2026)</h1>
+<h1>Where Yao stands (7 Dec 2026)</h1>
 <table>
 <tr><th></th><th>Part</th><th>Before</th><th>Now / target</th></tr>
 <tr><td class="s g">✓</td><td>Messages and photos</td><td class="g">PQXDH (Kyber-1024) + SPQR, mandatory</td><td class="g">stays as libsignal does it</td></tr>
 <tr><td class="s g">✓</td><td>OHTTP (hides requests from the Cloudflare TLS proxy)</td><td class="r">X25519 (kept for older apps until the next minimum version)</td><td class="g">pure ML-KEM-1024, live; smallest request bucket 3 KiB</td></tr>
 <tr><td class="s g">✓</td><td>TLS hub ↔ hub, Murmur</td><td class="r">X25519</td><td class="g">pure ML-KEM-1024, authenticated by ML-DSA-87 node keys, live</td></tr>
 <tr><td class="s g">✓</td><td>Murmur nodes, joins</td><td class="r">Ed25519, invite keys, mesh CA</td><td class="g">ML-DSA-87 node key, joins signed by the operator, live</td></tr>
-<tr><td class="s b">→</td><td>Account data (contacts, groups)</td><td class="r">key derived from the EC account key</td><td class="g">random vault key, opened by doors: dry run in Yo 1.1, then live</td></tr>
+<tr><td class="s b">→</td><td>Account data (contacts, groups)</td><td class="r">key derived from the EC account key</td><td class="g">random vault key, opened by doors: dry run in Yao 1.1, then live</td></tr>
 <tr><td class="s b">→</td><td>Account identity</td><td class="r">Curve25519 (XEdDSA)</td><td class="g">ML-DSA-87 in the vault, binds the libsignal identity: with the vault</td></tr>
 <tr><td class="s b">→</td><td>Device login</td><td class="r">Curve25519 signature</td><td class="g">random password, hub keeps its hash (symmetric)</td></tr>
 <tr><td class="s b">→</td><td>Admin</td><td class="r">admin token</td><td class="g">the local admin socket on the node: no token, no key (Oy v0.6.3)</td></tr>
 <tr><td class="s b">→</td><td>Stats read key</td><td class="r">a key of its own</td><td class="g">derived from the service seed (oy/stats-read/v1), Oy v0.6.3</td></tr>
 <tr><td class="s y">–</td><td>Groups (zkgroup)</td><td class="y">Ristretto255</td><td class="y">waits for Signal</td></tr>
 </table>
-<div class="legend"><span class="g">✓ live</span> · <span class="b">→ on main, ships with Yo 1.1 / Oy v0.6.3</span> · <span class="y">– vendor-bound</span> &nbsp;|&nbsp;
+<div class="legend"><span class="g">✓ live</span> · <span class="b">→ on main, ships with Yao 1.1 / Oy v0.6.3</span> · <span class="y">– vendor-bound</span> &nbsp;|&nbsp;
 <span class="g">green</span> post-quantum · <span class="r">red</span> 256-bit ECC only, affected by the NSA advisory of 2 Dec 2026 · <span class="y">yellow</span> no PQ replacement yet</div>
 <h2>Target: one secret per role</h2>
 <div class="cap">KEPT WHERE THEY ARE USED</div>
@@ -45,8 +45,8 @@ td.s { width: 44px; text-align: center; font-size: 16px; }
 </div>
 <div class="cap">IN THE OPERATOR'S PASSWORD MANAGER</div>
 <div class="cards">
-<div class="card"><div class="k">PER SERVICE · YO</div><div class="t">Yo service seed</div><div class="d">the operator's machine derives the OHTTP, sealed-sender, zkgroup and stats read keys; no hub holds the seed.</div></div>
-<div class="card"><div class="k">PER SERVICE · YO</div><div class="t">Yo spare seed</div><div class="d">offline; the apps already pin its public keys, so a leaked seed is replaced without an app update.</div></div>
+<div class="card"><div class="k">PER SERVICE · YO</div><div class="t">Yao service seed</div><div class="d">the operator's machine derives the OHTTP, sealed-sender, zkgroup and stats read keys; no hub holds the seed.</div></div>
+<div class="card"><div class="k">PER SERVICE · YO</div><div class="t">Yao spare seed</div><div class="d">offline; the apps already pin its public keys, so a leaked seed is replaced without an app update.</div></div>
 <div class="card m"><div class="k">MURMUR</div><div class="t">Operator key</div><div class="d">ML-DSA-87; signs "this node may join". No spare: if lost, a new public key goes into each node's config over SSH.</div></div>
 </div>
 </main></body></html>

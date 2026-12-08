@@ -1,5 +1,5 @@
 //! The gatekeeper: what a service may (its TOML), what a script may ask for (actions), how often (limits). Pure
-//! rules, no I/O: nothing reaches Yo past it.
+//! rules, no I/O: nothing reaches Yao past it.
 
 pub mod action;
 pub mod header;

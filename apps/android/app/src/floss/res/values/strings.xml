@@ -1,6 +1,6 @@
 <!-- The core's texts: English only (#39). -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="connection_channel">Background connection</string>
-    <string name="connection_notification">Connected, Yos arrive right away</string>
-    <string name="push_hint">Open Yo to stay reachable</string>
+    <string name="connection_notification">Connected, Yaos arrive right away</string>
+    <string name="push_hint">Open Yao to stay reachable</string>
 </resources>

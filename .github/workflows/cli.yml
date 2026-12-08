@@ -120,8 +120,8 @@ jobs:
           ## CLI
           - `yo-linux-x86_64`, `yo-linux-aarch64` (static, any Linux distribution), `yo-macos-arm64`: the `yo` command line, a `.sha256` each
           - Signed with Sigstore (build provenance, `yo.sigstore.json`). Check a download:
-            `gh attestation verify yo-linux-x86_64 -R YoAgain/yo`
-            Offline: `gh attestation verify yo-linux-x86_64 -R YoAgain/yo --bundle yo.sigstore.json`
+            `gh attestation verify yo-linux-x86_64 -R neho2708-glitch/yao`
+            Offline: `gh attestation verify yo-linux-x86_64 -R neho2708-glitch/yao --bundle yo.sigstore.json`
           NOTES
             gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
           fi

@@ -12,7 +12,7 @@ use tokio::sync::Mutex as AsyncMutex;
 
 /// A QUIC handshake the hub's front answers in a round trip; past this, UDP is taken as blocked.
 const HANDSHAKE: Duration = Duration::from_millis(1500);
-/// QUIC PINGs keep the connection (and the NAT's mapping) for the first Yo after a pause.
+/// QUIC PINGs keep the connection (and the NAT's mapping) for the first Yao after a pause.
 const KEEPALIVE: Duration = Duration::from_secs(15);
 /// Silence past this ends a connection (PINGs unanswered: the path is gone), so the next request makes a new one.
 const IDLE: Duration = Duration::from_secs(40);
@@ -36,7 +36,7 @@ pub struct Quic {
     port: u16,
     tls: Arc<rustls::ClientConfig>,
     state: OnceLock<Result<Runtime, String>>,
-    /// Held through a handshake: a request meanwhile (a Yo while the line warms) waits for it instead of making another.
+    /// Held through a handshake: a request meanwhile (a Yao while the line warms) waits for it instead of making another.
     connection: AsyncMutex<Option<(quinn::Connection, Sender)>>,
 }
 

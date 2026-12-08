@@ -12,7 +12,7 @@ struct FriendEntity: AppEntity {
   static let typeDisplayRepresentation: TypeDisplayRepresentation = "Friend or Group"
   static let defaultQuery = FriendQuery()
 
-  /// A user id, a name before the first Yo, or "group:" and the group's id.
+  /// A user id, a name before the first Yao, or "group:" and the group's id.
   let id: String
   let name: String
   /// A bot: "/" before its name, as its bar shows it.
@@ -102,19 +102,19 @@ enum YoIntentError: Error, CustomLocalizedStringResourceConvertible {
 
   var localizedStringResource: LocalizedStringResource {
     switch self {
-    case .signedOut: "Open Yo once to sign in."
+    case .signedOut: "Open Yao once to sign in."
     case .noYoYet: LocalizedStringResource(String.LocalizationValue(productText(text: .noAnswerYet, lang: .english)))
-    case .notNow: "Not sent. Yo could not reach the internet."
+    case .notNow: "Not sent. Yao could not reach the internet."
     case .refused(let why): "Not sent: \(why)."
     }
   }
 
-  /// After "No Yo to lina.".
+  /// After "No Yao to lina.".
   var why: String {
     switch self {
-    case .signedOut: "Open Yo once to sign in."
-    case .noYoYet: "Nobody sent you a Yo yet."
-    case .notNow: "Yo could not reach the internet."
+    case .signedOut: "Open Yao once to sign in."
+    case .noYoYet: "Nobody sent you a Yao yet."
+    case .notNow: "Yao could not reach the internet."
     case .refused(let why): why.prefix(1).uppercased() + why.dropFirst() + "."
     }
   }
@@ -123,14 +123,14 @@ enum YoIntentError: Error, CustomLocalizedStringResourceConvertible {
 /// Siri and Shortcuts `wait` for the outcome and say it; the Action button, controls and widgets return once the
 /// island stands (YoSend.dispatch).
 enum IntentYo {
-  /// No friend (a control left unconfigured): `choose` opens Yo.
+  /// No friend (a control left unconfigured): `choose` opens Yao.
   static func send(
     _ friend: FriendEntity?, wait: Bool, choose: () async throws -> Void = {}
   ) async throws -> some IntentResult & ProvidesDialog {
     guard let friend else {
       YoSend.count("noFriend", expected: true)
       try await choose()
-      return .result(dialog: "Choose a friend in Yo.")
+      return .result(dialog: "Choose a friend in Yao.")
     }
     let timing = YoSentActivity.Timing()
     guard let list = ShareBridge.readList() else {
@@ -144,8 +144,8 @@ enum IntentYo {
     let outcome = await YoSend.dispatch(
       to: friend.id, owner: list.owner, shown: (name: name, color: shown?.color, back: false), timing: timing,
       wait: wait)
-    if let outcome { return .result(dialog: "No Yo to \(name). \(outcome.why)") }
-    return .result(dialog: "Yo to \(name)!")
+    if let outcome { return .result(dialog: "No Yao to \(name). \(outcome.why)") }
+    return .result(dialog: "Yao to \(name)!")
   }
 
   static func back(wait: Bool) async throws -> some IntentResult & ProvidesDialog {
@@ -159,22 +159,22 @@ enum IntentYo {
     let name = bar?.title ?? last.name
     let outcome = await YoSend.dispatch(
       to: last.to, owner: last.owner, shown: (name: name, color: bar?.color, back: true), timing: timing, wait: wait)
-    if let outcome { return .result(dialog: "No Yo back to \(name). \(outcome.why)") }
-    return .result(dialog: "Yo back to \(name)!")
+    if let outcome { return .result(dialog: "No Yao back to \(name). \(outcome.why)") }
+    return .result(dialog: "Yao back to \(name)!")
   }
 }
 
 /// A LiveActivityIntent: the system runs it in the app's process, where the island may start (YoActivity.swift).
 struct SendYoIntent: LiveActivityIntent {
-  static let title: LocalizedStringResource = "Send Yo"
-  static let description = IntentDescription("Sends one Yo to a friend or group, without opening Yo.")
+  static let title: LocalizedStringResource = "Send Yao"
+  static let description = IntentDescription("Sends one Yao to a friend or group, without opening Yao.")
   static let supportedModes: IntentModes = .background
   static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
   @Parameter(title: "Friend", requestValueDialog: "To whom?")
   var friend: FriendEntity
 
-  static var parameterSummary: some ParameterSummary { Summary("Send Yo to \(\.$friend)") }
+  static var parameterSummary: some ParameterSummary { Summary("Send Yao to \(\.$friend)") }
 
   init() {}
 
@@ -185,12 +185,12 @@ struct SendYoIntent: LiveActivityIntent {
   func perform() async throws -> some IntentResult & ProvidesDialog { try await IntentYo.send(friend, wait: true) }
 }
 
-/// Send Yo's non-waiting twin for controls and widgets; not offered in Shortcuts. A control with no friend chosen
-/// can't be asked "To whom?" (Control Center, the Lock Screen, the Action button): it opens Yo instead, unlocking
-/// first, where a tap on a name sends the Yo.
+/// Send Yao's non-waiting twin for controls and widgets; not offered in Shortcuts. A control with no friend chosen
+/// can't be asked "To whom?" (Control Center, the Lock Screen, the Action button): it opens Yao instead, unlocking
+/// first, where a tap on a name sends the Yao.
 struct SendYoNowIntent: LiveActivityIntent {
-  static let title: LocalizedStringResource = "Send Yo"
-  static let description = IntentDescription("Sends one Yo to a friend or group, without opening Yo.")
+  static let title: LocalizedStringResource = "Send Yao"
+  static let description = IntentDescription("Sends one Yao to a friend or group, without opening Yao.")
   static let supportedModes: IntentModes = [.background, .foreground(.dynamic)]
   static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
   static let isDiscoverable = false
@@ -198,7 +198,7 @@ struct SendYoNowIntent: LiveActivityIntent {
   @Parameter(title: "Friend")
   var friend: FriendEntity?
 
-  static var parameterSummary: some ParameterSummary { Summary("Send Yo to \(\.$friend)") }
+  static var parameterSummary: some ParameterSummary { Summary("Send Yao to \(\.$friend)") }
 
   init() {}
 
@@ -213,18 +213,18 @@ struct SendYoNowIntent: LiveActivityIntent {
 
 /// Back to ShareBridge.LastYo.
 struct YoBackIntent: LiveActivityIntent {
-  static let title: LocalizedStringResource = "Yo Back"
-  static let description = IntentDescription("Sends a Yo back to whoever sent you the last one, without opening Yo.")
+  static let title: LocalizedStringResource = "Yao Back"
+  static let description = IntentDescription("Sends a Yao back to whoever sent you the last one, without opening Yao.")
   static let supportedModes: IntentModes = .background
   static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
 
   func perform() async throws -> some IntentResult & ProvidesDialog { try await IntentYo.back(wait: true) }
 }
 
-/// Yo Back's non-waiting twin for controls and widgets; not offered in Shortcuts.
+/// Yao Back's non-waiting twin for controls and widgets; not offered in Shortcuts.
 struct YoBackNowIntent: LiveActivityIntent {
-  static let title: LocalizedStringResource = "Yo Back"
-  static let description = IntentDescription("Sends a Yo back to whoever sent you the last one, without opening Yo.")
+  static let title: LocalizedStringResource = "Yao Back"
+  static let description = IntentDescription("Sends a Yao back to whoever sent you the last one, without opening Yao.")
   static let supportedModes: IntentModes = .background
   static let authenticationPolicy: IntentAuthenticationPolicy = .alwaysAllowed
   static let isDiscoverable = false
@@ -232,7 +232,7 @@ struct YoBackNowIntent: LiveActivityIntent {
   func perform() async throws -> some IntentResult & ProvidesDialog { try await IntentYo.back(wait: false) }
 }
 
-/// The widgets' "Sent Yo!" on a friend's bar for a moment (YoWidgets.swift).
+/// The widgets' "Sent Yao!" on a friend's bar for a moment (YoWidgets.swift).
 struct WidgetSent: Codable, Sendable {
   let to: String
   var back = false
@@ -258,8 +258,8 @@ struct WidgetSent: Codable, Sendable {
 
 /// `openAppWhenRun`: a custom URL scheme is refused to intents ("launch is prohibited").
 struct YoCameraIntent: AppIntent {
-  static let title: LocalizedStringResource = "Yo Camera"
-  static let description = IntentDescription("Opens Yo in the camera.")
+  static let title: LocalizedStringResource = "Yao Camera"
+  static let description = IntentDescription("Opens Yao in the camera.")
   static let openAppWhenRun = true
 
   @MainActor func perform() async throws -> some IntentResult {
@@ -269,8 +269,8 @@ struct YoCameraIntent: AppIntent {
 }
 
 struct OpenYoIntent: AppIntent {
-  static let title: LocalizedStringResource = "Open Yo"
-  static let description = IntentDescription("Opens Yo.")
+  static let title: LocalizedStringResource = "Open Yao"
+  static let description = IntentDescription("Opens Yao.")
   static let openAppWhenRun = true
 
   func perform() async throws -> some IntentResult { .result() }
@@ -284,7 +284,7 @@ struct OpenYoIntent: AppIntent {
   var friend: String?
 }
 
-/// A Yo from outside the app, sent as a guest; Yos that came meanwhile are notified as the service would.
+/// A Yao from outside the app, sent as a guest; Yaos that came meanwhile are notified as the service would.
 enum YoSend {
   static func send(to target: String, owner: String) async throws {
     let lifetime = SharedAccess.Lifetime()
@@ -294,10 +294,10 @@ enum YoSend {
     if let outcome { throw outcome }
   }
 
-  /// The island first ("sending", as early as iOS lets it), then the Yo. Without `wait` it returns once the island
+  /// The island first ("sending", as early as iOS lets it), then the Yao. Without `wait` it returns once the island
   /// stands, so iOS's running mark does not stay for the network's time; performExpiringActivity keeps the process up
   /// for the send, and if that time ends first the turn is revoked (no lock held into a suspension) and the island
-  /// says "No Yo". With `wait`: nil when it went.
+  /// says "No Yao". With `wait`: nil when it went.
   @discardableResult
   static func dispatch(
     to target: String, owner: String, shown: (name: String, color: Int?, back: Bool), timing: YoSentActivity.Timing,
@@ -330,7 +330,7 @@ enum YoSend {
     // mid-send: the island is settled before the expiry block returns, as iOS suspends right after.
     let ran = await withCheckedContinuation { (resume: CheckedContinuation<Bool, Never>) in
       let begun = Begun(resume)
-      ProcessInfo.processInfo.performExpiringActivity(withReason: "Yo") { expired in
+      ProcessInfo.processInfo.performExpiringActivity(withReason: "Yao") { expired in
         guard !expired else {
           lifetime.stop()
           if begun.first(false) { return }
@@ -391,7 +391,7 @@ enum YoSend {
       return nil
     } catch YoError.NotOnYo {
       count("notOnYo", expected: true)
-      return .refused("not on Yo")
+      return .refused("not on Yao")
     } catch YoError.Blocked {
       count("blocked", expected: true)
       return .refused("blocked")
@@ -404,7 +404,7 @@ enum YoSend {
     } catch {
       count("error " + described(error))
       Diagnostics.record(error)
-      return .refused("try again in Yo")
+      return .refused("try again in Yao")
     }
   }
 

@@ -52,7 +52,7 @@ internal fun syncShortcuts(context: Context, friends: List<Friend>) {
     }
 }
 
-/** The conversation shortcuts this process pushed in the last minute, as pushed: Yos from the same friend in a row push
+/** The conversation shortcuts this process pushed in the last minute, as pushed: Yaos from the same friend in a row push
  *  it once (as Signal pushes only if needed). A push is a call to the system with an icon, ~20 ms of a notification;
  *  after a minute it goes again, in case the system dropped it for others meanwhile. */
 private val pushed = java.util.concurrent.ConcurrentHashMap<String, Pair<Triple<String, Int, Int>, Long>>()

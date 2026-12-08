@@ -8,9 +8,9 @@ import tempfile
 script = Path(__file__).resolve().parents[1] / "dev/sign.sh"
 with tempfile.TemporaryDirectory() as folder:
     root = Path(folder)
-    app = root / "Yo.app"
+    app = root / "Yao.app"
     app.mkdir()
-    bundle = "app.justyo.ios.dev"
+    bundle = "io.github.neho2708glitch.yao.ios.dev"
     # Deliberately different: an app-id prefix need not be the team identifier.
     prefix, team = "AAAAAAAAAA", "BBBBBBBBBB"
     plistlib.dump({"CFBundleIdentifier": bundle}, (app / "Info.plist").open("wb"))
@@ -30,7 +30,7 @@ from pathlib import Path
 args = sys.argv
 ent = plistlib.load(open(args[args.index("--entitlements-xml-file") + 1], "rb"))
 info = plistlib.load(open(Path(args[-1]) / "Info.plist", "rb"))
-expected = "AAAAAAAAAA.app.justyo.ios.dev"
+expected = "AAAAAAAAAA.io.github.neho2708glitch.yao.ios.dev"
 assert ent["application-identifier"] == expected
 assert ent["keychain-access-groups"] == [expected, "AAAAAAAAAA.*"]
 assert info["YoKeychainAccessGroup"] == expected

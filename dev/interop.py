@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Interop: Yo main's CLI (OLD) and this branch's CLI (NEW) on one local Oy server, both directions.
+"""Interop: Yao main's CLI (OLD) and this branch's CLI (NEW) on one local Oy server, both directions.
 
 Usage: interop.py [--mesh] [--workdir DIR] OY_BIN NEW_YO_BIN OLD_YO_BIN [MURMUR_TOML]
 
 One `oy` on localhost (standalone SQLite; with --mesh a one-node Murmur mesh from Oy's server/murmur.toml), keys made
 by oy's own tools and pinned in both CLIs (hub key, trust root, zk params, OHTTP key config). For old->new and new->old:
-register, add friend, Yo, photo (the blob fetched from the server: byte for byte the sealed blob the Yo names, and it
-opens to the photo sent), group create + group Yo, recovery-key sign-in on a fresh device with the other CLI (backup
-restore) and a Yo from the restored device. One line per check, a JSON summary last; exit 1 on any failure.
+register, add friend, Yao, photo (the blob fetched from the server: byte for byte the sealed blob the Yao names, and it
+opens to the photo sent), group create + group Yao, recovery-key sign-in on a fresh device with the other CLI (backup
+restore) and a Yao from the restored device. One line per check, a JSON summary last; exit 1 on any failure.
 Nothing leaves localhost."""
 
 import argparse
@@ -225,7 +225,7 @@ def start_server(oy, keys, work, mesh, murmur_toml):
 
 
 def direction(tag, a_cli, b_cli, keys, work, url, run_id):
-    """`a` (one CLI) to `b` (the other): friends, Yo, photo, group, and a's account restored on b's CLI."""
+    """`a` (one CLI) to `b` (the other): friends, Yao, photo, group, and a's account restored on b's CLI."""
     print(f"== {tag}", flush=True)
     A = Cli(f"{tag}-sender", a_cli[1], work, keys, url)
     B = Cli(f"{tag}-receiver", b_cli[1], work, keys, url)
@@ -249,7 +249,7 @@ def direction(tag, a_cli, b_cli, keys, work, url, run_id):
 
     ok, _ = A("send", names[B])
     got = messages(B.events(), ids[A], "yo")
-    check(ok and got, f"{tag}: Yo arrives", f"sent {ok}, got {got}")
+    check(ok and got, f"{tag}: Yao arrives", f"sent {ok}, got {got}")
 
     photo = work / "photo.jpg"
     photo.write_bytes(JPEG)
@@ -261,7 +261,7 @@ def direction(tag, a_cli, b_cli, keys, work, url, run_id):
         blob_id = base64.urlsafe_b64encode(ref["id"]).decode().rstrip("=")
         status, body = http_get(f"{url}/v1/blobs/{blob_id}")
         check(status == 200 and len(body) == ref["size"] and hashlib.sha256(body).digest() == ref["sha256"],
-              f"{tag}: blob fetched from the server byte-identical to the one the Yo names ({len(body)} bytes)",
+              f"{tag}: blob fetched from the server byte-identical to the one the Yao names ({len(body)} bytes)",
               f"status {status}, {len(body)} bytes, want {ref['size']}")
         plain = chacha20poly1305_open(ref["key"], b"\x00" * 12, body) if status == 200 else None
         check(plain == JPEG, f"{tag}: the blob opens to the photo sent, byte for byte",
@@ -278,7 +278,7 @@ def direction(tag, a_cli, b_cli, keys, work, url, run_id):
         ok, _ = A("send", f"group:{gid}")
         got_b = messages(B.events(), ids[A], "yo", gid)
         got_c = messages(C.events(), ids[A], "yo", gid)
-        check(ok and got_b and got_c, f"{tag}: group Yo arrives at both members",
+        check(ok and got_b and got_c, f"{tag}: group Yao arrives at both members",
               f"sent {ok}, {b_cli[0]} {len(got_b)}, {a_cli[0]} {len(got_c)}")
 
     ok, recovery = A("recovery", "show")
@@ -293,7 +293,7 @@ def direction(tag, a_cli, b_cli, keys, work, url, run_id):
         if restored:
             ok, _ = R("send", names[B])
             got = messages(B.events(), ids[A], "yo")
-            check(ok and got, f"{tag}: Yo from the restored device arrives", f"sent {ok}, got {got}")
+            check(ok and got, f"{tag}: Yao from the restored device arrives", f"sent {ok}, got {got}")
 
 
 def main():

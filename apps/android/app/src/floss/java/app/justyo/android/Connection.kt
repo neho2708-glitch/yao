@@ -79,11 +79,11 @@ internal object Push {
     /** The distributor's name for Status ("ntfy"). */
     fun distributorLabel(context: Context): String? = UnifiedPush.getSavedDistributor(context)?.let { label(context, it) }
 
-    /** The distributors installed besides Yo (package, name): Status › Push Via offers them. */
+    /** The distributors installed besides Yao (package, name): Status › Push Via offers them. */
     fun distributors(context: Context): List<Pair<String, String>> =
         UnifiedPush.getDistributors(context).filter { it != context.packageName }.map { it to (label(context, it) ?: it) }
 
-    /** The user's choice in Status › Push Via: Yo registers there and the old one lets go; the connection runs until
+    /** The user's choice in Status › Push Via: Yao registers there and the old one lets go; the connection runs until
      *  the hub took the new endpoint. Our own list, not the library's `tryPickDistributor`: picking in Android's
      *  chooser for `unifiedpush://link` took the whole system down on Android 16 (seen on the emulator). */
     fun use(context: Context, distributor: String) {
@@ -115,8 +115,8 @@ internal object Push {
         try { context.startForegroundService(Intent(context, YoConnectionService::class.java)); true }
         catch (_: ForegroundServiceStartNotAllowedException) { false }
 
-    /** The distributor dropped Yo in the background and the connection could not start: nothing wakes Yo until it is
-     *  opened, so say so. Opening Yo (`register`) takes it away. */
+    /** The distributor dropped Yao in the background and the connection could not start: nothing wakes Yao until it is
+     *  opened, so say so. Opening Yao (`register`) takes it away. */
     internal fun showHint(context: Context) {
         val manager = context.getSystemService(NotificationManager::class.java)
         manager.createNotificationChannel(connectionChannel(context))

@@ -8,23 +8,23 @@ struct LicensesPage: View {
     Form {
       // The legal texts first.
       Section {
-        Link(tr("Terms"), destination: URL(string: "https://justyo.co/p/legal#terms")!)
+        Link(tr("Terms"), destination: URL(string: "https://yao.example/p/legal#terms")!)
           .accessibilityIdentifier("about.terms")
-        Link(tr("Privacy Policy"), destination: URL(string: "https://justyo.co/p/legal#privacy")!)
+        Link(tr("Privacy Policy"), destination: URL(string: "https://yao.example/p/legal#privacy")!)
           .accessibilityIdentifier("about.privacy")
       }
       Section {
-        Link("Yo by Or Arbel", destination: URL(string: "https://justyo.co/p/legal#imprint")!)
+        Link("Yao. Based on Yao by YoAgain (MIT)", destination: URL(string: "https://yao.example/p/legal#imprint")!)
         LabeledContent(tr("Version"), value: HelpPage.shownVersion)
-        Text("Operated by Christopher Eller").foregroundStyle(.secondary)
-        Link(destination: URL(string: "https://justyo.co")!) { LabeledContent(tr("Website"), value: "justyo.co") }
+        Text("Source: github.com/neho2708-glitch/yao").foregroundStyle(.secondary)
+        Link(destination: URL(string: "https://yao.example")!) { LabeledContent(tr("Website"), value: "yao.example") }
       }
       Section {
         if let source = content?.source {
           Link(destination: source) { LabeledContent(tr("Source"), value: String(source.lastPathComponent.prefix(12))) }
         }
       } footer: {
-        Text(tr("Yo: MIT. libsignal: AGPL-3.0. Complete source: the commit above."))
+        Text(tr("Yao: MIT. libsignal: AGPL-3.0. Complete source: the commit above."))
       }
       Section {
         if let content {

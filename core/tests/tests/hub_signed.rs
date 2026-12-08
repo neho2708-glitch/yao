@@ -153,7 +153,7 @@ fn duplicate_device_numbers_change_nothing() {
     // A lookup by name (a name no contact has, spec 3.1) is refused, nothing pinned.
     assert!(matches!(stranger.send_yo(b.username().unwrap()), Err(Error::Protocol(_))));
     assert!(stranger.contacts().is_empty(), "nothing taken in");
-    // A's pinned contact goes without a lookup; the `409` leaves the Yo waiting.
+    // A's pinned contact goes without a lookup; the `409` leaves the Yao waiting.
     let _ = a.send_yo(b.username().unwrap());
     assert_eq!(a.waiting(), 1);
     a.maintenance().unwrap();

@@ -84,9 +84,9 @@ impl Listener<'_> {
             )),
             "message" => {
                 let what = match value["content"].as_str() {
-                    Some("photo") => "Yo + photo",
-                    Some("video") => "Yo + video",
-                    _ => "Yo",
+                    Some("photo") => "Yao + photo",
+                    Some("video") => "Yao + video",
+                    _ => "Yao",
                 };
                 let from = name(value["from"].as_str().unwrap_or(""));
                 let group = value["group"].as_str().map(|g| format!(" in group:{g}")).unwrap_or_default();
@@ -221,7 +221,7 @@ pub fn listen(config: &Config, opened: Opened, args: &[String]) -> i32 {
         claims,
     };
     std::thread::scope(|scope| -> i32 {
-        // The first Yo out then needs no handshake: until it, only the signed line has traffic.
+        // The first Yao out then needs no handshake: until it, only the signed line has traffic.
         let warming = transport.clone();
         scope.spawn(move || warming.warm());
         if drain_media {

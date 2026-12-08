@@ -38,7 +38,7 @@ impl Locked for Context<'_> {
 
 type Outcome = Result<Value, Failure>;
 
-/// A command on the account, here or in the listener. A storage change it made (a friend through a Yo or a yes, the
+/// A command on the account, here or in the listener. A storage change it made (a friend through a Yao or a yes, the
 /// requests switch, a group, a service) goes to the hub right after it, quietly (one that cannot go now goes with the
 /// next command or sync): else the account's other and new devices never saw it (found with a watch: "No friends
 /// yet" in an account the CLI made).
@@ -254,7 +254,7 @@ fn run_command(context: &Context, command: &[String]) -> Outcome {
             Ok(json!({ "user": user, "safety_number": client.safety_number(&user)? }))
         }
         ["link-approve", text] => {
-            let offer = yo_core::link::offer(text).map_err(|_| Failure::usage("not a Yo link"))?;
+            let offer = yo_core::link::offer(text).map_err(|_| Failure::usage("not a Yao link"))?;
             context.client().link_approve(&offer).map_err(|e| match e {
                 yo_core::Error::Refused(404) => {
                     Failure::new("the link is over (expired or taken): start again on the new device")
@@ -509,7 +509,7 @@ fn add(context: &Context, name: &str) -> Outcome {
     client.whois_end(name, &user, username.clone())?;
     client.set_friend(&user, username.clone(), None)?;
     client.write_storage()?;
-    // The chat opened and this account's key sent now (spec 3.3), as the apps' add does with its Yo: what they send
+    // The chat opened and this account's key sent now (spec 3.3), as the apps' add does with its Yao: what they send
     // reads it and goes as a friend's, never as requests against the hub's limit (4.1). Not now (offline): it goes
     // with the first send.
     let mut events = client.open_chat(&user).map(|(_, events)| events).unwrap_or_default();
@@ -673,7 +673,7 @@ fn read(path: &str, max: usize) -> Result<Vec<u8>, Failure> {
     Ok(bytes)
 }
 
-/// A Yo, with a photo from a file or a received photo or video sealed anew. No video from a file: the CLI could check
+/// A Yao, with a photo from a file or a received photo or video sealed anew. No video from a file: the CLI could check
 /// neither its length nor take out its metadata (spec 3.2).
 fn send(context: &Context, to: &str, args: &[&str]) -> Outcome {
     let content = match args {

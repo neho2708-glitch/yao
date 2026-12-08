@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reads Yo's App Store listing and prints a summary; GET only, changes nothing.
+"""Reads Yao's App Store listing and prints a summary; GET only, changes nothing.
 
     appstore_report.py OAD_TOOLS_DIR    (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH)"""
 import sys
@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, sys.argv[1])
 import asc  # noqa: E402
 
-BUNDLE = "app.justyo.ios"
+BUNDLE = "io.github.neho2708glitch.yao.ios"
 app = asc.call("GET", f"/v1/apps?filter[bundleId]={BUNDLE}")["data"][0]
 print(f"app: primary locale {app['attributes'].get('primaryLocale')}")
 infos = asc.call("GET", f"/v1/apps/{app['id']}/appInfos")["data"]

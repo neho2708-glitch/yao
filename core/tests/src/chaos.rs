@@ -491,7 +491,7 @@ fn take_events(w: &World, a: &mut Acct, events: Vec<Event>, rng: &mut Rng) {
                 (user, tag, Some(m))
             }
             Event::Message { user, .. } => {
-                w.stats.count("plain Yo received");
+                w.stats.count("plain Yao received");
                 (user, String::new(), None)
             }
             Event::IdentityChanged { .. } => {
@@ -734,7 +734,7 @@ fn op_send(w: &World, a: &mut Acct, rng: &mut Rng) {
     }
 }
 
-/// Who a typed name is, as the app asks before the first Yo: false when that cannot be told now.
+/// Who a typed name is, as the app asks before the first Yao: false when that cannot be told now.
 fn whois(w: &World, a: &mut Acct, peer: &Entry) -> bool {
     let Some(client) = a.client.as_mut() else { return false };
     let asked = client.whois_begin(&peer.name).and_then(|whois| whois.send());
@@ -762,7 +762,7 @@ fn whois(w: &World, a: &mut Acct, peer: &Entry) -> bool {
     }
 }
 
-/// A Yo to many friends at once.
+/// A Yao to many friends at once.
 fn op_fan_out(w: &World, a: &mut Acct, rng: &mut Rng) {
     for _ in 0..rng.below(8) + 2 {
         let Some((_, peer)) = pick_peer(w, a, rng) else { continue };
@@ -814,7 +814,7 @@ fn op_photo(w: &World, a: &mut Acct, rng: &mut Rng) {
     op_uploads(w, a, rng);
 }
 
-/// Uploads what waits, then sends its Yo; "later" keeps it for the next try.
+/// Uploads what waits, then sends its Yao; "later" keeps it for the next try.
 fn op_uploads(w: &World, a: &mut Acct, rng: &mut Rng) {
     let mut keep = Vec::new();
     for (j, m, sealed, tag) in std::mem::take(&mut a.uploads) {
@@ -924,7 +924,7 @@ fn op_misc(w: &World, a: &mut Acct, rng: &mut Rng) {
             let install = a.install.clone();
             match a.client.as_mut().unwrap().report(&peer.user, 1 + rng.below(3) as u8, &install) {
                 Ok(()) => w.stats.count("reported"),
-                Err(Error::NoSuchAccount) if !peer.alive => w.stats.count("report: not on Yo"),
+                Err(Error::NoSuchAccount) if !peer.alive => w.stats.count("report: not on Yao"),
                 Err(error) => note_error(w, a, "report", &error),
             }
         }

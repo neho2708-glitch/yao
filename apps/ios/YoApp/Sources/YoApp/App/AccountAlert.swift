@@ -21,17 +21,17 @@ import UIKit
       return accounts.hubDown
         ? Content(
           title: "Server Not Reachable",
-          message: "Yo can’t reach its server right now. Your account is fine; try again in a moment.",
+          message: "Yao can’t reach its server right now. Your account is fine; try again in a moment.",
           button: "Try Again")
         : Content(
           title: "Can’t Open Your Account",
-          message: "Yo can’t open your account on this device. Sign in again to keep using it.\n\n(\(accounts.brokenWhy))",
+          message: "Yao can’t open your account on this device. Sign in again to keep using it.\n\n(\(accounts.brokenWhy))",
           button: "Sign In Again")
     }
     if accounts.updateStalled {
       return Content(
         title: "Update Not Finished",
-        message: "Yo couldn’t finish updating your account on this device. Nothing is lost. Check your connection and try again.",
+        message: "Yao couldn’t finish updating your account on this device. Nothing is lost. Check your connection and try again.",
         button: "Try Again")
     }
     return nil

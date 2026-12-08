@@ -35,7 +35,7 @@ private final class SessionDelegate: NSObject, WCSessionDelegate {
   static let shared = WatchLink()
   private(set) var state: WatchState
   var yoBackRequest: (to: String, id: UUID)?
-  /// The iPhone has not been reachable for a moment: the list dims, a tap says "Couldn't Yo".
+  /// The iPhone has not been reachable for a moment: the list dims, a tap says "Couldn't Yao".
   private(set) var phoneAway = false
   private var awayTask: Task<Void, Never>?
   private let delegate = SessionDelegate()

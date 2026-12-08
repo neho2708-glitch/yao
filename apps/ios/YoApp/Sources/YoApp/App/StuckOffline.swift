@@ -60,7 +60,7 @@ enum StuckOffline {
     UserDefaults.standard.removeObject(forKey: savedKey)
   }
 
-  /// How Yo came to the front last: by a tapped notification (within 10 s of it) or otherwise (its icon, a link, the
+  /// How Yao came to the front last: by a tapped notification (within 10 s of it) or otherwise (its icon, a link, the
   /// App Switcher); a first return long after the process started follows a launch in the background.
   static var opened: String {
     guard let back = lastReturn else { return "not yet in front" }

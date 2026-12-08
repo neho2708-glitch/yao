@@ -57,7 +57,7 @@ struct HelpPage: View {
           } label: {
             HStack {
               Label(tr("Feedback"), systemImage: "envelope.fill").labelStyle(Tile(.blue))
-              SupportBadge(label: tr("Unread reply from the Yo team"))
+              SupportBadge(label: tr("Unread reply from the Yao team"))
             }
           }
         }

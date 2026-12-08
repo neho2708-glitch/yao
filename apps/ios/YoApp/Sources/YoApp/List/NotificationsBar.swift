@@ -1,5 +1,5 @@
-// The bar on top of the list while Yos can't reach this phone: notifications turned off for Yo. A tap opens Yo's
-// notification settings; back in the app it is gone once they are on. No dismiss: without them Yo is mute.
+// The bar on top of the list while Yaos can't reach this phone: notifications turned off for Yao. A tap opens Yao's
+// notification settings; back in the app it is gone once they are on. No dismiss: without them Yao is mute.
 import SwiftUI
 import UserNotifications
 import YoCore

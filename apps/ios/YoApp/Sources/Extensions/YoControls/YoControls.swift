@@ -1,5 +1,5 @@
 // Controls (Control Center, Lock Screen, Action button), widgets and the Live Activity; intents in YoIntents.swift.
-// The controls' Yo symbols (yo.wordmark, yo.back, yo.letter) are custom SF Symbols in Resources/Symbols.xcassets
+// The controls' Yao symbols (yo.wordmark, yo.back, yo.letter) are custom SF Symbols in Resources/Symbols.xcassets
 // (dev/symbols/make_symbols.py), compiled into this extension by dev/actool.sh.
 import AppIntents
 import Foundation
@@ -24,7 +24,7 @@ struct YoControls: WidgetBundle {
 }
 
 struct SendYoConfiguration: ControlConfigurationIntent {
-  static let title: LocalizedStringResource = "Send Yo"
+  static let title: LocalizedStringResource = "Send Yao"
   static let isDiscoverable = false
 
   @Parameter(title: "Friend")
@@ -37,15 +37,15 @@ struct SendYoConfiguration: ControlConfigurationIntent {
 
 struct SendYoControl: ControlWidget {
   var body: some ControlWidgetConfiguration {
-    AppIntentControlConfiguration(kind: "app.justyo.ios.controls.send", provider: Provider()) { friend in
-      // Without a friend (its configuration skipped) the intent opens Yo, where a tap on a name sends the Yo.
+    AppIntentControlConfiguration(kind: "io.github.neho2708glitch.yao.ios.controls.send", provider: Provider()) { friend in
+      // Without a friend (its configuration skipped) the intent opens Yao, where a tap on a name sends the Yao.
       ControlWidgetButton(action: friend.map(SendYoNowIntent.init(friend:)) ?? SendYoNowIntent()) {
-        Label(friend.map { "Yo \($0.title)" } ?? "Send Yo", image: "yo.wordmark")
-          .controlWidgetActionHint(friend.map { "Yo \($0.title)" } ?? "Open Yo")
+        Label(friend.map { "Yao \($0.title)" } ?? "Send Yao", image: "yo.wordmark")
+          .controlWidgetActionHint(friend.map { "Yao \($0.title)" } ?? "Open Yao")
       }
     }
-    .displayName("Send Yo")
-    .description("Sends one Yo to a friend or group.")
+    .displayName("Send Yao")
+    .description("Sends one Yao to a friend or group.")
     .promptsForUserConfiguration()
   }
 
@@ -55,8 +55,8 @@ struct SendYoControl: ControlWidget {
   }
 }
 
-/// Names whom it Yos ("Yo Sora", so iOS hints "Hold to Yo Sora"); "Yo Back" until someone Yo'd you. ShareBridge reloads
-/// it with the Lock Screen widgets on a new Yo.
+/// Names whom it Yaos ("Yao Sora", so iOS hints "Hold to Yao Sora"); "Yao Back" until someone Yao'd you. ShareBridge reloads
+/// it with the Lock Screen widgets on a new Yao.
 struct YoBackControl: ControlWidget {
   static let kind = ShareBridge.yoBackControlKind
 
@@ -64,14 +64,14 @@ struct YoBackControl: ControlWidget {
     StaticControlConfiguration(kind: Self.kind, provider: Provider()) { name in
       ControlWidgetButton(action: YoBackNowIntent()) {
         if let name {
-          Label("Yo \(name)", image: "yo.back")
+          Label("Yao \(name)", image: "yo.back")
         } else {
-          Label("Yo Back", image: "yo.back")
+          Label("Yao Back", image: "yo.back")
         }
       }
     }
-    .displayName("Yo Back")
-    .description("Sends a Yo back to whoever sent you the last one.")
+    .displayName("Yao Back")
+    .description("Sends a Yao back to whoever sent you the last one.")
   }
 
   struct Provider: ControlValueProvider {
@@ -82,24 +82,24 @@ struct YoBackControl: ControlWidget {
 
 struct YoCameraControl: ControlWidget {
   var body: some ControlWidgetConfiguration {
-    StaticControlConfiguration(kind: "app.justyo.ios.controls.camera") {
+    StaticControlConfiguration(kind: "io.github.neho2708glitch.yao.ios.controls.camera") {
       ControlWidgetButton(action: YoCameraIntent()) {
-        Label("Yo Camera", systemImage: "camera.fill")
+        Label("Yao Camera", systemImage: "camera.fill")
       }
     }
-    .displayName("Yo Camera")
-    .description("Opens Yo in the camera.")
+    .displayName("Yao Camera")
+    .description("Opens Yao in the camera.")
   }
 }
 
 struct OpenYoControl: ControlWidget {
   var body: some ControlWidgetConfiguration {
-    StaticControlConfiguration(kind: "app.justyo.ios.controls.open") {
+    StaticControlConfiguration(kind: "io.github.neho2708glitch.yao.ios.controls.open") {
       ControlWidgetButton(action: OpenYoIntent()) {
-        Label("Open Yo", image: "yo.letter")
+        Label("Open Yao", image: "yo.letter")
       }
     }
-    .displayName("Open Yo")
-    .description("Opens Yo.")
+    .displayName("Open Yao")
+    .description("Opens Yao.")
   }
 }

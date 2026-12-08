@@ -136,7 +136,7 @@ fn failure_line(command: &[&str], answer: &Value) -> String {
         "the phone's clock is off" => "clock".into(),
         "no such account" => "no-account".into(),
         "the group is empty" => "empty-group".into(),
-        "the contact must update Yo" => "outdated".into(),
+        "the contact must update Yao" => "outdated".into(),
         "identity not confirmed" => "unconfirmed".into(),
         "the account has the most devices" => "device-limit".into(),
         "this device was replaced" => "replaced".into(),

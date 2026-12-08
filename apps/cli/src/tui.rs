@@ -1,5 +1,5 @@
 //! `yo tui` (and `yo --tui`, bare `yo` on a terminal): the app in a small window. The friend list as the app's
-//! coloured Yo bars, framed like hey's TUI: a titled rule, a footer rule with the key legend, `?` for help.
+//! coloured Yao bars, framed like hey's TUI: a titled rule, a footer rule with the key legend, `?` for help.
 //! Events come from a `yo listen` it starts (or one already running, then the list is refreshed now and then);
 //! every action is a command run in that listener over the directory's control socket, the path bots take.
 //!
@@ -173,7 +173,7 @@ enum Hit {
     Toggle,
 }
 
-const FEEDBACK: &str = "https://github.com/YoAgain/yo/issues";
+const FEEDBACK: &str = "https://github.com/neho2708-glitch/yao/issues";
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 enum SettingsRow {
@@ -271,7 +271,7 @@ struct App {
     pending: Vec<Value>,
     token: u64,
     learned: bool,
-    /// A friend just added: the Yo the add sends, once the list has the bar.
+    /// A friend just added: the Yao the add sends, once the list has the bar.
     greet: Option<String>,
     refreshing: bool,
     refresh_again: bool,
@@ -308,7 +308,7 @@ struct App {
     help_max: std::cell::Cell<usize>,
     /// The settings row a sub-screen was opened from: back on it after.
     settings_at: usize,
-    /// Bars whose "Sent" is a photo's or a video's, not a Yo's.
+    /// Bars whose "Sent" is a photo's or a video's, not a Yao's.
     photos: HashMap<String, Kind>,
     /// The Status card's PING line, once the probe answered.
     ping: Option<Vec<String>>,
@@ -762,7 +762,7 @@ impl App {
                         self.status = format!("Added {}", v["username"].as_str().unwrap_or("").to_uppercase());
                         self.input.clear();
                         self.screen = Screen::Main;
-                        // As the app: adding someone sends them a Yo (the bar says "Sent Yo", then rises).
+                        // As the app: adding someone sends them a Yao (the bar says "Sent Yao", then rises).
                         self.greet = v["user"].as_str().map(str::to_owned);
                         self.job(Job::Refresh);
                     }
@@ -1009,7 +1009,7 @@ impl App {
         }
     }
 
-    /// What a bar's "Sent" is of: a Yo, or a photo or video (the bar then says "Sent 📷!").
+    /// What a bar's "Sent" is of: a Yao, or a photo or video (the bar then says "Sent 📷!").
     fn media_sent(&mut self, id: &str, kind: Kind) {
         if kind == Kind::Yo {
             self.photos.remove(id);
@@ -1661,7 +1661,7 @@ impl App {
                 self.input = signin::compact_link(&self.input);
                 match yo_core::link::offer(&self.input) {
                     Ok(_) => self.screen = Screen::LinkConfirm,
-                    Err(_) => self.status = "Not a Yo link".into(),
+                    Err(_) => self.status = "Not a Yao link".into(),
                 }
             }
             _ => {}
@@ -1737,7 +1737,7 @@ impl App {
             buf.set_line(area.x + 2, foot_y + 1 + i as u16, &line, area.width.saturating_sub(4));
         }
         match self.screen {
-            Screen::Loading => self.card(f, body, "Yo", vec![Line::from("Opening…").style(self.dim())]),
+            Screen::Loading => self.card(f, body, "Yao", vec![Line::from("Opening…").style(self.dim())]),
             Screen::Main | Screen::Add => self.draw_bars(f, body),
             Screen::Signout => {
                 let lines = wrap_card(crate::account::SIGNOUT_PROMPT, body.width);
@@ -1857,7 +1857,7 @@ impl App {
         }
     }
 
-    /// "──── Yo ──── NAME ──": the title centred in the rule, the account at its right end.
+    /// "──── Yao ──── NAME ──": the title centred in the rule, the account at its right end.
     fn title(&self, buf: &mut Buffer, area: Rect) {
         let w = area.width as usize;
         let me = if self.signed() {
@@ -1872,7 +1872,7 @@ impl App {
             None => me,
         };
         let mid = w.saturating_sub(4) / 2;
-        let mut spans = vec![Span::styled("─".repeat(mid), self.dim()), Span::styled(" Yo ", self.accent())];
+        let mut spans = vec![Span::styled("─".repeat(mid), self.dim()), Span::styled(" Yao ", self.accent())];
         let used = mid + 4;
         let right = if me.is_empty() { 0 } else { me.chars().count() + 2 };
         let fill = if right == 0 { w.saturating_sub(used) } else { w.saturating_sub(used + right + 2) };
@@ -1915,7 +1915,7 @@ impl App {
             ],
             Screen::Main => vec![
                 ("↑↓", "navigate"),
-                ("enter", "Yo"),
+                ("enter", "Yao"),
                 ("p", "photo"),
                 ("i", "info"),
                 ("m", "menu"),
@@ -2036,7 +2036,7 @@ impl App {
         if body.height < 12 {
             lines.retain(|line| line.width() > 0);
         }
-        self.card(f, body, "Welcome to Yo", lines)
+        self.card(f, body, "Welcome to Yao", lines)
     }
 
     /// Sign up: the name, a one-line hint, the person toggle; the bot warning only while it is off.
@@ -2133,7 +2133,7 @@ impl App {
                 let no = Rect::new(area.x, y, area.width / parts, 1);
                 let mid = Rect::new(no.right(), y, if block { area.width / parts } else { 0 }, 1);
                 let yes = Rect::new(mid.right(), y, area.width - no.width - mid.width, 1);
-                let mut choices = vec![(no, ALIZARIN, "No  x", "decline"), (yes, color, "Yo  enter", "accept")];
+                let mut choices = vec![(no, ALIZARIN, "No  x", "decline"), (yes, color, "Yao  enter", "accept")];
                 if block {
                     choices.insert(1, (mid, 0x5c5c5c, "Block  b", "block"));
                 }
@@ -2218,7 +2218,7 @@ impl App {
         let title = settings::SECTIONS.iter().flat_map(|s| s.items).find(|i| i.id == id).map_or("", |i| i.title);
         let lines = match id {
             "profile" => {
-                let url = format!("https://justyo.co/{}", upper(&self.me["username"]));
+                let url = format!("https://yao.example/{}", upper(&self.me["username"]));
                 let qr = signin::qr(&url);
                 let mut lines = wrap_card(&url, area.width);
                 if qr.lines().count() + lines.len() + 2 <= usize::from(area.height)
@@ -2412,7 +2412,7 @@ impl App {
         };
         match item.id {
             "profile" if self.show_code => {
-                let url = format!("https://justyo.co/{}", upper(&self.me["username"]));
+                let url = format!("https://yao.example/{}", upper(&self.me["username"]));
                 let qr = signin::qr(&url);
                 let mut lines = vec![pad("")];
                 if qr.lines().all(|l| Span::raw(l).width() <= inner) {
@@ -2456,7 +2456,7 @@ impl App {
         } else {
             vec![
                 head("Friends"),
-                key("enter", "send a Yo (or click a bar)"),
+                key("enter", "send a Yao (or click a bar)"),
                 key("p / i / m", "photo / info / menu"),
                 key("a +", "add a friend or group"),
                 key("↑↓ j k", "move"),
@@ -2599,7 +2599,7 @@ fn render_card(f: &mut Frame, area: Rect, title: &str, mut lines: Vec<Line>, bor
 
 enum BarText {
     Center(String),
-    /// The marks and Yo count left, never cut; the name right, cut first.
+    /// The marks and Yao count left, never cut; the name right, cut first.
     Split(String, String),
 }
 
@@ -2607,7 +2607,7 @@ fn upper(value: &Value) -> String {
     value.as_str().unwrap_or("").to_uppercase()
 }
 
-/// A bar's line as the core gives it: the name or a send's words, else the Yos ("2× Yo from" first, never cut; the
+/// A bar's line as the core gives it: the name or a send's words, else the Yaos ("2× Yao from" first, never cut; the
 /// name last, cut first), a photo's or video's sign after them.
 fn row_text(row: &Row, room: usize, media: Option<Kind>) -> BarText {
     use yo_ui::list::Line;
@@ -2927,7 +2927,7 @@ mod tests {
             list.apply(1, Input::Received { id: "p".into(), kind: Kind::Yo, token: token.into(), sender: None });
         }
         assert!(matches!(row_text(&list.snapshot().rows[0], 40, None),
-            BarText::Split(lead, name) if lead == "2× Yo from" && name == "/PING"));
+            BarText::Split(lead, name) if lead == "2× Yao from" && name == "/PING"));
     }
 
     #[test]
@@ -2954,7 +2954,7 @@ mod tests {
         }
         assert!(screen(&app, 60, 20).join("").contains("back, quit"));
         app.help = false;
-        // A copy from a linked device: "Sent Yo!"; a photo: "Sent 📷!".
+        // A copy from a linked device: "Sent Yao!"; a photo: "Sent 📷!".
         app.me = json!({"user": "me"});
         app.refresh(json!([{"target":"f1","kind":"friend","name":"bravo"},{"target":"f2","kind":"friend","name":"carol","blocked":true}]));
         app.event(json!({"type":"sent","user":"f1","content":"yo"}));

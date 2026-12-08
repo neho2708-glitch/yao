@@ -389,10 +389,10 @@ class MediaQueue(
     }
     suspend fun stageCard(context: Context, target: String, text: String,users: List<String>,groups: List<String>): String {
         val bitmap=androidx.core.graphics.createBitmap(1080,1080)
-        val canvas=Canvas(bitmap); canvas.drawColor(Color.rgb(155,89,182))
+        val canvas=Canvas(bitmap); canvas.drawColor(Color.rgb(11,122,133))
         val typeface=androidx.core.content.res.ResourcesCompat.getFont(context,R.font.montserrat_bold) ?: Typeface.DEFAULT_BOLD
         val heading=Paint(Paint.ANTI_ALIAS_FLAG).apply { color=Color.WHITE;textAlign=Paint.Align.CENTER;textSize=96f;this.typeface=typeface }
-        canvas.drawText("Yo",540f,70f-heading.fontMetrics.ascent,heading)
+        canvas.drawText("Yao",540f,70f-heading.fontMetrics.ascent,heading)
         val sentence=android.text.SpannableString(text)
         fun mark(value: String,span: ()->Any) {
             if(value.isEmpty()) return

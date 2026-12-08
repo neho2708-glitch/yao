@@ -33,7 +33,7 @@ fn the_app_is_kept_per_device() {
     assert_eq!(hub.hub.builds().unwrap(), [("android/12".into(), 1), ("ios/202611140619".into(), 1)]);
 }
 
-/// Yo's clients name the app (`yo/PLATFORM/BUILD VERSION`, YoIP 4.1); the form of before apps still names `yo`. Both
+/// Yao's clients name the app (`yo/PLATFORM/BUILD VERSION`, YoIP 4.1); the form of before apps still names `yo`. Both
 /// are kept per device alike, the version's build metadata (the install source) too, and a development build's minute
 /// after a 0 is a build the minimum compares by its minute.
 #[test]

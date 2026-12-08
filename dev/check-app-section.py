@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Checks yo.oy-app.toml, Yo's [apps.yo] for Oy's oy.toml: python3 -I dev/check-app-section.py [FILE]
+"""Checks yo.oy-app.toml, Yao's [apps.yo] for Oy's oy.toml: python3 -I dev/check-app-section.py [FILE]
 
-It parses, has only keys Oy's AppSection knows (Oy's config refuses others) and has what Yo's apps rely on.
+It parses, has only keys Oy's AppSection knows (Oy's config refuses others) and has what Yao's apps rely on.
 Standard library only.
 """
 
@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # Oy's server/src/config.rs, AppSection and its tables (limits: any of its rates, not listed). The vault's rollout keys
 # (vault_offer, vault_min_build, vault_enforce; OyIP 2.6) come with Oy's vault rollout: set them only with a pin of it.
 # vault_reset (`oy vault reset` may delete the app's vaults, OyIP 2.6 "Made again") is for a test network's config
-# only: known here, never true in the section Yo ships.
+# only: known here, never true in the section Yao ships.
 KNOWN = {
     "": {"disabled", "server_certificate", "zk_params", "min_build", "link", "vault", "vault_offer", "vault_min_build",
          "vault_enforce", "vault_reset", "names", "limits", "totals", "retention", "push", "attestation"},
@@ -27,9 +27,9 @@ KNOWN = {
 }
 # What the released apps expect.
 WANTED = {
-    "push": {"apns_topic": "app.justyo.ios", "alert": "You may have received a Yo", "sound": "yo.caf",
+    "push": {"apns_topic": "io.github.neho2708glitch.yao.ios", "alert": "You may have received a Yao", "sound": "yo.caf",
              "category": "yo", "data_key": "yo"},
-    "attestation": {"play_package": "app.justyo.android"},
+    "attestation": {"play_package": "io.github.neho2708glitch.yao"},
     "limits": {"group_size": 20},
 }
 
@@ -52,7 +52,7 @@ def main():
     for key in ("link", "vault", "vault_offer", "vault_enforce", "vault_reset"):
         if key in app and not isinstance(app[key], bool):
             errors.append(f"{key} must be true or false")
-    # PLATFORM/BUILD each, as Oy reads YO_MIN_APP (Yo's platforms: ios, android, cli; YoIP 4.1).
+    # PLATFORM/BUILD each, as Oy reads YO_MIN_APP (Yao's platforms: ios, android, cli; YoIP 4.1).
     for key in ("min_build", "vault_min_build"):
         for item in app.get(key, []):
             platform, _, build = str(item).partition("/")
@@ -60,7 +60,7 @@ def main():
                     or not (build.isascii() and build.isdigit() and int(build) < 2**64):
                 errors.append(f"{key}: {item!r} is not PLATFORM/BUILD")
     if app.get("vault_reset") is True:
-        errors.append("vault_reset is a test network's setting, never in the section Yo ships")
+        errors.append("vault_reset is a test network's setting, never in the section Yao ships")
     push = app.get("push", {})
     if push.get("enabled") is not True:
         errors.append("push.enabled must be true")

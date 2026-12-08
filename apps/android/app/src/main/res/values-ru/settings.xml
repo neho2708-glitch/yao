@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Settings in Russian (#39): every string of values/settings.xml (dev/check-settings-l10n.py). -->
 <resources>
-    <string name="about_and_licenses">О Yo и лицензии</string>
-    <string name="about_operated_by">Operated by Christopher Eller</string>
+    <string name="about_and_licenses">О Yao и лицензии</string>
+    <string name="about_operated_by">Source: github.com/neho2708-glitch/yao</string>
     <string name="about_version">Версия</string>
     <string name="about_website">Сайт</string>
-    <string name="about_yo_by">Yo by Or Arbel</string>
+    <string name="about_yo_by">Yao. Based on Yao by YoAgain (MIT)</string>
     <string name="account_backup">Резервная копия</string>
-    <string name="allow_yo_requests">Разрешить запросы Yo</string>
+    <string name="allow_yo_requests">Разрешить запросы Yao</string>
     <string name="backup_failed">Ошибка</string>
     <string name="backup_just_now">Только что</string>
     <string name="backup_pending">Ожидает</string>
@@ -15,7 +15,7 @@
     <string name="backup_yesterday">Вчера</string>
     <string name="block_contact">Заблокировать контакт</string>
     <string name="block_contact_more">Заблокировать контакт…</string>
-    <string name="block_their_yos">Вы не будете получать Yo от контакта.</string>
+    <string name="block_their_yos">Вы не будете получать Yao от контакта.</string>
     <string name="blocked_contacts">Заблокированные контакты</string>
     <string name="clear_verification">Снять проверку</string>
     <string name="compare_code">Сверить код</string>
@@ -41,21 +41,21 @@
     <string name="md_active_yesterday">активен вчера</string>
     <string name="md_add">Добавить</string>
     <string name="md_add_device">Добавить устройство</string>
-    <string name="md_add_message">Вы и %1$s сможете отправлять друг другу Yo.</string>
+    <string name="md_add_message">Вы и %1$s сможете отправлять друг другу Yao.</string>
     <string name="md_add_title">Добавить %1$s?</string>
     <string name="md_already_used">Код уже использован. Создайте новый на новом устройстве.</string>
-    <string name="md_confirm_message">Это устройство получит доступ к аккаунту: имени, друзьям и Yo. Продолжайте, только если код на устройстве перед вами.</string>
+    <string name="md_confirm_message">Это устройство получит доступ к аккаунту: имени, друзьям и Yao. Продолжайте, только если код на устройстве перед вами.</string>
     <string name="md_confirm_title">Привязать устройство?</string>
     <string name="md_devices">Устройства</string>
     <string name="md_devices_count">Устройств: %1$d из 16</string>
     <string name="md_expired_other">Срок кода истёк. Создайте новый на новом устройстве.</string>
     <string name="md_feedback">Отзыв</string>
-    <string name="md_invalid_code">Это не действующий код привязки Yo.</string>
+    <string name="md_invalid_code">Это не действующий код привязки Yao.</string>
     <string name="md_left_footer">«Для левши» меняет панели местами и переносит настройки вниз справа.</string>
     <string name="md_look">Оформление</string>
     <string name="md_my_code">Мой код</string>
     <string name="md_paste_code">Вставить код</string>
-    <string name="md_remove_message">Устройство выйдет из аккаунта и не сможет отправлять и получать Yo, пока его снова не привяжут.</string>
+    <string name="md_remove_message">Устройство выйдет из аккаунта и не сможет отправлять и получать Yao, пока его снова не привяжут.</string>
     <string name="md_remove_title">Удалить %1$s?</string>
     <string name="md_scan">Сканировать</string>
     <string name="md_scan_again">Сканировать снова</string>
@@ -91,8 +91,8 @@
     <string name="problem_needs_screen_lock">Нужна блокировка</string>
     <string name="recovery_copied">Скопировано</string>
     <string name="recovery_copy">Копировать</string>
-    <string name="recovery_help_backup">Контакты, группы и настройки хранятся на сервере Yo, зашифрованные на основе ключа аккаунта, чтобы новый телефон их нашёл. В копию не входят Yo, фото и видео.</string>
-    <string name="recovery_help_footer">Резервная копия аккаунта зашифрована сквозным шифрованием. Сервер Yo хранит её, но не может прочитать.</string>
+    <string name="recovery_help_backup">Контакты, группы и настройки хранятся на сервере Yao, зашифрованные на основе ключа аккаунта, чтобы новый телефон их нашёл. В копию не входят Yao, фото и видео.</string>
+    <string name="recovery_help_footer">Резервная копия аккаунта зашифрована сквозным шифрованием. Сервер Yao хранит её, но не может прочитать.</string>
     <string name="recovery_help_intro">Аккаунт защищён ключом, который есть только у ваших устройств.</string>
     <string name="recovery_help_key">По желанию храните резервный ключ. Введите его на любом телефоне, чтобы вернуть аккаунт.</string>
     <string name="recovery_help_passkey">По желанию сохраните ключ аккаунта с ключом доступа. На новом телефоне его откроет блокировка экрана или менеджер паролей.</string>
@@ -102,10 +102,10 @@
     <string name="services_connected_since">Подключён с %1$s</string>
     <string name="services_connecting">Подключение…</string>
     <string name="services_disconnect">Отключить</string>
-    <string name="services_disconnect_message">%1$s больше не сможет отправлять вам Yo и забудет ваш аккаунт. Подключить снова можно позже.</string>
+    <string name="services_disconnect_message">%1$s больше не сможет отправлять вам Yao и забудет ваш аккаунт. Подключить снова можно позже.</string>
     <string name="services_disconnect_title">Отключить %1$s?</string>
     <string name="services_disconnecting">Отключение…</string>
-    <string name="services_footer">Подключённый сервис может отправлять вам Yo и видит Yo, которые вы ему шлёте.</string>
+    <string name="services_footer">Подключённый сервис может отправлять вам Yao и видит Yao, которые вы ему шлёте.</string>
     <string name="services_footer_none">Здесь появятся подключённые сервисы, например IFTTT.</string>
     <string name="services_none">Нет сервисов</string>
     <string name="services_title">Сервисы</string>
@@ -122,7 +122,7 @@
     <string name="settings_hide_key">Скрыть</string>
     <string name="settings_language">Язык</string>
     <string name="settings_language_auto">Авто</string>
-    <string name="settings_leaving_yo">Уходите из Yo насовсем?</string>
+    <string name="settings_leaving_yo">Уходите из Yao насовсем?</string>
     <string name="settings_link">Привязать</string>
     <string name="settings_md_android">Android</string>
     <string name="settings_md_apple_watch">Apple Watch</string>
@@ -165,15 +165,15 @@
     <string name="status_push_via">Push через</string>
     <string name="status_ready">Готово</string>
     <string name="status_server">Сервер</string>
-    <string name="status_total_yos">Всего Yo</string>
+    <string name="status_total_yos">Всего Yao</string>
     <string name="status_usage">Использование</string>
-    <string name="status_yos">Yo</string>
+    <string name="status_yos">Yao</string>
     <string name="support_empty_title">Чем помочь?</string>
-    <string name="support_message">Написать команде Yo</string>
+    <string name="support_message">Написать команде Yao</string>
     <string name="support_offline">Не удалось обновить переписку. Ваши сообщения сохранены здесь.</string>
     <string name="support_privacy">Без сквозного шифрования</string>
     <string name="technical_details">Технические детали</string>
-    <string name="top_friend">Лидер по Yo</string>
+    <string name="top_friend">Лидер по Yao</string>
     <string name="turn_off_passkey_message">Удалите ключ доступа и в менеджере паролей.</string>
     <string name="turn_off_recovery_key">Выключить ключ?</string>
     <string name="turn_off_recovery_key_google">Сохранённый резервный ключ перестанет работать. Останется только копия в Google. Потеряв к ней доступ, вы можете потерять аккаунт.</string>
@@ -181,11 +181,11 @@
     <string name="type_to_confirm">Введите %1$s для подтверждения.</string>
     <string name="ui_account">Аккаунт</string>
     <string name="ui_account_key">Ключ аккаунта</string>
-    <string name="ui_anonymous_crash_reports_include_android_version_os_exit_reason_an">Анонимные отчёты о сбоях и ошибках: детали кода, сборка, версия Android и модель. Без аккаунта, имён, Yo и фото. Пока выключено, они остаются на этом телефоне.</string>
+    <string name="ui_anonymous_crash_reports_include_android_version_os_exit_reason_an">Анонимные отчёты о сбоях и ошибках: детали кода, сборка, версия Android и модель. Без аккаунта, имён, Yao и фото. Пока выключено, они остаются на этом телефоне.</string>
     <string name="ui_anyone_with_this_key_can_sign_in_as_you_keep_it_safe_and_don">Любой, у кого есть этот ключ, может войти от вашего имени. Храните его надёжно и никому не передавайте.</string>
     <string name="ui_back">Назад</string>
     <string name="ui_blocked">Заблокированные</string>
-    <string name="ui_blocked_friends_can_t_send_you_yos_tap_unblock_to_unblock">Заблокированные друзья не могут отправлять вам Yo. Нажмите «Разблокировать», чтобы снять блокировку.</string>
+    <string name="ui_blocked_friends_can_t_send_you_yos_tap_unblock_to_unblock">Заблокированные друзья не могут отправлять вам Yao. Нажмите «Разблокировать», чтобы снять блокировку.</string>
     <string name="ui_changed_confirm_before_sending">Изменён — подтвердите перед отправкой</string>
     <string name="ui_checking">Проверка…</string>
     <string name="ui_confirm_it_s_you">Подтвердите, что это вы</string>
@@ -197,7 +197,7 @@
     <string name="ui_deleted">Удалён</string>
     <string name="ui_direct">Напрямую</string>
     <string name="ui_encryption">Шифрование</string>
-    <string name="ui_every_yo_photo_and_video_is_end_to_end_encrypted_only_you_an">Каждый Yo, фото и видео защищены сквозным шифрованием. Открыть их можете только вы и ваши друзья.</string>
+    <string name="ui_every_yo_photo_and_video_is_end_to_end_encrypted_only_you_an">Каждый Yao, фото и видео защищены сквозным шифрованием. Открыть их можете только вы и ваши друзья.</string>
     <string name="ui_friends">Друзья</string>
     <string name="ui_hub">Хаб</string>
     <string name="ui_hub_connected">Хаб подключён</string>
@@ -211,7 +211,7 @@
     <string name="ui_no_chat_yet">Чата пока нет</string>
     <string name="ui_no_reply">Нет ответа</string>
     <string name="ui_not_checked">Не проверено</string>
-    <string name="ui_on_yo">В Yo</string>
+    <string name="ui_on_yo">В Yao</string>
     <string name="ui_post_quantum">Постквантовые</string>
     <string name="ui_privacy_relay">Частный узел</string>
     <string name="ui_round_trip">Туда-обратно</string>
@@ -229,8 +229,8 @@
     <string name="ui_verified_contacts">Проверенные контакты</string>
     <string name="ui_waiting">Ожидание</string>
     <string name="ui_yes">Да</string>
-    <string name="ui_yo_is_mit_licensed_this_app_includes_libsignal_licensed_unde">Yo распространяется по лицензии MIT. Приложение включает libsignal по лицензии AGPL-3.0. Полный соответствующий исходный код: этот репозиторий, включая незакоммиченные изменения Android этой сборки для разработки.</string>
-    <string name="ui_yo_team">Команда Yo</string>
+    <string name="ui_yo_is_mit_licensed_this_app_includes_libsignal_licensed_unde">Yao распространяется по лицензии MIT. Приложение включает libsignal по лицензии AGPL-3.0. Полный соответствующий исходный код: этот репозиторий, включая незакоммиченные изменения Android этой сборки для разработки.</string>
+    <string name="ui_yo_team">Команда Yao</string>
     <string name="unblock_name">Разблокировать %1$s?</string>
     <plurals name="undo_seconds"><item quantity="one">Ждать %1$d с</item><item quantity="few">Ждать %1$d с</item><item quantity="many">Ждать %1$d с</item><item quantity="other">Ждать %1$d с</item></plurals>
     <string name="verified">Проверен</string>

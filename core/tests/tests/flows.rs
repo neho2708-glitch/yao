@@ -194,7 +194,7 @@ fn register_add_a_friend_and_yo_both_ways() {
     let hub = TestHub::start();
     let (a, b) = pair(&hub);
     // A adds B by the name typed: asked of the hub, kept as a friend.
-    let found = a.whois(b.name.clone()).unwrap().expect("B is on Yo");
+    let found = a.whois(b.name.clone()).unwrap().expect("B is on Yao");
     assert_eq!(found.user, b.user());
     a.set_friend(b.user(), Some("Bob".into()), Some(3)).unwrap();
     a.write_storage().unwrap();
@@ -236,7 +236,7 @@ fn unread_counts_the_yos_received_until_the_app_shows_them() {
     assert_eq!(b.unread(), 4, "counts on until shown");
     b.mark_read();
     assert_eq!(b.unread(), 0);
-    assert_eq!(a.unread(), 1, "the Yo B sent while making friends");
+    assert_eq!(a.unread(), 1, "the Yao B sent while making friends");
 }
 
 #[test]
@@ -280,7 +280,7 @@ fn a_photo_and_a_video_go_as_blobs_and_are_opened_once() {
     let video_blob = sealed_video.media.clone();
     assert!(a.fetch_media(video_blob).unwrap().is_none(), "gone after its fetch");
     assert!(b.fetch_media(wrong).unwrap().is_none());
-    // A photo whose blob is not there: its Yo still arrives, the fetch finds nothing.
+    // A photo whose blob is not there: its Yao still arrives, the fetch finds nothing.
     let missing = yo::seal_media(b"JPEG".to_vec(), 1, 1).unwrap();
     a.send_photo(b.user(), missing.media.clone()).unwrap();
     let events = b.drain();
@@ -367,7 +367,7 @@ fn hub_on_file() -> (oy_hub::config::Config, std::path::PathBuf) {
     (config, dir)
 }
 
-/// The hub dies while a Yo is on its way (it took it, the answer never came), and while the next waits; started
+/// The hub dies while a Yao is on its way (it took it, the answer never came), and while the next waits; started
 /// again on its database (another port), everything arrives once.
 #[test]
 fn a_hub_restart_in_the_middle_of_a_send_loses_and_repeats_nothing() {
@@ -379,7 +379,7 @@ fn a_hub_restart_in_the_middle_of_a_send_loses_and_repeats_nothing() {
     a.send_yo(b.user()).unwrap();
     assert_eq!(a.waiting(), 1);
     hub.stop();
-    // Down: the Yo by user id waits in the outbox, and by the contact's name (resolved locally, spec 3.1); a name
+    // Down: the Yao by user id waits in the outbox, and by the contact's name (resolved locally, spec 3.1); a name
     // no contact has needs the hub.
     a.send_yo(b.user()).unwrap();
     a.send_yo(b.name.clone()).unwrap();
@@ -451,7 +451,7 @@ fn a_crash_before_or_after_a_save_loses_nothing_and_shows_nothing_twice() {
 }
 
 /// Shown before it is saved (`sync_unsaved`, Android): nothing is acknowledged at the hub until the save. Died before
-/// any save, the Yo comes again, once; saved, the hub's copy sent again is skipped; saved and acknowledged, never again.
+/// any save, the Yao comes again, once; saved, the hub's copy sent again is skipped; saved and acknowledged, never again.
 #[test]
 fn a_yo_shown_before_its_save_comes_again_only_when_nothing_saved_it() {
     let hub = TestHub::start();
@@ -562,18 +562,18 @@ fn a_replaced_device_still_sending_is_not_heard() {
     let hub = TestHub::start();
     let (a, b) = friends(&hub);
     let to_b = oyip::net::api::deliver_path(&yo_tests::user_id(&b.user()));
-    // A Yo of the old phone held back, posted later by hand (it can still deliver).
+    // A Yao of the old phone held back, posted later by hand (it can still deliver).
     a.http.fault(&to_b, Fault::Answer(202));
     a.send_yo(b.user()).unwrap();
     let held = posted(&a.http, &b.user()).pop().unwrap();
-    // A Yo of the old phone waiting in its outbox while the account moves.
+    // A Yao of the old phone waiting in its outbox while the account moves.
     a.http.fault(&to_b, Fault::Answer(503));
     a.send_yo(b.user()).unwrap();
     assert_eq!(a.waiting(), 1);
     let a2 = Phone::register(&hub, &a.name, None, Some(a.account_secret()));
     a2.send_yo(b.user()).unwrap();
     let events = b.drain();
-    assert_eq!(yos(&events, &a.user()), 1, "the new phone's Yo");
+    assert_eq!(yos(&events, &a.user()), 1, "the new phone's Yao");
     // The old phone comes back online.
     let _ = a.deliver();
     assert!(matches!(a.sync(0), Err(YoError::Replaced)));
@@ -635,7 +635,7 @@ fn a_blocked_friend_is_not_heard_and_not_written_to() {
     assert_eq!(yos(&b.drain(), &a.user()), 0, "not heard");
     assert!(matches!(b.send_yo(a.user()), Err(YoError::Blocked)));
     assert_eq!(yos(&a.drain(), &b.user()), 0);
-    // B's old key refused, A's Yo went again as a request: not heard either.
+    // B's old key refused, A's Yao went again as a request: not heard either.
     assert_eq!(yos(&b.drain(), &a.user()), 0, "not heard as a request");
     assert!(b.contacts().iter().any(|c| c.user == a.user() && c.blocked));
     assert!(b.friends().iter().any(|f| f.user == a.user() && f.blocked), "kept in the storage");
@@ -646,8 +646,8 @@ fn a_blocked_friend_is_not_heard_and_not_written_to() {
     assert_eq!(yos(&a.drain(), &b.user()), 1);
 }
 
-/// Silent receipts (spec 3.2): B never sends anything, yet each sync of B answers A's Yos with a receipt, so A's
-/// session is acknowledged and its ratchet moves: A's Yos stop being prekey messages after B's first receipt.
+/// Silent receipts (spec 3.2): B never sends anything, yet each sync of B answers A's Yaos with a receipt, so A's
+/// session is acknowledged and its ratchet moves: A's Yaos stop being prekey messages after B's first receipt.
 #[test]
 fn silent_receipts_heal_a_one_way_stream() {
     let hub = TestHub::start();
@@ -657,7 +657,7 @@ fn silent_receipts_heal_a_one_way_stream() {
     };
     a.send_yo(b.user()).unwrap();
     a.send_yo(b.user()).unwrap();
-    assert_eq!(kinds(&a, &b), [1, 1], "two Yos, unacknowledged: prekey messages");
+    assert_eq!(kinds(&a, &b), [1, 1], "two Yaos, unacknowledged: prekey messages");
     assert_eq!(yos(&b.drain(), &a.user()), 2);
     assert!(b.contacts().iter().any(|c| c.user == a.user() && !c.accepted), "a request");
     // B says yes (spec 3.3): from now on receipts. A takes in B's receipt: nothing to show.
@@ -682,7 +682,7 @@ fn silent_receipts_heal_a_one_way_stream() {
         a.send_yo(b.user()).unwrap();
         assert_eq!(yos(&b.drain(), &a.user()), 1, "round {round}");
         a.drain();
-        // Each round's Yo, the last one sent: the profile key may go in a round's chain too.
+        // Each round's Yao, the last one sent: the profile key may go in a round's chain too.
         keys.push(ratchets(&a, &b).pop().unwrap());
     }
     assert_eq!(*kinds(&a, &b).last().unwrap(), 0, "acknowledged: plain session messages");
@@ -704,7 +704,7 @@ impl Quiet for Phone {
 }
 
 /// What an envelope shows anyone but its recipient: a bucket of random-looking bytes; nothing of who sent it, to
-/// which device, or what (a Yo and a text look alike), and nothing repeats between two of the same.
+/// which device, or what (a Yao and a text look alike), and nothing repeats between two of the same.
 #[test]
 fn sealed_bytes_reveal_nothing() {
     let hub = TestHub::start();
@@ -718,7 +718,7 @@ fn sealed_bytes_reveal_nothing() {
     let envelopes = posted(&a.http, &b.user()).split_off(before);
     assert_eq!(envelopes.len(), 3);
     let sizes: std::collections::BTreeSet<usize> = envelopes.iter().map(Vec::len).collect();
-    assert_eq!(sizes.len(), 1, "one bucket for a Yo and a photo: {sizes:?}");
+    assert_eq!(sizes.len(), 1, "one bucket for a Yao and a photo: {sizes:?}");
     let a_account = yo_tests::account_key(&a.account_secret().try_into().unwrap());
     let b_account = yo_tests::account_key(&b.account_secret().try_into().unwrap());
     let a_payload = payload(&b, &envelopes[0]);
@@ -793,8 +793,8 @@ fn old_app(config: &oy_hub::config::Config, b: &Phone) -> impl FnOnce() {
     }
 }
 
-/// A friend whose app is too old for sessions (its device has no prekeys at the hub): the Yo waits, `Outdated`, the
-/// friend shows "needs update"; once its prekeys are there, the outbox goes, each Yo once, in order.
+/// A friend whose app is too old for sessions (its device has no prekeys at the hub): the Yao waits, `Outdated`, the
+/// friend shows "needs update"; once its prekeys are there, the outbox goes, each Yao once, in order.
 #[test]
 fn a_friend_who_must_update_gets_what_waited_once_prekeys_appear() {
     let (config, dir) = hub_on_file();
@@ -804,7 +804,7 @@ fn a_friend_who_must_update_gets_what_waited_once_prekeys_appear() {
     assert!(matches!(a.send_yo(b.name.clone()), Err(YoError::Outdated)));
     assert!(matches!(a.send_yo(b.user()), Err(YoError::Outdated)));
     assert!(a.contacts().iter().any(|c| c.user == b.user() && c.outdated));
-    assert_eq!(a.waiting(), 2, "both Yos wait");
+    assert_eq!(a.waiting(), 2, "both Yaos wait");
     assert_eq!(yos(&b.drain(), &a.user()), 0);
     // Updated: its prekeys are there. Asked again at most hourly.
     updated();
@@ -858,8 +858,8 @@ fn thirty_days_offline_then_everything_arrives() {
 /// The state's file shared by the app and its notification service: the sealed state with how often it was saved,
 /// and the lock between them.
 /// The notification service opens the app's state as a guest while the app has it open (in memory, between
-/// calls): it decrypts the pushed Yos and returns them for the notification; the app, at its next call, takes in
-/// the newer state (the session moved on), shows the Yos once and goes on writing in the same sessions.
+/// calls): it decrypts the pushed Yaos and returns them for the notification; the app, at its next call, takes in
+/// the newer state (the session moved on), shows the Yaos once and goes on writing in the same sessions.
 #[test]
 fn the_notification_service_decrypts_while_the_app_holds_the_state() {
     let hub = TestHub::start();
@@ -911,7 +911,7 @@ fn the_notification_service_decrypts_while_the_app_holds_the_state() {
 }
 
 /// The friend who had to update writes first once it has: its session is there, so what waited goes with the next
-/// delivery, and the friend is no longer "needs update", nor is a Yo to it `Outdated`.
+/// delivery, and the friend is no longer "needs update", nor is a Yao to it `Outdated`.
 #[test]
 fn a_friend_who_updated_and_writes_first_is_no_longer_outdated() {
     let (config, dir) = hub_on_file();
@@ -922,7 +922,7 @@ fn a_friend_who_updated_and_writes_first_is_no_longer_outdated() {
     updated();
     b.send_yo(a.user()).unwrap();
     assert_eq!(yos(&a.drain(), &b.user()), 1);
-    assert_eq!(a.waiting(), 0, "what waited went with the session B's Yo made");
+    assert_eq!(a.waiting(), 0, "what waited went with the session B's Yao made");
     assert!(a.contacts().iter().all(|c| !c.outdated), "no longer needs an update");
     a.send_yo(b.user()).unwrap();
     assert_eq!(yos(&b.drain(), &a.user()), 2);
@@ -930,7 +930,7 @@ fn a_friend_who_updated_and_writes_first_is_no_longer_outdated() {
     let _ = std::fs::remove_dir_all(dir);
 }
 
-/// A Yo the old phone sent before the account moved, taken by the hub, still in the friend's inbox when the friend
+/// A Yao the old phone sent before the account moved, taken by the hub, still in the friend's inbox when the friend
 /// writes to the account and learns of the new phone (the hub's `409`): it arrives, once. Its device is gone by then,
 /// but was not when it sent.
 #[test]
@@ -947,8 +947,8 @@ fn a_yo_the_old_phone_sent_before_the_move_arrives_after_the_friend_learned_of_i
     assert_eq!(yos(&b.drain(), &a.user()), 1);
 }
 
-/// As above, the inbox not readable just then (`503`): the roster waits with the Yo to the account, and the old
-/// phone's Yo still opens once the inbox is read.
+/// As above, the inbox not readable just then (`503`): the roster waits with the Yao to the account, and the old
+/// phone's Yao still opens once the inbox is read.
 #[test]
 fn the_roster_waits_while_the_inbox_cannot_be_read_first() {
     let hub = TestHub::start();

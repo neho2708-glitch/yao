@@ -3,7 +3,7 @@ package app.justyo.android
 import org.junit.Assert.*
 import org.junit.Test
 
-/** A Yo code in the camera's view asks once while it stays there (iOS tests/code-scan.sh). */
+/** A Yao code in the camera's view asks once while it stays there (iOS tests/code-scan.sh). */
 class CodeSightingsTest {
     @Test fun oneAskWhileInView() {
         val seen = CodeSightings()

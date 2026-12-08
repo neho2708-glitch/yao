@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Test bots on the DEV hub (https://dev.justyo.app), never the live one, for one test account (OWNER): the app's
+# Test bots on the DEV hub (https://dev.yao.example), never the live one, for one test account (OWNER): the app's
 # receive path, notifications, bursts, groups and long names can be tried from a phone.
 #
-# Echo bots answer OWNER's Yos after a fixed delay:
-#   ECHO1S   a Yo back after 1 s          ECHOBURST  3 Yos, 0.5 s apart
-#   ECHO3S   a Yo back after 3 s          ECHOPIC    a photo (yo-services: yo/yogpt/assets/001.jpg)
-#   ECHO10S  a Yo back after 10 s
-# People bots (first names, some 15-16 characters long) answer OWNER's direct Yos after 1-5 s and OWNER's Yos in
-# their groups after 0.5-8 s, sometimes 2 or 3 times. Every 3-6 minutes a random member Yos into a random group on
-# its own, and every 3-7 minutes a long-name bot Yos OWNER directly, 1-3 times in a row. Groups (see GROUP_SPECS):
+# Echo bots answer OWNER's Yaos after a fixed delay:
+#   ECHO1S   a Yao back after 1 s          ECHOBURST  3 Yaos, 0.5 s apart
+#   ECHO3S   a Yao back after 3 s          ECHOPIC    a photo (yo-services: yo/yogpt/assets/001.jpg)
+#   ECHO10S  a Yao back after 10 s
+# People bots (first names, some 15-16 characters long) answer OWNER's direct Yaos after 1-5 s and OWNER's Yaos in
+# their groups after 0.5-8 s, sometimes 2 or 3 times. Every 3-6 minutes a random member Yaos into a random group on
+# its own, and every 3-7 minutes a long-name bot Yaos OWNER directly, 1-3 times in a row. Groups (see GROUP_SPECS):
 #   #FAMILIE, #FUSSBALL (7 members), #WG, #LANGENAMEN (long names only); #BOTS has the echo bots.
 #
 #   apps/cli/dev/echo-bots.sh setup OWNER      register the bots (once) and send OWNER friend requests
@@ -16,7 +16,7 @@
 #   apps/cli/dev/echo-bots.sh start OWNER      the supervisor in the background (one `yo listen` per bot)
 #   apps/cli/dev/echo-bots.sh stop             stop it (also $DIR/stop.sh)
 #
-# Only OWNER's Yos are answered (direct or in a group), so the bots never answer each other. State, logs and a copy of
+# Only OWNER's Yaos are answered (direct or in a group), so the bots never answer each other. State, logs and a copy of
 # the binary live in $YO_DEVBOTS (default ~/.local/share/yo-devbots), never in the repository. Build first:
 # cargo build --release --locked -p yo-cli. The hub pins are read from the iOS app's Hub.swift.
 set -euo pipefail
@@ -35,7 +35,7 @@ GROUP_SPECS=(
   "#WG:SOPHIE,LENA_S"
   "#LANGENAMEN:MAXIMILIAN_MUELL,ALEXANDRAWINTERS,KONSTANTIN_BERG,CHRISTOPHERJONES"
 )
-HUB=https://dev.justyo.app
+HUB=https://dev.yao.example
 PHOTO=$REPO/../yo-services/yo/yogpt/assets/001.jpg
 
 mkdir -p -m 700 "$DIR" "$DIR/bin"
@@ -48,7 +48,7 @@ s = open(sys.argv[1]).read()
 def dev(name):
     block = s[s.index(f"static let {name}"):]
     block = block[:block.index("\n  ]")]
-    rest = block[block.index('"dev.justyo.app"') + 16:]
+    rest = block[block.index('"dev.yao.example"') + 16:]
     return re.findall(r'"([A-Za-z0-9_-]{20,})"', re.split(r'\n\s*"[a-z.]+":', rest)[0])
 print(f"export YO_HUB_KEYS={','.join(dev('keys'))}")
 print(f"export YO_TRUST_ROOTS={','.join(dev('trustRoots'))}")
@@ -172,7 +172,7 @@ supervise)
       done
     ) >>"$DIR/$bot.log" 2>&1 &
   done
-  ( # every 3-6 minutes a random member of a random people group Yos into it (sent through its listener)
+  ( # every 3-6 minutes a random member of a random people group Yaos into it (sent through its listener)
     sleep 60
     while :; do
       line=$(grep -v '^#BOTS ' "$DIR/groups" 2>/dev/null | shuf -n1) || true
@@ -184,7 +184,7 @@ supervise)
       sleep $((180 + RANDOM % 181))
     done
   ) >>"$DIR/ticker.log" 2>&1 &
-  ( # every 3-7 minutes a long-name bot Yos OWNER directly, 1-3 times in a row
+  ( # every 3-7 minutes a long-name bot Yaos OWNER directly, 1-3 times in a row
     sleep 120
     while :; do
       bot=$(printf '%s\n' "${LONG[@]}" | shuf -n1)

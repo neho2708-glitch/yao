@@ -1,9 +1,9 @@
-// CarPlay: the list, as on the phone and the watch. A tap sends Yo (YoSend, as Siri does). Its order and words are
-// the bars' own: a core list model of its own (YoList), fed the list the app publishes (ShareInbox.publish), the Yos
-// taken wherever (ShareBridge.RecentYo) and the Yos sent from outside the list (IntentSent), so it moves and says
-// "Yo from MIA" or "Sent Yo" also while the iPhone is locked and the app's list does not run. Signed out: a line to
-// open Yo on the iPhone. CarPlay as a communication app (Entitlements.plist) allows this one list template; Siri
-// still reads and sends Yos in the car (SiriMessages).
+// CarPlay: the list, as on the phone and the watch. A tap sends Yao (YoSend, as Siri does). Its order and words are
+// the bars' own: a core list model of its own (YoList), fed the list the app publishes (ShareInbox.publish), the Yaos
+// taken wherever (ShareBridge.RecentYo) and the Yaos sent from outside the list (IntentSent), so it moves and says
+// "Yao from MIA" or "Sent Yao" also while the iPhone is locked and the app's list does not run. Signed out: a line to
+// open Yao on the iPhone. CarPlay as a communication app (Entitlements.plist) allows this one list template; Siri
+// still reads and sends Yaos in the car (SiriMessages).
 import CarPlay
 import YoCore
 
@@ -16,14 +16,14 @@ final class CarPlayList {
   private var rows: [ListRow] = []
   private var active = false
   private var ticking: Task<Void, Never>?
-  /// The Yos and sends the model was told (or that were older than the list when CarPlay came).
+  /// The Yaos and sends the model was told (or that were older than the list when CarPlay came).
   private var told: Set<String> = []
   /// Sends from here the model was told at once: their notes (IntentSent) are not told again.
   private var ownSends: [(to: String, at: Date)] = []
   private var listening = false
   private let template: CPListTemplate = {
-    let template = CPListTemplate(title: "Yo", sections: [])
-    template.emptyViewTitleVariants = ["Open Yo on your iPhone"]
+    let template = CPListTemplate(title: "Yao", sections: [])
+    template.emptyViewTitleVariants = ["Open Yao on your iPhone"]
     return template
   }()
 
@@ -51,7 +51,7 @@ final class CarPlayList {
     controller = nil
   }
 
-  /// On the car's screen (not behind Maps or another app): the Yos there count as seen, as on a bar in view.
+  /// On the car's screen (not behind Maps or another app): the Yaos there count as seen, as on a bar in view.
   func activate(_ on: Bool) {
     active = on
     take(model.foreground(now: now, active: on))
@@ -68,7 +68,7 @@ final class CarPlayList {
     return list.friends.map { ListFriend(id: $0.to, name: $0.name, request: false, group: $0.to.hasPrefix("group:")) }
   }
 
-  /// Yos taken by the notification service or the app, and Yos sent from Siri, a control or the watch.
+  /// Yaos taken by the notification service or the app, and Yaos sent from Siri, a control or the watch.
   private func listen() {
     guard !listening else { return }
     listening = true
@@ -106,7 +106,7 @@ final class CarPlayList {
         told.insert(yo.id)
         let group = yo.bar.hasPrefix("group:")
         if group { take(model.senderNamed(now: now, user: yo.senderUser, name: yo.senderName)) }
-        // A photo or video as a Yo: it is seen on the iPhone, never here, so no sign stays on the bar.
+        // A photo or video as a Yao: it is seen on the iPhone, never here, so no sign stays on the bar.
         take(model.received(now: now, id: yo.bar, kind: .yo, token: yo.id, sender: group ? yo.senderUser : nil))
       case .sent(let note):
         take(model.sendFinished(now: now, id: note.to, kind: .yo))

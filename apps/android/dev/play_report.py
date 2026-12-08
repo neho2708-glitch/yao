@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reads Yo's Google Play store listing and prints a summary; changes nothing (an edit is opened, read, deleted, never
+"""Reads Yao's Google Play store listing and prints a summary; changes nothing (an edit is opened, read, deleted, never
 committed).
 
     play_report.py SERVICE_ACCOUNT_JSON
@@ -12,7 +12,7 @@ import sys
 from google.auth.transport.requests import AuthorizedSession
 from google.oauth2 import service_account
 
-PACKAGE = "app.justyo.android"
+PACKAGE = "io.github.neho2708glitch.yao"
 API = f"https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}"
 TYPES = ["icon", "featureGraphic", "phoneScreenshots", "sevenInchScreenshots", "tenInchScreenshots", "tvScreenshots",
          "wearScreenshots"]

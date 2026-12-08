@@ -47,13 +47,13 @@ final class Camera: NSObject, @unchecked Sendable {
   }
 
   private lazy var movieOutput = AVCaptureMovieFileOutput()
-  /// QR codes in view, read by the session itself (no frames of ours): the Yo codes' names go to `codes`.
+  /// QR codes in view, read by the session itself (no frames of ours): the Yao codes' names go to `codes`.
   private lazy var codeOutput = AVCaptureMetadataOutput()
   private let codeQueue = DispatchQueue(label: "yo.camera-codes", qos: .utility)
   /// Only `codeQueue` touches it.
   private var codesTo: AsyncStream<[String]>.Continuation?
 
-  /// The invite names of the Yo codes in view, each time the camera sees one (other QR codes are left out). One
+  /// The invite names of the Yao codes in view, each time the camera sees one (other QR codes are left out). One
   /// listener: a newer one takes over.
   func codes() -> AsyncStream<[String]> {
     let (stream, continuation) = AsyncStream.makeStream(of: [String].self, bufferingPolicy: .bufferingNewest(1))
@@ -117,7 +117,7 @@ final class Camera: NSObject, @unchecked Sendable {
 
   /// Never asks permission or starts capture: safe to call after the list settles.
   static var authorized: Bool { AVCaptureDevice.authorizationStatus(for: .video) == .authorized }
-  /// Turned off for Yo in Settings (not merely not asked yet).
+  /// Turned off for Yao in Settings (not merely not asked yet).
   static var refused: Bool { AVCaptureDevice.authorizationStatus(for: .video) == .denied }
 
   func prepare() async {

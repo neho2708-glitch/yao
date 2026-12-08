@@ -21,15 +21,15 @@
 //! of order), `503`, `429`; uploads cut off halfway or stalled, fetches cut off, two fetches of one blob at once;
 //! a process dying at a request with its saved state as it was then; a disk that is full for a while (saves fail);
 //! a phone's clock off by minutes, or by hours for a while; new phones (the old device must get `410`); accounts
-//! deleted and names taken again; blocks; a photo Yo whose blob never came; the blob quota and budget met.
+//! deleted and names taken again; blocks; a photo Yao whose blob never came; the blob quota and budget met.
 //!
-//! Groups of 2–20 under the same chaos: made, Yos and photos to them (one blob for every member's fetch), members
-//! added and removed at once by different members, members leaving. Group Yos carry nothing to name them, so they are
+//! Groups of 2–20 under the same chaos: made, Yaos and photos to them (one blob for every member's fetch), members
+//! added and removed at once by different members, members leaving. Group Yaos carry nothing to name them, so they are
 //! counted per (group, sender, receiver): shown only to members as the sender had the group, never more often than
 //! sent, never out of order from one device; and every one sent to a member no change, block, new phone or
 //! deletion concerned arrived.
 //!
-//! Messages are texts that name themselves (a Yo with a tag), photos and videos of real sizes (0.2–6 MB, videos up to
+//! Messages are texts that name themselves (a Yao with a tag), photos and videos of real sizes (0.2–6 MB, videos up to
 //! the 10 MiB blob). The ledger checks every one received: from whom, to whom, once, in order; every one that must
 //! arrive did; nothing from someone blocked. At the end: empty outboxes, a message each way between friends (no
 //! session wedged), every saved state opens, the hub's database is consistent, its memory and disk stayed bounded.
@@ -1243,7 +1243,7 @@ fn take_events(w: &World, a: &mut Acct, events: Vec<Event>, rng: &mut Rng) {
                 (user, None, Some(m))
             }
             Event::Message { .. } => {
-                w.stats.count("plain Yo received");
+                w.stats.count("plain Yao received");
                 continue;
             }
             Event::IdentityChanged { .. } => {
@@ -1495,7 +1495,7 @@ fn pick_peer(w: &World, a: &Acct, rng: &mut Rng) -> Option<Entry> {
     (j != a.idx && e.user.len() == 32).then_some(e)
 }
 
-/// Who a typed name is, as the app asks before the first Yo.
+/// Who a typed name is, as the app asks before the first Yao.
 fn whois(w: &World, a: &mut Acct, peer: &Entry) -> bool {
     let Some(client) = a.client.as_mut() else { return false };
     match client.whois_begin(&peer.name).and_then(|whois| whois.send()) {
@@ -1601,7 +1601,7 @@ fn op_photo(w: &World, a: &mut Acct, rng: &mut Rng) {
     w.stats.count(if video { "video sealed" } else { "photo sealed" });
     let pending = Pending { to, media: m, sealed, key, tag, video };
     if never {
-        // The Yo goes, its blob never: the receiver finds nothing, and goes on.
+        // The Yao goes, its blob never: the receiver finds nothing, and goes on.
         w.stats.count("photo without its blob");
         send_media(w, a, pending, rng);
         return;
@@ -1647,7 +1647,7 @@ fn send_media(w: &World, a: &mut Acct, p: Pending, rng: &mut Rng) {
     after_send(w, a, p.key, &peer.user, result, peer.alive, rng);
 }
 
-/// Uploads what waits, then sends its Yo; "later" keeps it for the next try.
+/// Uploads what waits, then sends its Yao; "later" keeps it for the next try.
 fn op_uploads(w: &World, a: &mut Acct, rng: &mut Rng) {
     let mut keep = Vec::new();
     for p in std::mem::take(&mut a.uploads) {
@@ -2678,7 +2678,7 @@ fn main() {
 
 // ---- groups ----
 
-/// What one member sent to one other in one group, and what arrived: group Yos carry no text, so they are counted.
+/// What one member sent to one other in one group, and what arrived: group Yaos carry no text, so they are counted.
 #[derive(Default, Clone, Copy)]
 struct GroupCount {
     /// Sent for sure (the send answered, the sender's view had the receiver in it).
@@ -2700,7 +2700,7 @@ struct GroupLedger {
     /// The last `sent_at` shown, per (group, sender, receiver).
     last_at: HashMap<(u32, u32, u32), u64>,
     blocked_ever: HashSet<(u32, u32)>,
-    /// Users who had a new phone: Yos of the old one may still be shown after the new one's (by members who never had
+    /// Users who had a new phone: Yaos of the old one may still be shown after the new one's (by members who never had
     /// the sender's devices), and order holds per device only.
     new_phones: HashSet<u32>,
 }
@@ -2736,10 +2736,10 @@ fn group_view(a: &Acct, id: &str) -> Option<yo_core::groups::GroupView> {
     a.client.as_ref()?.groups().into_iter().find(|g| g.id == id)
 }
 
-/// A group Yo arrived: from a member, to a member as the sender had the group, once, in order.
+/// A group Yao arrived: from a member, to a member as the sender had the group, once, in order.
 fn group_received(w: &World, a: &mut Acct, group: &str, from: &str, sent_at: u64, content: Content, rng: &mut Rng) {
     if a.blocked.contains(from) {
-        w.stats.violation(format!("{} was shown a group Yo from {from}, whom it blocks", a.user));
+        w.stats.violation(format!("{} was shown a group Yao from {from}, whom it blocks", a.user));
     }
     let photo = match &content {
         Content::Photo(m) | Content::Video { media: m, .. } => Some(m.clone()),
@@ -2754,15 +2754,15 @@ fn group_received(w: &World, a: &mut Acct, group: &str, from: &str, sent_at: u64
         let changed = groups.touched.get(&g).is_some_and(|t| t.contains(&me));
         drop(groups);
         if changed {
-            w.stats.count("group Yo to a member added meanwhile");
+            w.stats.count("group Yao to a member added meanwhile");
         } else {
-            w.stats.violation(format!("{} was shown a group Yo from {from} it was never sent", a.user));
+            w.stats.violation(format!("{} was shown a group Yao from {from} it was never sent", a.user));
         }
         return;
     };
     if c.got + 1 > c.sure + c.maybe {
         drop(groups);
-        w.stats.violation(format!("{} was shown more group Yos from {from} than were sent ({})", a.user, c.got + 1));
+        w.stats.violation(format!("{} was shown more group Yaos from {from} than were sent ({})", a.user, c.got + 1));
         return;
     }
     groups.counts.get_mut(&key).unwrap().got += 1;
@@ -2771,13 +2771,13 @@ fn group_received(w: &World, a: &mut Acct, group: &str, from: &str, sent_at: u64
     if sent_at <= *last && !per_device {
         let was = *last;
         drop(groups);
-        w.stats.violation(format!("{}: a group Yo from {from} of {sent_at} after one of {was}", a.user));
+        w.stats.violation(format!("{}: a group Yao from {from} of {sent_at} after one of {was}", a.user));
     } else {
         *last = sent_at;
         drop(groups);
     }
-    w.stats.count("group Yo received");
-    w.trace(a.uid, format!("group Yo in {group} from {from}"));
+    w.stats.count("group Yao received");
+    w.trace(a.uid, format!("group Yao in {group} from {from}"));
     if let Some(m) = photo {
         let info = w.ledger().media.get(&m.id).copied();
         group_fetch(w, a, &m, info, rng);
@@ -2946,16 +2946,16 @@ fn group_yo(w: &World, a: &mut Acct, id: &str, rng: &mut Rng) {
     let t = Instant::now();
     let result = a.client.as_mut().unwrap().send_group(id, Content::Yo);
     w.send_latency.add(t.elapsed().as_micros() as u64);
-    w.stats.count("group Yo sent");
+    w.stats.count("group Yao sent");
     let ok = result.is_ok() && !a.proc_.crashed.load(Relaxed);
-    w.trace(a.uid, format!("group Yo to {id}: {:?}", result.as_ref().map(|e| e.len())));
+    w.trace(a.uid, format!("group Yao to {id}: {:?}", result.as_ref().map(|e| e.len())));
     group_sent(w, a, id, &reserved, ok);
     match result {
         Ok(events) if ok => take_events(w, a, events, rng),
         Ok(_) => {}
         // Left meanwhile (a change taken in by the send itself).
-        Err(Error::Protocol("not in this group")) => w.stats.count("group Yo: not in it any more"),
-        Err(error) => note_error(w, a, "group Yo", &error),
+        Err(Error::Protocol("not in this group")) => w.stats.count("group Yao: not in it any more"),
+        Err(error) => note_error(w, a, "group Yao", &error),
     }
 }
 
@@ -3022,7 +3022,7 @@ fn op_group_uploads(w: &World, a: &mut Acct, rng: &mut Rng) {
     a.group_uploads.extend(keep);
 }
 
-/// Every group Yo to a member as its sender had the group arrived, unless a change, a block, a new phone or a
+/// Every group Yao to a member as its sender had the group arrived, unless a change, a block, a new phone or a
 /// deletion concerned them.
 fn check_groups(w: &World) -> serde_json::Value {
     let groups = lock(&w.groups);
@@ -3045,7 +3045,7 @@ fn check_groups(w: &World) -> serde_json::Value {
             lost += (c.sure - c.got) as u64;
             if lost <= 20 {
                 println!(
-                    "VIOLATION: group {}: {} of {} group Yos from {} to {} never arrived",
+                    "VIOLATION: group {}: {} of {} group Yaos from {} to {} never arrived",
                     groups.ids.all[g as usize - 1],
                     c.sure - c.got,
                     c.sure,
@@ -3056,7 +3056,7 @@ fn check_groups(w: &World) -> serde_json::Value {
         }
     }
     println!(
-        "groups: {} groups, {sent} group Yos to members ({got} shown), {checked} member pairs checked ({lost} \
+        "groups: {} groups, {sent} group Yaos to members ({got} shown), {checked} member pairs checked ({lost} \
          lost), {loose} with a change, block or deletion",
         groups.ids.all.len()
     );

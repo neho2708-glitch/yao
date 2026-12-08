@@ -62,5 +62,5 @@ git push origin HEAD:main
 sha=$(git rev-parse HEAD)
 prerelease=()
 [[ "$version" == *-RC* ]] && prerelease=(--prerelease)
-GH_TOKEN=$token gh release create "$tag" --repo YoAgain/yo --target "$sha" --title "$tag" --notes-file "$notes" --generate-notes "${prerelease[@]}"
+GH_TOKEN=$token gh release create "$tag" --repo neho2708-glitch/yao --target "$sha" --title "$tag" --notes-file "$notes" --generate-notes "${prerelease[@]}"
 echo "released $tag (versionCode $code) on $sha"

@@ -14,7 +14,7 @@ use yo_core::{Client, Error, Push, Response, Transport};
 /// An answer from the hub, at most: a full inbox fetch (100 envelopes of at most 65 KiB) fits.
 const MAX_RESPONSE: u64 = 16 << 20;
 
-/// A PING frame keeps each pool warm for the first Yo after a pause, without a hub request or sharing connections (spec 1.1).
+/// A PING frame keeps each pool warm for the first Yao after a pause, without a hub request or sharing connections (spec 1.1).
 const KEEPALIVE: Duration = Duration::from_secs(20);
 
 /// The build's UTC minute (YYYYMMDDHHMM, `YO_BUILD`).
@@ -45,7 +45,7 @@ pub struct Config {
     pub hub: Option<String>,
     /// The hub's public keys, pinned (spec 4.1): the current one and a spare.
     pub hub_keys: Vec<[u8; 32]>,
-    /// The hub's sender-certificate trust roots (spec 4.1): without one no sealed Yo opens.
+    /// The hub's sender-certificate trust roots (spec 4.1): without one no sealed Yao opens.
     pub trust_roots: Vec<[u8; 32]>,
     /// The hub's zkgroup public params (spec 3.4): without them no group.
     pub zk_params: Option<Vec<u8>>,
@@ -265,7 +265,7 @@ impl Transport for Line {
     }
 
     /// The connection, and one request naming nobody (the hub's key, as the apps' checks): the front answers the
-    /// first request on a connection slower, so the first Yo pays neither that nor the handshake.
+    /// first request on a connection slower, so the first Yao pays neither that nor the handshake.
     fn warm(&self) {
         let _ = self.send(false, "GET", oyip::net::hubsig::KEY_PATH, &[], &[]);
     }

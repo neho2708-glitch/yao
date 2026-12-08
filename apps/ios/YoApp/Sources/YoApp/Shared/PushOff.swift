@@ -1,8 +1,8 @@
 // Sign-out's "stop waking this phone": the signed-out device's push registration cleared at the hub, confirmed
 // (`YoClient.pushOff`). Not confirmed at once (offline, the hub away): the state is kept aside in the App Group
 // (`folder`: outside the sign-out's wipe, never opened as an account), one entry per sign-out, and asks again
-// (`pushOffParked`) at the next launch, foreground, network change and push, until the hub confirms. Else every Yo to
-// the signed-out account woke this phone with "You may have received a Yo".
+// (`pushOffParked`) at the next launch, foreground, network change and push, until the hub confirms. Else every Yao to
+// the signed-out account woke this phone with "You may have received a Yao".
 import Foundation
 import YoCore
 

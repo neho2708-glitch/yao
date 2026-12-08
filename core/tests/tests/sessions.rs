@@ -224,9 +224,9 @@ fn a_forged_payload_changes_nothing() {
     assert_eq!(texts(&b.sync(0).unwrap()), ["still here"]);
 }
 
-/// A's state goes back (its file from before its last Yo, the Yo gone out all the same): its next Yo is made with
+/// A's state goes back (its file from before its last Yao, the Yao gone out all the same): its next Yao is made with
 /// message keys B used already, which libsignal calls a duplicate. It is none (its bytes were not seen): a session out
-/// of step, healed by a decryption error like any; B shows the new Yo once, not the old one again.
+/// of step, healed by a decryption error like any; B shows the new Yao once, not the old one again.
 #[test]
 fn a_sender_whose_state_went_back_is_asked_again() {
     let hub = TestHub::start();
@@ -494,7 +494,7 @@ fn messages_parked_for_a_roster_come_in_order_none_dropped() {
     assert_eq!(receiver.dropped(), 0);
 }
 
-/// First Yos to a new friend, many at once and both ways: twenty strangers write to Bea by name while Bea writes to
+/// First Yaos to a new friend, many at once and both ways: twenty strangers write to Bea by name while Bea writes to
 /// each of them first too (sessions started from both ends at the same moment), some meeting a lost answer or a 429.
 /// No first send fails for good; every one arrives once.
 #[test]
@@ -562,7 +562,7 @@ fn first_yos_crossing_at_once_all_arrive() {
     got.sort();
     let mut want: Vec<String> = (0..20).map(|i| format!("from {i}")).collect();
     want.sort();
-    assert_eq!(got, want, "each first Yo once");
+    assert_eq!(got, want, "each first Yao once");
     for (i, (s, theirs)) in strangers.iter_mut().enumerate() {
         for _ in 0..5 {
             theirs.extend(texts(&s.sync(0).unwrap()));

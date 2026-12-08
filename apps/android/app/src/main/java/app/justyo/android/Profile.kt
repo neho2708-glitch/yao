@@ -183,7 +183,7 @@ internal fun fitCheck(text: String): (androidx.compose.ui.text.TextLayoutResult)
     Badge(Modifier.clearAndSetSemantics { contentDescription = label }) { Text("1") }
 }
 
-/** The red dot of an unread support reply (and, on the Yo button, a missing backup): iOS's system red, opaque,
+/** The red dot of an unread support reply (and, on the Yao button, a missing backup): iOS's system red, opaque,
  *  with a thin white ring so it stands apart from the coloured rows behind the button. */
 @Composable internal fun RedDot(modifier: Modifier = Modifier) {
     Box(modifier.size(12.dp).background(Color.White, CircleShape).padding(1.5.dp).background(Color(0xFFFF3B30), CircleShape))
@@ -388,11 +388,11 @@ private val HalfPages = setOf("Profile", "Account", "Blocked", "Security", "Pass
     var feedback by rememberSaveable { mutableStateOf("") }
     var sendingFeedback by remember { mutableStateOf(false) }
     var support by remember { mutableStateOf<SupportThread?>(null) }
-    // Settings opened: whether the Yo team answered since (iOS: the settings root's `refreshSupport`).
+    // Settings opened: whether the Yao team answered since (iOS: the settings root's `refreshSupport`).
     LaunchedEffect(Unit) { repo.refreshSupport() }
 
     Column(Modifier.fillMaxWidth()) {
-        // The first page: its title alone, centred (iOS "Yodentity"), no way back; the sheet's handle or back closes it.
+        // The first page: its title alone, centred (iOS "Yaodentity"), no way back; the sheet's handle or back closes it.
         // A bottom sheet's title line, not a whole app bar: the page fits at half height.
         if (page == "Profile") Box(Modifier.fillMaxWidth().height(40.dp), contentAlignment = Alignment.TopCenter) {
             Text(stringResource(R.string.settings_title), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium, maxLines = 1)
@@ -471,9 +471,9 @@ private val HalfPages = setOf("Profile", "Account", "Blocked", "Security", "Pass
                             } }, style = MaterialTheme.typography.bodyMedium)
                         }
                     }
-                    // iOS AccountSecurityPage: Yo's own backup, then the three ways back on a new phone.
+                    // iOS AccountSecurityPage: Yao's own backup, then the three ways back on a new phone.
                     shown == "Security" -> {
-                        // Yo's own end-to-end encrypted copy of the contacts, groups and settings, on its own.
+                        // Yao's own end-to-end encrypted copy of the contacts, groups and settings, on its own.
                         Section(null, null, accountBackupRow(repo))
                         // iOS AccountSecurityPage: the three ways back on a new phone, each with its switch; the (i) above
                         // explains them. A passkey here rides on a saved recovery key, so without one its switch opens the key's screen.
@@ -715,7 +715,7 @@ private val HalfPages = setOf("Profile", "Account", "Blocked", "Security", "Pass
 }
 
 // settings-l10n: off (your code is the list's Invite too: the core, English)
-/** Your code (iOS YourCodePage), as justyo.co/NAME: the name as a coloured row, "wants to Yo", the QR code on a white
+/** Your code (iOS YourCodePage), as yao.example/NAME: the name as a coloured row, "wants to Yao", the QR code on a white
  * card (a tap shares it), and Link and Share as wide as the code under it. All on one screen, a small phone's too.
  * From the list's Invite with the chooser on top. */
 @Composable internal fun YourCodeSheet(name: String, shareOnOpen: Boolean = false, onClose: () -> Unit) {
@@ -802,24 +802,24 @@ private val HalfPages = setOf("Profile", "Account", "Blocked", "Security", "Pass
     }
 }
 
-/** The code as drawn: its modules and whether its centre is cleared for "Yo" (taken back where it would not read). */
+/** The code as drawn: its modules and whether its centre is cleared for "Yao" (taken back where it would not read). */
 private class InviteCode(val matrix: com.google.zxing.qrcode.encoder.ByteMatrix, val cleared: Boolean)
 
-/** The row's colour: justyo.co's palette (the bars' without wisteria), picked by the name's bytes. */
+/** The row's colour: yao.example's palette (the bars' without wisteria), picked by the name's bytes. */
 private fun inviteColor(name: String) = RowColors[name.toByteArray(Charsets.UTF_8).sumOf { it.toInt() and 0xFF } % 7]
 
-/** The name as large as its row allows (in dp), measured once in Montserrat at 100 (as justyo.co/NAME does). */
+/** The name as large as its row allows (in dp), measured once in Montserrat at 100 (as yao.example/NAME does). */
 private fun inviteNameSize(typeface: android.graphics.Typeface?, name: String, width: Float, max: Float): Float {
     val measured = Paint().apply { this.typeface = typeface; textSize = 100f }.measureText(name)
     return if (measured <= 0f) max else kotlin.math.floor(width * 100f / measured).coerceIn(14f, max.coerceAtLeast(14f))
 }
 /** The link as it is typed, under the code. */
-private fun inviteAddress(name: String) = "justyo.co/$name"
+private fun inviteAddress(name: String) = "yao.example/$name"
 private fun inviteWantsSize(nameSize: Float) = kotlin.math.round(nameSize * 0.34f).coerceIn(20f, 28f)
 /** The white around the code: 18 for a 260 code. */
 private fun invitePadding(side: Float) = kotlin.math.round(side * 18f / 260f)
 
-/** justyo.co/NAME's code, for the page and the picture alike: square amethyst modules and finder eyes, "Yo" in the
+/** yao.example/NAME's code, for the page and the picture alike: square amethyst modules and finder eyes, "Yao" in the
  * cleared centre (error correction H carries it), in a square of [side] at [left], [top]. */
 private fun drawInviteQr(canvas: Canvas, code: InviteCode, left: Float, top: Float, side: Float, typeface: android.graphics.Typeface?) {
     val matrix = code.matrix
@@ -846,11 +846,11 @@ private fun drawInviteQr(canvas: Canvas, code: InviteCode, left: Float, top: Flo
         paint.typeface = typeface
         paint.textSize = m * 6.4f
         paint.textAlign = Paint.Align.CENTER
-        canvas.drawText("Yo", left + side / 2, top + side / 2 - (paint.ascent() + paint.descent()) / 2, paint)
+        canvas.drawText("Yao", left + side / 2, top + side / 2 - (paint.ascent() + paint.descent()) / 2, paint)
     }
 }
 
-/** The code for NAME's link, read back from the picture: should "Yo" in the centre keep it from reading, it goes without. */
+/** The code for NAME's link, read back from the picture: should "Yao" in the centre keep it from reading, it goes without. */
 private fun inviteCode(context: Context, name: String): InviteCode {
     val link = inviteLink(name)
     val matrix = com.google.zxing.qrcode.encoder.Encoder.encode(link, ErrorCorrectionLevel.H).matrix
@@ -869,7 +869,7 @@ private fun readQr(bitmap: Bitmap): String? {
         .firstNotNullOfOrNull { runCatching { MultiFormatReader().decode(BinaryBitmap(it), hints).text }.getOrNull() }
 }
 
-/** The card as a picture and "Yo me on Yo: LINK" (iOS InviteShare): the same for Share and a tap on the code. */
+/** The card as a picture and "Yao me on Yao: LINK" (iOS InviteShare): the same for Share and a tap on the code. */
 private suspend fun shareInviteCard(context: Context, name: String) {
     val uri = withContext(Dispatchers.IO) {
         val dir = File(context.cacheDir, "exports").apply { mkdirs() }
@@ -960,7 +960,7 @@ private fun inviteCard(context: Context, name: String, code: InviteCode): Bitmap
 }
 
 
-/** Account Backup (iOS AccountSyncRow): when Yo's server last held it, a check once it does; a tap backs up now. */
+/** Account Backup (iOS AccountSyncRow): when Yao's server last held it, a check once it does; a tap backs up now. */
 @Composable private fun accountBackupRow(repo: Repository): Setting {
     val res = LocalResources.current
     val view = androidx.compose.ui.platform.LocalView.current
@@ -1131,7 +1131,7 @@ private val AppIcons = listOf<Pair<String?, Int>>(null to R.string.icon_default,
     }
 }
 
-/** An icon as the launcher shows it: the Yo wordmark or its negative on Amethyst; Full Color, OG 2014 and 2015 are
+/** An icon as the launcher shows it: the Yao wordmark or its negative on Amethyst; Full Color, OG 2014 and 2015 are
  *  plain squares of their purple, as iOS's pictures are. */
 @Composable private fun AppIconPreview(name: String?, size: Int, radius: Int) {
     val modifier = Modifier.size(size.dp).clip(RoundedCornerShape(radius.dp))
@@ -1144,7 +1144,7 @@ private val AppIcons = listOf<Pair<String?, Int>>(null to R.string.icon_default,
     }
 }
 
-/** Status (iOS StatusPage): crashes, usage, then the server and this phone's part. Tapping the Yos row cycles its view. */
+/** Status (iOS StatusPage): crashes, usage, then the server and this phone's part. Tapping the Yaos row cycles its view. */
 @Composable private fun StatusPage(model: YoViewModel, s: AppState, connected: Boolean, open: (String) -> Unit) {
     val repo = model.repository
     val res = LocalResources.current
@@ -1393,7 +1393,7 @@ private val AppIcons = listOf<Pair<String?, Int>>(null to R.string.icon_default,
     val contact = details?.contact
     Section(null, null,
         if (friend.gone || contact?.gone == true) Setting(stringResource(R.string.ui_account), Icons.Default.PersonOff, stringResource(R.string.ui_deleted), good = false) else null,
-        if (contact?.outdated == true) Setting("Yo", Icons.Default.Update, stringResource(R.string.settings_needs_update), good = false) else null,
+        if (contact?.outdated == true) Setting("Yao", Icons.Default.Update, stringResource(R.string.settings_needs_update), good = false) else null,
         if (contact?.unconfirmed == true) Setting(stringResource(R.string.ui_confirm_new_key), Icons.Default.Key, danger = true,
             onClick = { repo.command { confirm(friend); revision++ } }) else null,
     )
@@ -1475,25 +1475,25 @@ private val AppIcons = listOf<Pair<String?, Int>>(null to R.string.icon_default,
     val context = LocalContext.current
     val chunks = rememberLicenseChunks(true)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp)) {
-        // iOS LicensesPage ("About & Legal"): the terms and the privacy policy first, then who makes Yo, its version, who
+        // iOS LicensesPage ("About & Legal"): the terms and the privacy policy first, then who makes Yao, its version, who
         // operates it and the website.
         item {
             Section(null, null,
                 Setting(stringResource(R.string.settings_terms_of_use), onClick = {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, "https://justyo.co/p/legal#terms".toUri()))
+                    context.startActivity(Intent(Intent.ACTION_VIEW, "https://yao.example/p/legal#terms".toUri()))
                 }),
                 Setting(stringResource(R.string.privacy_policy), onClick = {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, "https://justyo.co/p/legal#privacy".toUri()))
+                    context.startActivity(Intent(Intent.ACTION_VIEW, "https://yao.example/p/legal#privacy".toUri()))
                 }),
             )
             Section(null, null,
                 Setting(stringResource(R.string.about_yo_by), onClick = {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, "https://justyo.co/p/legal#imprint".toUri()))
+                    context.startActivity(Intent(Intent.ACTION_VIEW, "https://yao.example/p/legal#imprint".toUri()))
                 }),
                 Setting(stringResource(R.string.about_version), value = shownVersion()),
                 Setting(stringResource(R.string.about_operated_by)),
-                Setting(stringResource(R.string.about_website), value = "justyo.co", onClick = {
-                    context.startActivity(Intent(Intent.ACTION_VIEW, "https://justyo.co".toUri()))
+                Setting(stringResource(R.string.about_website), value = "yao.example", onClick = {
+                    context.startActivity(Intent(Intent.ACTION_VIEW, "https://yao.example".toUri()))
                 }),
             )
         }
@@ -1674,7 +1674,7 @@ private val AppIcons = listOf<Pair<String?, Int>>(null to R.string.icon_default,
 
 
 /** The passkey (iOS PasskeySheet), from the account page: create it, then try it once, as not every password manager
- *  gives the PRF output Yo needs and asking for it up front isn't reliable; its switch on the page turns it off. */
+ *  gives the PRF output Yao needs and asking for it up front isn't reliable; its switch on the page turns it off. */
 @Composable private fun PasskeySheet(model: YoViewModel, configured: Boolean, onClose: () -> Unit) {
     val res = LocalResources.current
     val context = LocalContext.current
@@ -1734,13 +1734,13 @@ fun qrBitmap(text: String,side: Int=512): Bitmap {
 fun recoveryCard(context: Context,name: String,key: String): Bitmap {
     val bitmap=androidx.core.graphics.createBitmap(1170,1320)
     val canvas=android.graphics.Canvas(bitmap)
-    canvas.drawColor(android.graphics.Color.rgb(155,89,182))
+    canvas.drawColor(android.graphics.Color.rgb(11,122,133))
     val paint=android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
         color=android.graphics.Color.WHITE
         typeface=androidx.core.content.res.ResourcesCompat.getFont(context,R.font.montserrat_bold)
         textSize=132f
     }
-    canvas.drawText("Yo",90f,190f,paint)
+    canvas.drawText("Yao",90f,190f,paint)
     paint.textSize=66f
     canvas.drawText(name,90f,300f,paint)
     canvas.drawText(context.getString(R.string.ui_recovery_key),90f,470f,paint)

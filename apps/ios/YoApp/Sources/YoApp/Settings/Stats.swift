@@ -1,4 +1,4 @@
-// Statistics: how many Yos went and came, counted on this iPhone only (the hub keeps no counts, spec 1), and the
+// Statistics: how many Yaos went and came, counted on this iPhone only (the hub keeps no counts, spec 1), and the
 // friend with the most. Gone with the account on Sign Out or Delete Account.
 import Foundation
 
@@ -26,7 +26,7 @@ enum Stats {
   static func lastSent(to friend: String) -> Date? { last("stats.lastSent", friend) }
   static func lastReceived(from friend: String) -> Date? { last("stats.lastReceived", friend) }
 
-  /// A group renamed (here or by a member): its counts and last Yos go with it, keyed by name as they are.
+  /// A group renamed (here or by a member): its counts and last Yaos go with it, keyed by name as they are.
   static func renamed(from old: String, to new: String) {
     guard old != new else { return }
     writes.async {

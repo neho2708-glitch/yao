@@ -1,6 +1,6 @@
-// SiriKit's messages domain, handled in the app (AppDelegate's handlerFor): "send a Yo to Mia" (any words become a
-// Yo), "read my messages" (the Yo notifications still on screen are the unread ones) and marking them read; CarPlay
-// needs all three. Names are the list's own (ShareBridge.readList); the App Shortcuts ("Yo Mia", YoShortcuts.swift)
+// SiriKit's messages domain, handled in the app (AppDelegate's handlerFor): "send a Yao to Mia" (any words become a
+// Yao), "read my messages" (the Yao notifications still on screen are the unread ones) and marking them read; CarPlay
+// needs all three. Names are the list's own (ShareBridge.readList); the App Shortcuts ("Yao Mia", YoShortcuts.swift)
 // stay as they are.
 import Intents
 import UserNotifications
@@ -9,7 +9,7 @@ final class SiriMessages: NSObject, INSendMessageIntentHandling, INSearchForMess
   INSetMessageAttributeIntentHandling, @unchecked Sendable {
   private typealias Friend = ShareBridge.Friend
 
-  // Stays on the phone and lets Siri recognise names that are only on Yo.
+  // Stays on the phone and lets Siri recognise names that are only on Yao.
   static func teachNames(_ list: ShareBridge.List?) {
     let vocabulary = INVocabulary.shared()
     guard let list else {
@@ -49,7 +49,7 @@ final class SiriMessages: NSObject, INSendMessageIntentHandling, INSearchForMess
       // first word.
       let names = [recipient.displayName, recipient.spokenPhrase, recipient.nameComponents?.givenName ?? "",
         recipient.displayName.split(separator: " ").first.map(String.init) ?? ""]
-      // Nobody by that name: Siri says it can't find them (noAccount would tell a signed-in user Yo isn't set up).
+      // Nobody by that name: Siri says it can't find them (noAccount would tell a signed-in user Yao isn't set up).
       guard let found = names.lazy.map({ Friend.heard($0, in: list.friends) }).first(where: { !$0.friends.isEmpty }),
         let first = found.friends.first
       else { return .unsupported(forReason: .noValidHandle) }
@@ -68,7 +68,7 @@ final class SiriMessages: NSObject, INSendMessageIntentHandling, INSearchForMess
     return found.count == 1 ? .success(with: groupName(first)) : .disambiguation(with: found.map(groupName))
   }
 
-  func resolveContent(for intent: INSendMessageIntent) async -> INStringResolutionResult { .success(with: "Yo") }
+  func resolveContent(for intent: INSendMessageIntent) async -> INStringResolutionResult { .success(with: "Yao") }
 
   func handle(intent: INSendMessageIntent) async -> INSendMessageIntentResponse {
     guard let list = ShareBridge.readList() else { return .init(code: .failureRequiringAppLaunch, userActivity: nil) }

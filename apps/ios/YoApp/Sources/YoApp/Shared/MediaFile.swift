@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 import VideoToolbox
 import YoCore
 
-/// A photo or video ready to be sealed: its bytes and what the Yo says about it.
+/// A photo or video ready to be sealed: its bytes and what the Yao says about it.
 struct MediaFile: Sendable {
   enum Kind: String, Codable, Sendable { case photo, video }
 

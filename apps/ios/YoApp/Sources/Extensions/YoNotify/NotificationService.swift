@@ -1,7 +1,7 @@
-// Turns the hub's bare "Yo" push into one notification per new Yo, with its sender and avatar,
+// Turns the hub's bare "Yao" push into one notification per new Yao, with its sender and avatar,
 // as a guest on the app's state (SharedState). Media is prefetched before delivery: afterwards iOS may end the
 // process mid-fetch, wasting the hub's fetch. A push with nothing new re-delivers the newest quietly in place of the
-// shown ones; one that cannot be read says "You may have received a Yo" (NotifyFallback) and records why.
+// shown ones; one that cannot be read says "You may have received a Yao" (NotifyFallback) and records why.
 import Foundation
 import Security
 import UserNotifications
@@ -16,7 +16,7 @@ final class NotificationService: UNNotificationServiceExtension {
     _ request: UNNotificationRequest, withContentHandler contentHandler: @escaping (UNNotificationContent) -> Void
   ) {
     Perf.mark("nse.start")
-    ShareBridge.registerCategories()  // "Yo Back" on it, also before the app has run since a restart
+    ShareBridge.registerCategories()  // "Yao Back" on it, also before the app has run since a restart
     let content = (request.content.mutableCopy() as? UNMutableNotificationContent) ?? UNMutableNotificationContent()
     content.title = ""  // The fallback only has a body.
     let pending = Pending()
@@ -24,7 +24,7 @@ final class NotificationService: UNNotificationServiceExtension {
     pending.set(content: content, handler: contentHandler)
     let start = Date.now
     // Asked at once, beside the fetch, for the sound (the first unread of a conversation sounds); waited for at most
-    // half a second after the fetch, so no Yo waits on a slow answer. The badge is the core's count (YoClient.unread).
+    // half a second after the fetch, so no Yao waits on a slow answer. The badge is the core's count (YoClient.unread).
     let listing = Listing()
     UNUserNotificationCenter.current().getDeliveredNotifications { listing.set($0) }
     CoreThreads.start {
@@ -41,8 +41,8 @@ final class NotificationService: UNNotificationServiceExtension {
           group: { id in (try? client.groups())?.first { $0.id == id }?.name ?? "" }, requests: ShareBridge.requests(of: client))
           ShareBridge.noteLast(senders, client: client)
           Self.rise(senders, client: client)
-          // What another device of this account showed (Sync Read): its notifications go and its Yos are not shown
-          // again (a push whose Yos all were is one with nothing new). Matched against iOS's list as it is now, not
+          // What another device of this account showed (Sync Read): its notifications go and its Yaos are not shown
+          // again (a push whose Yaos all were is one with nothing new). Matched against iOS's list as it is now, not
           // as asked at the start: another process may have posted meanwhile.
           var delivered = listing.notifications(waiting: 0.5)
           var fresh = senders
@@ -55,7 +55,7 @@ final class NotificationService: UNNotificationServiceExtension {
             delivered = listed.filter { !gone.contains($0.request.identifier) }
             fresh = senders.filter { !ShareBridge.covered(thread: $0.user, id: $0.id, by: marks) }
           }
-          // iOS shows the push whatever its content, so it carries the newest Yo; the others are added beside it.
+          // iOS shows the push whatever its content, so it carries the newest Yao; the others are added beside it.
           let replaced = pending.update {
             ShareBridge.write($0, fresh, over: delivered ?? [], unread: client.unread())
           } ?? []

@@ -1,10 +1,10 @@
-Yo.
+Yao.
 
 Pick a username.
-Tap to send Yo.
-Yo-to-Yo encrypted.
+Tap to send Yao.
+Yao-to-Yao encrypted.
 
 It’s that simple.
 
-Yo by Or Arbel, operated by Christopher Eller.
-Terms: https://justyo.co/p/legal#terms
+Yao. Based on Yao by YoAgain (MIT), operated by Christopher Eller.
+Terms: https://yao.example/p/legal#terms

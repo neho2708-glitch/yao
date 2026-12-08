@@ -8,13 +8,13 @@ func name(_ text: String) -> String? { URL(string: text).flatMap(Invite.name(in:
 
 // What a code says: YourCode draws Invite.link, so each link it makes reads back as its name.
 check(name(Invite.link(for: "Chris").absoluteString) == "Chris", "own link reads back")
-check(name("https://justyo.co/yoGPT") == "yoGPT", "justyo.co link")
-check(name("https://www.justyo.co/Anna") == "Anna", "www link")
+check(name("https://yao.example/yoGPT") == "yoGPT", "yao.example link")
+check(name("https://www.yao.example/Anna") == "Anna", "www link")
 check(name("yo://Anna") == "Anna", "yo:// link")
 for page in ["privacy", "security", "terms", "legal", "faq", "support", "services", "cli", "Services"] {
-  check(name("https://justyo.co/\(page)") == nil, "site page \(page)")
+  check(name("https://yao.example/\(page)") == nil, "site page \(page)")
 }
-check(name("https://justyo.co/") == nil, "home page")
+check(name("https://yao.example/") == nil, "home page")
 check(name("https://example.com/Anna") == nil, "other site")
 check(name("WIFI:S:home;T:WPA;P:secret;;") == nil, "other QR")
 check(name("hello") == nil, "plain text")

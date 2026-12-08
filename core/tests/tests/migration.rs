@@ -228,7 +228,7 @@ fn a_bot_state_file_goes_on_as_the_same_device() {
         |events: &[Event]| events.iter().filter(|e| matches!(e, Event::Message { content: Content::Yo, .. })).count();
     pal.send_yo(bot.user_id()).unwrap();
     assert_eq!(yos(&bot.sync(0).unwrap()), 1);
-    // One Yo waits in the bot's outbox, one for it at the hub.
+    // One Yao waits in the bot's outbox, one for it at the hub.
     http.fault(&api::deliver_path(&yo_tests::user_id(pal.user_id())), yo_tests::Fault::Answer(503));
     bot.acknowledge_events();
     let _ = bot.send_yo(pal.user_id());
@@ -237,9 +237,9 @@ fn a_bot_state_file_goes_on_as_the_same_device() {
     // The file as that build wrote it: a list of devices for each contact and outbox item.
     let saved = bot.saved();
     let mut json = serde_json::to_value(&saved.state).unwrap();
-    // A Yo to the bot not handed on yet, and the copy of one it sent (`own`, kept by that build): no Yo to answer.
+    // A Yao to the bot not handed on yet, and the copy of one it sent (`own`, kept by that build): no Yao to answer.
     let message =
-        |own| serde_json::json!({ "Message": { "user": pal.user_id(), "sent_at_ms": 1, "content": "Yo", "own": own } });
+        |own| serde_json::json!({ "Message": { "user": pal.user_id(), "sent_at_ms": 1, "content": "Yao", "own": own } });
     json["events"] = serde_json::json!([message(false), message(true)]);
     let blob = yo_core::state::seal_legacy(&serde_json::to_vec(&json).unwrap(), &saved.records, &KEY);
     drop(bot);

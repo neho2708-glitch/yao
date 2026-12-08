@@ -30,7 +30,7 @@
 		<integer>2</integer>
 	</array>
 	<key>CFBundleDisplayName</key>
-	<string>Yo</string>
+	<string>Yao</string>
 	<key>CFBundleIcons</key>
 	<dict>
 		<key>CFBundleAlternateIcons</key>
@@ -78,7 +78,7 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>app.justyo.ios.invite</string>
+			<string>io.github.neho2708glitch.yao.ios.invite</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>yo</string>
@@ -91,7 +91,7 @@
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<true/>
-		<!-- CarPlay's screen: the list, a tap sends Yo (CarPlay.swift). The window stays SwiftUI's own. -->
+		<!-- CarPlay's screen: the list, a tap sends Yao (CarPlay.swift). The window stays SwiftUI's own. -->
 		<key>UISceneConfigurations</key>
 		<dict>
 			<key>CPTemplateApplicationSceneSessionRoleApplication</key>
@@ -113,24 +113,24 @@
 		<string>INSearchForMessagesIntent</string>
 		<string>INSetMessageAttributeIntent</string>
 	</array>
-	<!-- Export compliance, Apple's meaning: false = no encryption needing documentation. Yo encrypts with libsignal
-	     (standard algorithms only, mass market); for that Apple asks documentation only for the French store, and Yo
+	<!-- Export compliance, Apple's meaning: false = no encryption needing documentation. Yao encrypts with libsignal
+	     (standard algorithms only, mass market); for that Apple asks documentation only for the French store, and Yao
 	     is not sold in France. Should France come back: ANSSI declaration into App Store Connect, then true plus
 	     ITSEncryptionExportComplianceCode (true without a code fails every upload with ITMS-90592). -->
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>Yo uses the camera so you can send photos and videos to friends and scan your recovery key to sign in.</string>
+	<string>Yao uses the camera so you can send photos and videos to friends and scan your recovery key to sign in.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Yo records sound with the videos you send.</string>
+	<string>Yao records sound with the videos you send.</string>
 	<key>NSFaceIDUsageDescription</key>
-	<string>Yo uses Face ID to verify your identity before showing your recovery key.</string>
+	<string>Yao uses Face ID to verify your identity before showing your recovery key.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>Yo saves your recovery key to Photos when you choose.</string>
-	<!-- Siri asks before handling Yos. -->
+	<string>Yao saves your recovery key to Photos when you choose.</string>
+	<!-- Siri asks before handling Yaos. -->
 	<key>NSSiriUsageDescription</key>
-	<string>Siri sends your Yos and reads who sent you one, also in CarPlay.</string>
-	<!-- "Sent Yo! to Mia" in the Dynamic Island after a Yo from outside the app (YoActivity.swift). -->
+	<string>Siri sends your Yaos and reads who sent you one, also in CarPlay.</string>
+	<!-- "Sent Yao! to Mia" in the Dynamic Island after a Yao from outside the app (YoActivity.swift). -->
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<!-- Messaging activities the app can handle for Siri. -->

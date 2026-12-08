@@ -4,7 +4,7 @@ version = "0.1.0"
 edition.workspace = true
 publish.workspace = true
 license.workspace = true
-description = "yo: a Yo account on the command line, JSON when piped, text and a TUI on a terminal."
+description = "yo: a Yao account on the command line, JSON when piped, text and a TUI on a terminal."
 
 [[bin]]
 name = "yo"

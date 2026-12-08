@@ -112,7 +112,7 @@ internal fun widgetBackground(): GlanceModifier {
     return rounded.background(Amethyst)
 }
 
-/** The list widget (iOS YoWidgets): one friend on Amethyst, or rows in their colours sharing the height. A tap sends a Yo. */
+/** The list widget (iOS YoWidgets): one friend on Amethyst, or rows in their colours sharing the height. A tap sends a Yao. */
 class YoWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Exact
 
@@ -136,7 +136,7 @@ class YoWidget : GlanceAppWidget() {
                 if (selected.isEmpty()) {
                     WidgetBox(GlanceModifier.widgetFillMaxSize(), contentAlignment = WidgetAlignment.Center) {
                         WidgetColumn(horizontalAlignment = WidgetAlignment.CenterHorizontally) {
-                            WidgetWords(context, "Yo", 34f, size.width, 48.dp)
+                            WidgetWords(context, "Yao", 34f, size.width, 48.dp)
                             WidgetWords(context, copy(ProductText.WIDGET_EMPTY), 13f, size.width, 24.dp)
                         }
                     }
@@ -198,7 +198,7 @@ class YoWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget = YoWidget()
 }
 
-/** Bars a widget tap just sent a Yo to: they say "Sent Yo!" for the core's moment, as iOS's widget. */
+/** Bars a widget tap just sent a Yao to: they say "Sent Yao!" for the core's moment, as iOS's widget. */
 internal object WidgetSent {
     val bars = kotlinx.coroutines.flow.MutableStateFlow(emptySet<String>())
 }

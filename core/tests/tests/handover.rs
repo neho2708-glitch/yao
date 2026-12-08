@@ -245,7 +245,7 @@ fn a_guest_acknowledges_nothing_it_could_not_save() {
 
 /// A guest holds at most `GUEST_EVENTS` events for the app (an app not opened for long, the notification service
 /// woken again and again): past them the oldest go, the guest still reads every envelope, and a push always shows its
-/// Yo. The app gets the newest `GUEST_EVENTS`, once.
+/// Yao. The app gets the newest `GUEST_EVENTS`, once.
 #[test]
 fn a_guest_past_its_bound_still_reads_the_newest() {
     let hub = TestHub::start();
@@ -264,7 +264,7 @@ fn a_guest_past_its_bound_still_reads_the_newest() {
     }
     assert_eq!(shown, (0..n).map(|i| i.to_string()).collect::<Vec<_>>(), "the guest reads and shows every one");
     assert_eq!(guest.dropped(), 40, "the oldest held for the app went");
-    // The next push: its Yo is read and shown, though the app has not taken the others.
+    // The next push: its Yao is read and shown, though the app has not taken the others.
     a.send(b.user_id(), text("newest")).unwrap();
     assert_eq!(texts(&guest.sync(0).unwrap()), ["newest"]);
     guest.after_sync().unwrap();

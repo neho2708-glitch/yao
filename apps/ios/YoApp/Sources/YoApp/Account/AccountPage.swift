@@ -88,7 +88,7 @@ struct AccountPage: View {
         Button {
           showingDelete = true
         } label: {
-          (Text(tr("Leaving Yo for good?") + " ").foregroundStyle(.secondary)
+          (Text(tr("Leaving Yao for good?") + " ").foregroundStyle(.secondary)
             + Text(tr("Delete Your Account")).foregroundStyle(Color.amethyst))
             .font(.footnote)
         }
@@ -237,7 +237,7 @@ struct AccountPage: View {
   }
 }
 
-/// Account Security: Yo's own backup, then the ways back on a new phone, each with its switch.
+/// Account Security: Yao's own backup, then the ways back on a new phone, each with its switch.
 @MainActor
 struct AccountSecurityPage: View {
   let account: Account
@@ -314,7 +314,7 @@ struct AccountSecurityPage: View {
           }
           .accessibilityIdentifier("security.passkey")
         }
-        // Follows the iCloud Keychain in iOS Settings; Yo has no switch of its own for it.
+        // Follows the iCloud Keychain in iOS Settings; Yao has no switch of its own for it.
         Toggle(isOn: .constant(accounts.keychainRecoveryActive)) {
           Label(tr("iCloud Keychain"), systemImage: "icloud.fill").labelStyle(Tile(.amethyst))
         }

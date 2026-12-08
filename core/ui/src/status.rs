@@ -26,7 +26,7 @@ const ENOUGH_PREKEYS: u32 = 16;
 const FRESH_SIGNED_DAYS: u64 = 8;
 const SLOW_MS: u32 = 2000;
 
-/// Signed by Yo, one-time keys, signed key, quantum-safe sessions.
+/// Signed by Yao, one-time keys, signed key, quantum-safe sessions.
 pub fn key_checks(keys: Option<Keys>) -> [Check; 4] {
     let Some(k) = keys else { return [Check::Waiting; 4] };
     let ok = |good: bool| if good { Check::Ok } else { Check::Waiting };
@@ -218,7 +218,7 @@ pub fn contact_summary(c: &Contact, lang: Language) -> String {
     let (en, de) = if c.blocked {
         ("Blocked", "Blockiert")
     } else if c.friend_gone {
-        ("Not on Yo", "Nicht auf Yo")
+        ("Not on Yao", "Nicht auf Yao")
     } else if !c.has_user {
         ("No Chat Yet", "Noch kein Chat")
     } else if !c.loaded {

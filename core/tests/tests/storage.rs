@@ -275,7 +275,7 @@ fn saved_says_whether_the_hub_holds_it_all() {
 }
 
 /// The profile keys in the storage (spec 4.3, as Signal's storage service keeps them): a new phone goes on with the
-/// account's key, so what its contacts hold stays good, and it has theirs, so its first Yo is a contact's, sealed.
+/// account's key, so what its contacts hold stays good, and it has theirs, so its first Yao is a contact's, sealed.
 #[test]
 fn a_new_phone_keeps_the_profile_keys() {
     let hub = TestHub::start();
@@ -298,11 +298,11 @@ fn a_new_phone_keeps_the_profile_keys() {
     let mut new = yo_tests::new_phone(http.clone(), &name_b, &b);
     new.maintenance().unwrap();
     assert_eq!(new.access_key_for_tests(), key, "the same key");
-    // Its Yo shows A's key: sealed, unsigned, taken as a contact's.
+    // Its Yao shows A's key: sealed, unsigned, taken as a contact's.
     new.send_yo(a.user_id()).unwrap();
     assert_eq!(new.waiting(), 0, "{:?}", new.drop_reasons());
     assert_eq!(yo_tests::access_shown(&http, a.user_id()), a.access_key_for_tests());
-    // A's Yo with the key it holds is taken: no 403, no request.
+    // A's Yao with the key it holds is taken: no 403, no request.
     a.send_yo(&name_b).unwrap();
     assert_eq!((a.waiting(), a.dropped()), (0, 0), "{:?}", a.drop_reasons());
     let events = new.sync(0).unwrap();

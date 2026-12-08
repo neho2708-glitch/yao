@@ -429,7 +429,7 @@ fn short_names_need_attestation_when_switched_on() {
     let mut config = Config::for_tests();
     config.yo_mut().name_attest = true;
     config.yo_mut().attest = true;
-    // Yo's minimum without attestation (Oy's default is 8).
+    // Yao's minimum without attestation (Oy's default is 8).
     config.yo_mut().name_min_unattested = 12;
     let hub = TestHub::start_with(config, "127.0.0.1:0");
     assert_eq!(min_of(&hub, &[]), (status::BAD_REQUEST, "12".into()));
@@ -793,7 +793,7 @@ fn the_inbox_answers_and_takes_acks() {
 }
 
 /// Spec 4.1, 4.3: the storage is `404` until written; a `PUT` names the version it replaces, else `409` with the
-/// current one; the same write twice is done twice (Oy: its answer may have been lost; Yo's hub said `409`); both
+/// current one; the same write twice is done twice (Oy: its answer may have been lost; Yao's hub said `409`); both
 /// directions count as signed requests.
 #[test]
 fn storage_is_versioned_and_limited() {
@@ -814,7 +814,7 @@ fn storage_is_versioned_and_limited() {
     let stored: api::Storage = decode(&body).unwrap();
     assert!(stored.version > current.version);
     assert_eq!(stored.data.as_slice(), vec![2; 1024]);
-    // (The second GET of Yo's version is the PUT that conflicts above, after the repeat Oy takes.)
+    // (The second GET of Yao's version is the PUT that conflicts above, after the repeat Oy takes.)
     assert_eq!(signed(&mut a, "GET", api::STORAGE, &[]).0, status::RATE_LIMITED, "the eighth signed this minute");
     assert_eq!(signed(&mut a, "PUT", api::STORAGE, &put(stored.version, 3)).0, status::RATE_LIMITED);
 }
@@ -904,8 +904,8 @@ fn signed_requests_are_limited_per_device() {
 }
 
 /// Spec 3.1, 4.2 (schema 1 → 2): a device without prekeys at the hub (an app from before sessions) has no
-/// bundle; a Yo to it waits in the outbox and `send` is `Outdated`; the hub is asked again only after an hour, and
-/// once the account has registered again with prekeys, the Yo goes.
+/// bundle; a Yao to it waits in the outbox and `send` is `Outdated`; the hub is asked again only after an hour, and
+/// once the account has registered again with prekeys, the Yao goes.
 #[test]
 fn a_yo_to_an_account_without_prekeys_is_outdated_and_waits() {
     let dir = std::env::temp_dir().join(format!("yo-outdated-{}", random_u64()));
@@ -935,7 +935,7 @@ fn a_yo_to_an_account_without_prekeys_is_outdated_and_waits() {
     let before = lookups();
     a.maintenance().unwrap();
     assert_eq!(lookups(), before, "not asked again within the hour");
-    assert_eq!(a.waiting(), 2, "the Yo, and now the profile key behind it");
+    assert_eq!(a.waiting(), 2, "the Yao, and now the profile key behind it");
     // The app updated: the account registers again with its key, a new device with prekeys.
     let mut phone = new_phone(Http::new(hub.url()), &b_name, &b);
     let later = oy_hub::now_ms() + 3600 * 1000 + 1;
@@ -1015,7 +1015,7 @@ fn delivery_urgency_selects_alert_or_background_and_defaults_to_alert() {
         key_pem: include_str!("../fixtures/test-apns.p8").into(),
         key_id: "KEYID12345".into(),
         team_id: "TEAMID1234".into(),
-        topic: "co.justyo.app".into(),
+        topic: "io.github.neho2708glitch.yao.test".into(),
     });
     let hub = TestHub::start_with(config, "127.0.0.1:0");
     let name = username(random_u64() % 1_000_000_000);
@@ -1055,7 +1055,7 @@ fn delivery_urgency_selects_alert_or_background_and_defaults_to_alert() {
         } else {
             assert_eq!(header("apns-push-type"), "alert");
             assert_eq!(header("apns-priority"), "10");
-            assert_eq!(body["aps"]["alert"]["body"], "You may have received a Yo");
+            assert_eq!(body["aps"]["alert"]["body"], "You may have received a Yao");
             assert_eq!(body["aps"]["sound"], "yo.caf");
             assert_eq!(body["aps"]["mutable-content"], 1);
         }
@@ -1216,7 +1216,7 @@ fn the_live_stream_is_the_operators_and_tells_each_yo_at_once() {
         let (code, _) = raw(&hub, "POST", &path, &[(api::HEADER_DEVICES, oyip::b64(&hash))], junk(i));
         assert_eq!(code, status::ACCEPTED);
     }
-    // Each Yo as it is counted, long before the minute's flush; its kind only, nothing of who.
+    // Each Yao as it is counted, long before the minute's flush; its kind only, nothing of who.
     let events: Vec<String> = std::io::BufReader::new(stream)
         .lines()
         .map(Result::unwrap)

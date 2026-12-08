@@ -3,7 +3,7 @@ package app.justyo.android
 import org.junit.Assert.*
 import org.junit.Test
 
-/** justyo.co/NAME's Play link (`&referrer=yo_invite%3DNAME`): the name on the first start, once. */
+/** yao.example/NAME's Play link (`&referrer=yo_invite%3DNAME`): the name on the first start, once. */
 class InstallReferrerTest {
     @Test fun theInvitedNameOfTheReferrer() {
         assertEquals("Anna", referrerInvite("yo_invite=Anna"))

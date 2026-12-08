@@ -6,7 +6,7 @@ extension Color {
               blue: Double(rgb & 255) / 255, opacity: 1)
   }
 
-  static let amethyst = Color(rgb: 0x9B59B6)
+  static let amethyst = Color(rgb: 0x0B7A85)
   static let rows = [0x1ABC9C, 0x2ECC71, 0x3498DB, 0x34495E, 0x16A085, 0xF1C40F, 0x2980B9, 0x8E44AD]
     .map { Color(rgb: $0) }
 

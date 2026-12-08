@@ -1,4 +1,4 @@
-//! Probes stay silent; ordinary echo Yos remain visible.
+//! Probes stay silent; ordinary echo Yaos remain visible.
 use std::time::Duration;
 use yo_core::SendYo;
 use yo_core::{Client, Content, Event, Push};
@@ -32,11 +32,11 @@ fn silent_probe_measures_a_real_yo_and_preserves_other_events_and_storage() {
     let events = alice.sync(0).unwrap();
     assert!(
         events.iter().any(|e| matches!(e, Event::Message { content: Content::Yo, .. })),
-        "ordinary Yo must survive"
+        "ordinary Yao must survive"
     );
     assert!(alice.contacts().iter().all(|c| c.handles.iter().all(|h| h != "PING")));
     assert!(alice.friends().is_empty());
-    // Bob's ordinary Yo legitimately stores his key. The service never does.
+    // Bob's ordinary Yao legitimately stores his key. The service never does.
     let state = alice.saved().state;
     assert!(state.contacts.values().filter(|c| c.probe_service).all(|c| !c.chat));
     for (user, c) in &state.contacts {
@@ -318,7 +318,7 @@ fn failed_probe_keeps_an_added_pingtests_ordinary_outbox() {
     alice.sync(0).unwrap();
     alice.after_sync().unwrap();
     let path = oyip::net::api::deliver_path(&yo_tests::user_id(ping.user_id()));
-    // Leave a normal Yo queued, then refuse every attempted delivery during a probe.
+    // Leave a normal Yao queued, then refuse every attempted delivery during a probe.
     for _ in 0..12 {
         http.fault(&path, yo_tests::Fault::Answer(503));
     }
@@ -376,7 +376,7 @@ fn a_probe_to_an_added_pingtest_does_not_change_account_storage() {
     assert_eq!(alice.friends().len(), 1);
 }
 
-/// PING in a group is a member like any: its group Yos reach a member who never added it, with no 1:1 chat made.
+/// PING in a group is a member like any: its group Yaos reach a member who never added it, with no 1:1 chat made.
 #[test]
 fn pingtest_in_a_group_reaches_members_who_never_added_it() {
     let hub = TestHub::start();

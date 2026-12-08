@@ -21,7 +21,7 @@ def sibling(name):
 
 wireless = sibling('wireless')
 parser = sibling('perf_parse')
-# Yos per sender: direct and group 6 x 17 = 102 (about 3 s), six-senders 6 x 20.
+# Yaos per sender: direct and group 6 x 17 = 102 (about 3 s), six-senders 6 x 20.
 PER_SENDER = {'direct': 17, 'group': 17, 'six-senders': 20, 'photo': 1}
 SCENARIOS = ('direct', 'group', 'six-senders', 'photo', 'cold', 'warm', 'tap30')
 # PERF_SCENARIOS=direct,group,... runs only those (unattended: leave out warm and tap30, they need an operator).
@@ -82,7 +82,7 @@ async def main(args):
                     if log_task.done():
                         await log_task
                     async def send(sender, scenario):
-                        command = ['target/release/yo-send', '--url', 'https://dev.justyo.app',
+                        command = ['target/release/yo-send', '--url', 'https://dev.yao.example',
                                    '--state', str(state_dir / f'{args.prefix}-{sender}'),
                                    '--name', f'{args.prefix}{sender}', '--to', args.group if scenario == 'group' else args.to,
                                    '--count', str(PER_SENDER[scenario]), '--every-ms', '0']
@@ -121,20 +121,20 @@ async def main(args):
                                 future = asyncio.get_running_loop().create_future()
                                 pending[token] = future
                                 print(f'Run {index + 1}/{args.runs}: {scenario}', flush=True)
-                                await apps.launch_application('app.justyo.ios.dev', environment={
+                                await apps.launch_application('io.github.neho2708glitch.yao.ios.dev', environment={
                                     'YO_PERF': '1', 'YO_PERF_RUN': token, 'YO_PERF_SCENARIO': scenario,
                                     'YO_PERF_SECONDS': '15'})
                                 load_start = time.monotonic()
                                 if scenario in ('tap30', 'warm'):
                                     print('NOW: tap a test friend 30 times in 15 s.' if scenario == 'tap30' else
-                                          'NOW: go Home, then reopen Yo (warm) within 15 s.', flush=True)
+                                          'NOW: go Home, then reopen Yao (warm) within 15 s.', flush=True)
                                 elif scenario in ('direct', 'group', 'six-senders', 'photo'):
                                     await asyncio.sleep(1)
-                                    # One sender manages ~6 Yos/s (a hub round trip each): 100 in 3 s takes six at once.
+                                    # One sender manages ~6 Yaos/s (a hub round trip each): 100 in 3 s takes six at once.
                                     spans = await asyncio.gather(*(send(n, scenario) for n in
                                                                  ([0] if scenario == 'photo' else range(6))))
                                     load_ms = max(b for _, b in spans) - min(a for a, _ in spans)
-                                    print(f'  load: {sum(PER_SENDER[scenario] for _ in spans)} Yos in {load_ms:.0f} ms', flush=True)
+                                    print(f'  load: {sum(PER_SENDER[scenario] for _ in spans)} Yaos in {load_ms:.0f} ms', flush=True)
                                     if time.monotonic() - load_start > 14:
                                         raise RuntimeError('Load exceeded measurement window; run not saved')
                                 row = await asyncio.wait_for(asyncio.shield(future), 45)
@@ -150,7 +150,7 @@ async def main(args):
                                 pending.pop(token)
                                 parser.summarize(output)
                                 # The hub takes 1000 deliveries a minute from one address; a group run alone is
-                                # ~600 (each Yo to every member): let the minute pass before the next load.
+                                # ~600 (each Yao to every member): let the minute pass before the next load.
                                 if scenario in ('group', 'six-senders'):
                                     await asyncio.sleep(45)
                     finally:

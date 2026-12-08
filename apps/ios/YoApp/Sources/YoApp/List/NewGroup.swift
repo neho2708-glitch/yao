@@ -115,7 +115,7 @@ struct NewGroupSheet: View {
             accounts: accounts, outbox: outbox)
         }
         dismiss()
-        // Its first Yo goes to the members once the list shows again, so "Sent Yo" is seen there (none in it: no Yo,
+        // Its first Yao goes to the members once the list shows again, so "Sent Yao" is seen there (none in it: no Yao,
         // the bar waits quietly at the bottom).
         if let bar, !members.isEmpty { DeleteNotice.shared.yo?(bar) }
       } catch {

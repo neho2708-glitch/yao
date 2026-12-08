@@ -5,7 +5,7 @@
   "database": "fresh SQLite file per run, SSD, Btrfs, under ~/.cache",
   "hub_cpu": 0,
   "command": "nice -n 10 yo-load --clients 200 --seconds 15 --threads 16 --connections 64",
-  "summary": "Each statistic is the median of three runs. The final configuration does not reach 20000 Yos/s and has a worse p99 than FULL.",
+  "summary": "Each statistic is the median of three runs. The final configuration does not reach 20000 Yaos/s and has a worse p99 than FULL.",
   "configurations": {
     "full": {
       "settings": {

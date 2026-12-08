@@ -50,7 +50,7 @@ struct Onboarding: View {
   /// "By continuing you agree to the Terms.", Terms a white underlined link (no purple on purple).
   private static let termsLine: AttributedString = {
     var link = AttributedString("Terms")
-    link.link = URL(string: "https://justyo.co/p/legal#terms")
+    link.link = URL(string: "https://yao.example/p/legal#terms")
     link.underlineStyle = .single
     link.foregroundColor = .white
     return AttributedString("By continuing you agree to the ") + link + AttributedString(".")
@@ -63,7 +63,7 @@ struct Onboarding: View {
     VStack(spacing: 0) {
       Intro {
         VStack(spacing: 0) {
-          Text("Yo")
+          Text("Yao")
             .font(.yo(150))
           Text(ProductText.thatSimple.english)
             .font(.yo(20))
@@ -108,7 +108,7 @@ struct Onboarding: View {
         }
 
         Note(problem)
-        // "Got Yo? Sign In" centred as one line.
+        // "Got Yao? Sign In" centred as one line.
         Button { go(.logIn) } label: {
           HStack(alignment: .firstTextBaseline, spacing: 6) {
             Text(ProductText.gotYo.english).font(.system(size: 15, weight: .semibold)).foregroundStyle(.white.opacity(0.85))
@@ -117,7 +117,7 @@ struct Onboarding: View {
           .lineLimit(1)
           .fixedSize()
         }
-        .accessibilityLabel("Got Yo? Sign In")
+        .accessibilityLabel("Got Yao? Sign In")
         .padding(.top, 14)
 
         // Signing up agrees to the terms (App Review 1.2), said under the buttons; the link opens them in Safari.
@@ -199,7 +199,7 @@ struct Onboarding: View {
       } else {
         Username.problem(name) ?? "Choose another name."
       }
-    case .offline: "Yo can’t reach its server. Check your connection and try again."
+    case .offline: "Yao can’t reach its server. Check your connection and try again."
     case .empty, .checking: ""
     }
   }
@@ -516,7 +516,7 @@ struct RecoveryCard: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 18) {
       HStack(alignment: .firstTextBaseline) {
-        Text("Yo").font(.yo(44))
+        Text("Yao").font(.yo(44))
         Spacer()
         Text(name).font(.yo(24))
       }
@@ -536,7 +536,7 @@ struct RecoveryCard: View {
           }
         }
       }
-      Text("Use this recovery key to sign in to Yo on a new device. Keep it safe and don’t share it.")
+      Text("Use this recovery key to sign in to Yao on a new device. Keep it safe and don’t share it.")
         .font(.system(size: 13, weight: .medium))
         .opacity(0.85)
       Text(Date.now.formatted(date: .long, time: .omitted)).font(.system(size: 12, weight: .medium)).opacity(0.6)
@@ -708,7 +708,7 @@ private struct SignInCard: View {
       Button {
         withAnimation(motion) { opened = !open }
       } label: {
-        // As the welcome's "Got Yo? Sign In": the quiet question, then the action.
+        // As the welcome's "Got Yao? Sign In": the quiet question, then the action.
         HStack(alignment: .firstTextBaseline, spacing: 6) {
           Text(linkingOn ? "No other device?" : ProductText.notListed.english).font(.system(size: 15, weight: .semibold))
             .foregroundStyle(.white.opacity(0.85))
@@ -750,7 +750,7 @@ private struct SignInCard: View {
   }
 
   private static let mismatch = "That doesn’t match a recovery key. Check it and try again."
-  private static let linkCodeMessage = "That’s a code to link a device. Scan it with Yo on a device that is already signed in."
+  private static let linkCodeMessage = "That’s a code to link a device. Scan it with Yao on a device that is already signed in."
 
   private func account(_ item: SyncedAccount.Item) -> some View {
     Button { logIn(item) } label: {

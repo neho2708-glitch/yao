@@ -12,7 +12,7 @@ import time
 sys.path.insert(0, sys.argv[1])
 import asc  # noqa: E402  (omarchy-apple-dev/tools/asc.py)
 
-BUNDLE = sys.argv[2] if len(sys.argv) > 2 else "app.justyo.ios"
+BUNDLE = sys.argv[2] if len(sys.argv) > 2 else "io.github.neho2708glitch.yao.ios"
 GROUP = "Public"
 WAIT_S, EVERY_S = 30 * 60, 30
 

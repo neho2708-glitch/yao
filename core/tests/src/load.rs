@@ -1,15 +1,15 @@
-//! yo-load: how many Yos the hub moves.
+//! yo-load: how many Yaos the hub moves.
 //!
 //!   yo-load [--clients 200] [--seconds 15] [--raw-seconds 15] [--threads 16] [--connections 64] [--client-threads 16]
 //!           [--out tests/results]
 //!
-//! Phase 1, end to end: real clients (sessions, HTTP, the hub, fetch, decrypt) in a ring, each sending Yos to the next
+//! Phase 1, end to end: real clients (sessions, HTTP, the hub, fetch, decrypt) in a ring, each sending Yaos to the next
 //! and receiving its own. Clients and hub share this machine, so this is the whole system on one box.
 //! Phase 2, the hub alone: well-formed envelopes delivered over many connections at once, as fast as it takes them.
-//! Phase 3, with `YO_CLIENT_CPU=n` only, one client core: `--client-threads` threads on CPU n alone send Yos over the
+//! Phase 3, with `YO_CLIENT_CPU=n` only, one client core: `--client-threads` threads on CPU n alone send Yaos over the
 //! ring's established sessions through the core's whole send path (encrypt, sealed sender, saving the client's
 //! encrypted state file, HTTP), nothing received; everything else (the hub too) runs on the other CPUs. Each client
-//! then saves to its own state file, and the ring's first Yos (prekey fetch, PQXDH) are sent from CPU n too.
+//! then saves to its own state file, and the ring's first Yaos (prekey fetch, PQXDH) are sent from CPU n too.
 //! The hub runs in-process on a SQLite file (WAL), as in production. Results are printed and written as JSON.
 
 use oy_hub::config::{Config, Limits};
@@ -153,11 +153,11 @@ impl Peer {
                 assert_eq!(user, self.from, "unexpected sender at ring position {}", self.index);
                 assert!(
                     self.latest.is_none_or(|last| sent_at_ms > last),
-                    "duplicate or reordered Yo at {}",
+                    "duplicate or reordered Yao at {}",
                     self.index
                 );
                 self.latest = Some(sent_at_ms);
-                let started = self.receive_started.try_recv().expect("a send started for every decrypted Yo");
+                let started = self.receive_started.try_recv().expect("a send started for every decrypted Yao");
                 latency.record(decrypted.duration_since(started));
                 self.received += 1;
             }
@@ -248,7 +248,7 @@ fn main() {
     // ---- chats: a ring, each to the next ----
     let n = clients.len();
     let started = Instant::now();
-    // Each first Yo to a username: its lookup, prekey fetch and PQXDH, on the client CPU when there is one.
+    // Each first Yao to a username: its lookup, prekey fetch and PQXDH, on the client CPU when there is one.
     let mut first_latency = Latency::new();
     if let Some(cpu) = client_cpu {
         set_affinity(&[cpu]);
@@ -266,7 +266,7 @@ fn main() {
         assert_eq!(
             events.iter().filter(|event| matches!(event, Event::Message { content: Content::Yo, .. })).count(),
             1,
-            "warm-up Yo must arrive",
+            "warm-up Yao must arrive",
         );
     }
     for (_, client) in clients.iter_mut() {
@@ -283,7 +283,7 @@ fn main() {
     let ids: Vec<_> = clients.iter().map(|(_, client)| client.user_id().to_owned()).collect();
     let mut groups: Vec<Vec<Peer>> = (0..args.threads).map(|_| Vec::new()).collect();
     // Each ring hop is FIFO. Publish the monotonic start before sending, since the recipient
-    // can decrypt the Yo before the sender gets its HTTP response.
+    // can decrypt the Yao before the sender gets its HTTP response.
     let (starts, mut arrivals): (Vec<_>, Vec<_>) = (0..n).map(|_| mpsc::channel()).unzip();
     arrivals.rotate_right(1);
     for (((index, client), send_started), receive_started) in clients.into_iter().zip(starts).zip(arrivals) {
@@ -380,8 +380,8 @@ fn main() {
         "send": send_latency.lock().unwrap().json(),
         "yo_to_yo": yo_to_yo.json(),
     });
-    println!("end to end: {sent} Yos sent, {received} received, {dropped} dropped, {:.0} Yos/s", sent as f64 / e2e_s);
-    println!("Yo to Yo: p50 {:.1} ms, p99 {:.1} ms", yo_to_yo.percentile(0.50), yo_to_yo.percentile(0.99));
+    println!("end to end: {sent} Yaos sent, {received} received, {dropped} dropped, {:.0} Yaos/s", sent as f64 / e2e_s);
+    println!("Yao to Yao: p50 {:.1} ms, p99 {:.1} ms", yo_to_yo.percentile(0.50), yo_to_yo.percentile(0.99));
 
     // ---- phase 2: the hub alone ----
     // Each user with its device check, learned once as any sender would (spec 3.2), and its access key, as a contact
@@ -483,14 +483,14 @@ fn main() {
         let seconds = started.elapsed().as_secs_f64();
         let errors = http_errors.load(Ordering::Relaxed);
         println!(
-            "one client core: {} Yos sent, {errors} HTTP errors, {:.0} Yos/s, send p50 {:.1} ms, p99 {:.1} ms",
+            "one client core: {} Yaos sent, {errors} HTTP errors, {:.0} Yaos/s, send p50 {:.1} ms, p99 {:.1} ms",
             latencies.count,
             latencies.count as f64 / seconds,
             latencies.percentile(0.50),
             latencies.percentile(0.99),
         );
         println!(
-            "first Yo: p50 {:.1} ms, p99 {:.1} ms",
+            "first Yao: p50 {:.1} ms, p99 {:.1} ms",
             first_latency.percentile(0.50),
             first_latency.percentile(0.99)
         );
@@ -532,7 +532,7 @@ fn main() {
     let _ = std::fs::remove_dir_all(&states);
     for peer in &peers {
         let receiver = &peers[(peer.index + 1) % n];
-        assert_eq!(peer.sent, receiver.received, "mismatched Yo count on ring hop {}", peer.index);
+        assert_eq!(peer.sent, receiver.received, "mismatched Yao count on ring hop {}", peer.index);
     }
     assert_eq!((dropped, waiting, e2e_errors, errors), (0, 0, 0, 0), "load left drops, pending messages or errors");
 }

@@ -1,6 +1,6 @@
 //! Oblivious HTTP end to end (spec 4.1): the main flows with every request wrapped, media by tickets, each line its
 //! own connection; what the proxy sees is a bucket. The key-handing answers are taken unsigned (the wrapping is the
-//! hub's word), and a delivery of one Yo fills the smallest bucket with small envelopes.
+//! hub's word), and a delivery of one Yao fills the smallest bucket with small envelopes.
 
 use oyip::net::{api, limits};
 use std::sync::{Arc, Mutex};
@@ -62,13 +62,13 @@ fn yos_lookups_and_media_go_wrapped_and_padded() {
         b.client.after_sync().unwrap();
         a.client.sync(0).unwrap();
     }
-    // An established session: one Yo, one device.
+    // An established session: one Yao, one device.
     a.signed.1.lock().unwrap().clear();
     a.anonymous.1.lock().unwrap().clear();
     a.client.send_yo(&nb).unwrap();
     let delivered: Vec<_> = a.anonymous.1.lock().unwrap().clone();
     assert_eq!(delivered.len(), 1, "{delivered:?}");
-    assert_eq!(delivered[0].2, limits::OHTTP_PQ_REQUEST_BUCKETS[0], "a one-device Yo fills the smallest ML-KEM bucket");
+    assert_eq!(delivered[0].2, limits::OHTTP_PQ_REQUEST_BUCKETS[0], "a one-device Yao fills the smallest ML-KEM bucket");
     let events = b.client.sync(0).unwrap();
     assert!(events.iter().any(|e| matches!(e, Event::Message { content: Content::Yo, .. })), "{events:?}");
 
@@ -103,8 +103,8 @@ fn yos_lookups_and_media_go_wrapped_and_padded() {
     assert_eq!(a.client.dropped() + b.client.dropped(), 0);
 }
 
-/// The hub's clock (or the phone's) more than the OHTTP window off (Oy#2): a Yo wrapped then was refused for good and
-/// dropped while the app said "sent". Now the hub tells its time, the Yo goes again dated by it: each one arrives,
+/// The hub's clock (or the phone's) more than the OHTTP window off (Oy#2): a Yao wrapped then was refused for good and
+/// dropped while the app said "sent". Now the hub tells its time, the Yao goes again dated by it: each one arrives,
 /// with the clock ahead, behind and right again, nothing dropped.
 #[test]
 fn a_yo_while_the_clocks_are_minutes_apart_arrives() {

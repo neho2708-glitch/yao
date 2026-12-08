@@ -1,4 +1,4 @@
-//! yo: a Yo account on the command line. On a terminal it speaks to a person (text, `yo tui`); piped or with
+//! yo: a Yao account on the command line. On a terminal it speaks to a person (text, `yo tui`); piped or with
 //! `--json` every command prints one JSON value and `yo listen` one JSON line per event. Bots drive it (README.md).
 //!
 //!   yo [--profile NAME] [--state DIR] [--hub URL] [--hub-key KEY]… [--trust-root KEY]… [--zk-params PARAMS] [--ohttp-key CONFIG]…
@@ -43,15 +43,15 @@ const BUSY_WAIT: Duration = Duration::from_secs(30);
 /// The release (build.rs: the tag, else version.properties), e.g. 1.0.0-RC47.
 pub const VERSION: &str = env!("YO_VERSION");
 
-pub const HELP: &str = "Yo from your terminal: send Yos, keep friends, run bots.
+pub const HELP: &str = "Yao from your terminal: send Yaos, keep friends, run bots.
 
 USAGE
   yo <command> [flags]
-  yo NAME                 Send NAME a Yo
+  yo NAME                 Send NAME a Yao
   yo tui                  Open the app (also bare yo on a terminal)
 
 CORE COMMANDS
-  send       Send a Yo to a friend, user ID or group:ID (--photo JPEG, --media -)
+  send       Send a Yao to a friend, user ID or group:ID (--photo JPEG, --media -)
   friends    Friends and groups; friends add|remove NAME
   groups     Groups: create NAME MEMBER…, rename, add, remove, leave, accept
   requests   Requests from Strangers: list, accept|decline|block NAME, on|off
@@ -80,7 +80,7 @@ SYSTEM
   tui         Open the app
   commands    All commands, one per line (JSON when piped)
   doctor      Check the setup and the account
-  probe       Yo PING and time the answer
+  probe       Yao PING and time the answer
   completion  Tab completion: completion bash|zsh|fish
   version     Show the version
 
@@ -95,7 +95,7 @@ FLAGS
       --no-color    No color (or NO_COLOR)
       --profile NAME  Use another account: ~/.local/share/yo/profiles/NAME (YO_PROFILE)
       --state DIR   Account folder (YO_STATE; default ~/.local/share/yo); overrides --profile
-      --hub URL     Hub (YO_HUB; default https://hub.justyo.app)
+      --hub URL     Hub (YO_HUB; default https://hub.yao.example)
       --direct      Skip Oblivious HTTP (debugging only)
       --hub-key K…  --trust-root K…  --zk-params P  --ohttp-key C…  Keys to pin (built in for known hubs)
   -h, --help        Show help
@@ -176,7 +176,7 @@ const HELP_ENV: &str = "Environment: YO_PROFILE, YO_STATE, YO_HUB, YO_HUB_KEYS, 
 YO_OHTTP_KEYS (lists comma separated), YO_JSON=1, NO_COLOR, YO_HTTP3=0 (HTTP/2 only), YO_SMALL_ENVELOPES=1,
 YO_RECOVERY_LOOKUPS (default 10; a bot raises it), YO_TIMING=1 (timing notes on stderr)";
 
-/// The words that are commands: anything else as the first word is a friend to send a Yo to.
+/// The words that are commands: anything else as the first word is a friend to send a Yao to.
 const VERBS: &[&str] = &[
     "register",
     "signup",
@@ -403,7 +403,7 @@ pub fn print(kind: &str, outcome: Result<Value, Failure>) -> i32 {
     }
 }
 
-/// A word that names someone to send a Yo to.
+/// A word that names someone to send a Yao to.
 fn is_target(word: &str) -> bool {
     word.starts_with(yo_core::shared::GROUP_PREFIX)
         || (!word.starts_with('-')

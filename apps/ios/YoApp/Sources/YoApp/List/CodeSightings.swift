@@ -1,4 +1,4 @@
-// Yo codes the camera sees (Camera.codes): each asks once, as an opened invite link does. A code stays answered
+// Yao codes the camera sees (Camera.codes): each asks once, as an opened invite link does. A code stays answered
 // while it is in view, also after its alert was closed; out of view for `away` seconds (or the camera closed), it
 // may ask again.
 import Foundation

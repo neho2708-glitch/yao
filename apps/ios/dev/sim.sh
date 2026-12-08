@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Yo Dev in the iOS Simulator, on a Mac with Xcode (and XcodeGen, protoc, rustup with aarch64-apple-ios-sim):
+# Yao Dev in the iOS Simulator, on a Mac with Xcode (and XcodeGen, protoc, rustup with aarch64-apple-ios-sim):
 #   dev/sim.sh build              the core for the Simulator, then the app and its driver (dev/sim/project.yml)
 #   dev/sim.sh device NAME [TYPE] a Simulator of that name and type (iPhone-17-Pro; iPhone-Duo: the folding one), made
 #                                 once on the oldest iOS that has the type (the app's minimum, iOS 26, where it can), booted
@@ -8,15 +8,15 @@
 #                                 (started again when XCTest ends it)
 #   dev/sim.sh notify NAME        a push as the hub sends it, through the notification service's code (YoNotifyProbe:
 #                                 the Simulator runs no notification service itself), shown as it made it
-#   dev/sim.sh watch-build        the watch app and widgets for Yo Dev
+#   dev/sim.sh watch-build        the watch app and widgets for Yao Dev
 #   dev/sim.sh watch-test WATCH   the core for the watch Simulator, then the watch unit tests on WATCH
 #   dev/sim.sh watch-standalone   the core for the watch Simulator, then the watch as a device of its own (#31; never
 #                                 shipped: launch it with -yo_hub URL and the hub's pins)
 #   dev/sim.sh watch-device IPHONE WATCH   create and boot WATCH, paired with the named iPhone
-#   dev/sim.sh watch-install IPHONE WATCH  embed the last watch build in Yo Dev and install both apps
+#   dev/sim.sh watch-install IPHONE WATCH  embed the last watch build in Yao Dev and install both apps
 #   dev/sim.sh delete NAME        the Simulator gone again
 # XCODEGEN names XcodeGen when it is not on the PATH; dev/local.env (ignored) may set it, and RUSTUP_TOOLCHAIN when
-# the Mac's rustup has another toolchain than rust-toolchain.toml's. Yo Dev talks to the dev hub. Passkeys do not work
+# the Mac's rustup has another toolchain than rust-toolchain.toml's. Yao Dev talks to the dev hub. Passkeys do not work
 # in the Simulator (no team in the app's id for the passkey domain), nor does the iCloud Keychain sync; Face ID does
 # (Features ▸ Face ID, or `simctl spawn … notifyutil`). See README.md, iOS.
 set -euo pipefail
@@ -58,7 +58,7 @@ case ${1:-} in
     (cd "$project" && "${XCODEGEN:-xcodegen}" generate)
     xcodebuild -project "$project/YoWatch.xcodeproj" -scheme "$scheme" -configuration Debug -sdk watchsimulator \
       -destination "$destination" -derivedDataPath "$derived-watch" \
-      YO_COMPANION_BUNDLE=app.justyo.ios.dev YO_WATCH_BUNDLE=app.justyo.ios.dev.watchkitapp CODE_SIGN_IDENTITY=- ${archs[@]+"${archs[@]}"} "$action"
+      YO_COMPANION_BUNDLE=io.github.neho2708glitch.yao.ios.dev YO_WATCH_BUNDLE=io.github.neho2708glitch.yao.ios.dev.watchkitapp CODE_SIGN_IDENTITY=- ${archs[@]+"${archs[@]}"} "$action"
     ;;
   watch-device)
     phone=$(udid "${2:?usage: sim.sh watch-device IPHONE WATCH}")
@@ -98,7 +98,7 @@ print(next((key for key, pair in json.load(sys.stdin)["pairs"].items()
     [ -n "$watch" ] || { echo "No watch Simulator named $3" >&2; exit 1; }
     app=$derived/Build/Products/$config-iphonesimulator/YoApp.app
     watch_app=$derived-watch/Build/Products/Debug-watchsimulator/YoWatch.app
-    [ -d "$app" ] || { echo "Build Yo Dev with sim.sh build first" >&2; exit 1; }
+    [ -d "$app" ] || { echo "Build Yao Dev with sim.sh build first" >&2; exit 1; }
     [ -d "$watch_app" ] || { echo "Build YoWatch with sim.sh watch-build first" >&2; exit 1; }
     mkdir -p "$app/Watch"
     rm -rf "$app/Watch/YoWatch.app"
@@ -129,11 +129,11 @@ print(min(runtimes, key=lambda r: tuple(map(int, r["version"].split("."))))["ide
     xcrun simctl install "$(udid "$2")" "$derived/Build/Products/$config-iphonesimulator/YoNotifyProbe.app"
     ;;
   notify)
-    made=$(xcrun simctl launch --console-pty --terminate-running-process "$(udid "$2")" app.justyo.ios.dev.probe \
+    made=$(xcrun simctl launch --console-pty --terminate-running-process "$(udid "$2")" io.github.neho2708glitch.yao.ios.dev.probe \
       | tr -d '\r' | grep '^{' | tail -n 1)
     echo "$made"
     printf %s "$made" > "$derived/notify.apns"
-    xcrun simctl push "$(udid "$2")" app.justyo.ios.dev "$derived/notify.apns"
+    xcrun simctl push "$(udid "$2")" io.github.neho2708glitch.yao.ios.dev "$derived/notify.apns"
     ;;
   drive)
     # A failure XCTest records (an element gone while asked) ends the test, and xcodebuild then does not always exit:
@@ -158,7 +158,7 @@ print(min(runtimes, key=lambda r: tuple(map(int, r["version"].split("."))))["ide
     xcrun simctl delete "$(udid "$2")"
     ;;
   *)
-    sed -n '/^# Yo Dev/,/^# XCODEGEN/{ /^# XCODEGEN/!p; }' "$0" >&2
+    sed -n '/^# Yao Dev/,/^# XCODEGEN/{ /^# XCODEGEN/!p; }' "$0" >&2
     exit 2
     ;;
 esac

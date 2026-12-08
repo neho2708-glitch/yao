@@ -13,13 +13,13 @@ while todo:
             todo.append(dep["pkg"])
 crates = sorted((packages[i] for i in seen if packages[i]["source"]), key=lambda p: (p["name"], p["version"]))
 out = [
-    f"Source: https://github.com/YoAgain/yo/tree/{commit}{dirty}",
+    f"Source: https://github.com/neho2708-glitch/yao/tree/{commit}{dirty}",
     "",
-    "Yo",
+    "Yao",
     "==",
     (root / "LICENSE.md").read_text().strip(),
     "",
-    "The name Yo, its logo and its sound are not covered by this licence.",
+    "The name Yao, its logo and its sound are not covered by this licence.",
     "",
     "libsignal and Oy",
     "================",

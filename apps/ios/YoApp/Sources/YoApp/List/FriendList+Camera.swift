@@ -374,8 +374,8 @@ extension FriendList {
     Task.detached(priority: .utility) { try? FileManager.default.removeItem(at: url) }
   }
 
-  /// A picked video: trimmed first where it is longer than a Yo's (closed, left out; where it cannot cut, refused),
-  /// shown with its first frame, and exported to a Yo's limits in the background (which removes the source).
+  /// A picked video: trimmed first where it is longer than a Yao's (closed, left out; where it cannot cut, refused),
+  /// shown with its first frame, and exported to a Yao's limits in the background (which removes the source).
   func pickedVideo(_ url: URL) async -> Picked? {
     var source = url
     if let seconds = await MediaFile.length(of: url), !MediaFile.fits(seconds) {

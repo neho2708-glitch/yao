@@ -1,4 +1,4 @@
-// A Yo notification as a message from its sender (communication notification, look "E" of 2026-11-23): the sender's
+// A Yao notification as a message from its sender (communication notification, look "E" of 2026-11-23): the sender's
 // name as title, an Amethyst circle with their initial (a group's: its own), so Focus, Siri announce and CarPlay see a
 // person. Made from the notification's userInfo (ShareBridge.yo), so any place that hands one to iOS can apply it. The
 // picture is drawn here, nothing is fetched; the donation stays on the phone.

@@ -1,11 +1,11 @@
-// Passkeys with the PRF extension (spec 2.4) for justyo.app: make one, or ask one for its PRF output on a salt.
+// Passkeys with the PRF extension (spec 2.4) for yao.example: make one, or ask one for its PRF output on a salt.
 import AuthenticationServices
 import CryptoKit
 
 @MainActor
 final class Passkeys: NSObject {
   /// The relying party: the domain whose apple-app-site-association names this app (YoApp/Entitlements.plist).
-  static let domain = "justyo.app"
+  static let domain = "yao.example"
 
   struct Answer {
     let credentialID: Data

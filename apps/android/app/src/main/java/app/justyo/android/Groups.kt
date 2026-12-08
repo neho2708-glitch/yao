@@ -94,7 +94,7 @@ fun GroupSheet(model: YoViewModel, state: AppState, onClose: () -> Unit) = YoSys
 private enum class FriendAction { BLOCK, RENAME, LEAVE }
 
 /**
- * A long press on a bar, as iOS's menu: what waits to be sent and the last Yo (greyed), then a friend's Block, Report
+ * A long press on a bar, as iOS's menu: what waits to be sent and the last Yao (greyed), then a friend's Block, Report
  * (Spam, Abuse, Something Else) and Remove; a group's Members, Rename and Leave. A report asks to block too.
  * [leaving]: a group's swipe, straight to the menu's own Leave question without the sheet.
  */

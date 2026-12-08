@@ -40,11 +40,11 @@
   ],
   "groups": [
     {
-      "name": "Yo",
+      "name": "Yao",
       "layers": [
         {
-          "name": "Yo",
-          "image-name": "Yo.svg",
+          "name": "Yao",
+          "image-name": "Yao.svg",
           "glass": true,
           "fill-specializations": [
             {

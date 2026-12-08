@@ -8,7 +8,7 @@ import UIKit
   var scene = "list"
   private var link: CADisplayLink?
   private var previous: CFTimeInterval?
-  private let queue = DispatchQueue(label: "app.justyo.diagnostics", qos: .utility)
+  private let queue = DispatchQueue(label: "io.github.neho2708glitch.yao.diagnostics", qos: .utility)
   struct Entry: Codable, Sendable {
     var kind = "hitch"
     let scene: String

@@ -1,5 +1,5 @@
 [Unit]
-Description=All Yo executors
+Description=All Yao executors
 
 [Slice]
 MemoryMax=512M

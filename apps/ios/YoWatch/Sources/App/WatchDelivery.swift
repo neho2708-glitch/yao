@@ -9,7 +9,7 @@ import Synchronization
                    errorHandler: ((any Error) -> Void)?)
 }
 
-/// What a tap on a friend came to. "Sent Yo!" only once the iPhone said it went.
+/// What a tap on a friend came to. "Sent Yao!" only once the iPhone said it went.
 enum WatchSendOutcome: Equatable, Sendable {
   /// The iPhone sent it.
   case sent
@@ -20,9 +20,9 @@ enum WatchSendOutcome: Equatable, Sendable {
 
   var text: String {
     switch self {
-    case .sent: "Sent Yo!"
+    case .sent: "Sent Yao!"
     case .notSent: "Not Sent"
-    case .noPhone: "Couldn't Yo"
+    case .noPhone: "Couldn't Yao"
     }
   }
 }
@@ -43,7 +43,7 @@ private final class Once: Sendable {
     while session.isActivated, !session.isReachable, ContinuousClock.now < reachableDeadline {
       do { try await Task.sleep(for: .milliseconds(50)) } catch { return .noPhone }
     }
-    // Only a live message the iPhone answers: a queued transfer would say "sent" for a Yo that goes hours later or
+    // Only a live message the iPhone answers: a queued transfer would say "sent" for a Yao that goes hours later or
     // never (#31).
     guard session.isActivated, session.isReachable else { return .noPhone }
     let message: [String: Any] = ["yo": to, "back": back, "id": UUID().uuidString, "at": Date().timeIntervalSince1970]

@@ -18,7 +18,7 @@ extension FriendList {
       var modelPaused = false
       /// Something to it did not go: a tap retries it (the core's `ListRow.unsent`).
       var modelUnsent = false
-      /// What the bar's one line tells (the core's): the title, or the Yos that came after it.
+      /// What the bar's one line tells (the core's): the title, or the Yaos that came after it.
       var modelLine: ListLine = .title
       /// Photos and videos on their way out; the ring at the bar's left undoes them.
       var outgoing: [Outgoing] = []
@@ -26,7 +26,7 @@ extension FriendList {
       var countdownStarted: Date?
       /// The already-counted batch, visible after undo ends until its sends finish.
       var sendingBatch: (id: UUID, count: Int, items: [Outgoing])?
-      /// The photos a "Sent Yo" confirms: they stay beside it and go when its words go.
+      /// The photos a "Sent Yao" confirms: they stay beside it and go when its words go.
       var sentStack: [Outgoing] = []
       /// The undo time: `sendDelay`, or the friend's "Undo Before Sending".
       var seconds = FriendList.sendDelay
@@ -93,7 +93,7 @@ extension FriendList {
     if cameraOn && picked.isEmpty { Haptic.shutter() } else { Haptic.tap() }
     if !cameraOn { Haptic.sendClick() }
     let library = cameraOn ? picked : []
-    // "Undo Before Sending" (Per Contact): the Yo waits under the ring as a photo does; a tap on it keeps it here.
+    // "Undo Before Sending" (Per Contact): the Yao waits under the ring as a photo does; a tap on it keeps it here.
     if !cameraOn && library.isEmpty, let own = friends.all.first(where: { $0.key == friend.key }), own.undoFirst {
       let (inbox, accounts, friends) = (inbox, accounts, friends)
       run(friend, BarSendText.sentYo, seconds: own.undoSeconds) { _ in
@@ -157,7 +157,7 @@ extension FriendList {
     }
   }
 
-  /// What did not go to `friend` goes again now: photos and videos in line, and Yos kept in the inbox.
+  /// What did not go to `friend` goes again now: photos and videos in line, and Yaos kept in the inbox.
   func retryUnsent(_ friend: Friend) {
     Haptic.tap()
     outbox.retryNow(to: friend.target)
@@ -165,7 +165,7 @@ extension FriendList {
     Problems.shared.resolve(.notSent)
   }
 
-  /// The bars of what waits after a failed try (photos, videos, Yos) say so until it went; one that went later
+  /// The bars of what waits after a failed try (photos, videos, Yaos) say so until it went; one that went later
   /// tells it.
   func syncUnsent() {
     var now: Set<String> = []
@@ -182,10 +182,10 @@ extension FriendList {
     if now.isEmpty { Problems.shared.resolve(.notSent) }
   }
 
-  /// The Yo a person's add sends (a contact typed in, a request accepted, a group made): "Sent Yo" where the bar
+  /// The Yao a person's add sends (a contact typed in, a request accepted, a group made): "Sent Yao" where the bar
   /// stands, then it rises (`yo_ui::list`); if it does not go, the bar says why instead and stays.
   func yoNow(_ bar: Friend) async {
-    syncListFriends()  // the list model has the bar before its Yo is told
+    syncListFriends()  // the list model has the bar before its Yao is told
     showSent(to: bar, BarSendText.sentYo, thenOnTop: true)
     if let problem = await inbox.send(to: bar, accounts: accounts, friends: friends) {
       if problem == Inbox.groupEmpty { emptyGroup = bar }
@@ -195,7 +195,7 @@ extension FriendList {
     }
   }
 
-  /// The first Yo ever sent from this phone: what the friend gets, and how to get a Yo back with notifications off.
+  /// The first Yao ever sent from this phone: what the friend gets, and how to get a Yao back with notifications off.
   func sentYo() async {
     guard !UserDefaults.standard.bool(forKey: Self.firstYoKey) else { return }
     UserDefaults.standard.set(true, forKey: Self.firstYoKey)
@@ -403,7 +403,7 @@ extension FriendList {
           bar.sendingBatch = nil
         }
         // A request past the hub's bucket (spec 3.3) is not sent yet: it waits by itself, at once with their yes, and
-        // the bar says so, as for a Yo sent at once.
+        // the bar says so, as for a Yao sent at once.
         if !failed, let user = friend.user, let client = accounts.client,
           (try? await Hub.run({ client.requestHeld(user: user) })) == true
         {
@@ -487,7 +487,7 @@ extension FriendList {
     showSent(to: friend, BarSendText.canceled)
   }
 
-  /// Yos sent from outside the list (IntentSent), oldest first: the newest ends on top.
+  /// Yaos sent from outside the list (IntentSent), oldest first: the newest ends on top.
   func takeIntentSent() {
     guard scenePhase == .active else { return }
     for sent in IntentSent.take() {

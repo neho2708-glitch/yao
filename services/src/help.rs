@@ -1,4 +1,4 @@
-//! The picture for a user who Yos a bridge and is not connected: how to, with a QR code and the address to read. Drawn
+//! The picture for a user who Yaos a bridge and is not connected: how to, with a QR code and the address to read. Drawn
 //! once at the start, the same for everyone.
 
 use crate::gatekeeper::action::MAX_PICTURE;

@@ -24,7 +24,7 @@ class LinkCodeTest {
         assertNull(parseLinkOffer("YO-LINK2:$id.$key"))
         assertFalse(isLinkCode("yo-link3:$id.$key"))
         assertFalse(isLinkCode("yo-linker:abc.def"))
-        assertFalse(isLinkCode("https://justyo.co/Mia"))
+        assertFalse(isLinkCode("https://yao.example/Mia"))
         assertFalse(isLinkCode(""))
     }
 }

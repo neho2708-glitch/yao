@@ -1,4 +1,4 @@
-// Pictures Yo makes itself (e.g. GroupNotice): a square in Yo's look, "Yo" on top and one sentence whose people are in
+// Pictures Yao makes itself (e.g. GroupNotice): a square in Yao's look, "Yao" on top and one sentence whose people are in
 // Sunflower and groups underlined. Rendered to JPEG and sent as any photo.
 import SwiftUI
 
@@ -37,7 +37,7 @@ struct YoCard: View {
       .frame(width: Self.side, height: Self.side)
       .background(Color.amethyst)
       .overlay(alignment: .top) {
-        Text("Yo").font(.custom("Montserrat-Bold", size: 96)).foregroundStyle(.white).padding(.top, 70)
+        Text("Yao").font(.custom("Montserrat-Bold", size: 96)).foregroundStyle(.white).padding(.top, 70)
       }
   }
 

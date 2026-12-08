@@ -25,7 +25,7 @@ struct RecoveryHelpSheet: View {
             .foregroundStyle(.secondary)
           item(
             "key.icloud.fill", tr("iCloud Keychain"),
-            tr("Your account key is saved in iCloud Keychain, so your other Apple devices can sign in to Yo."))
+            tr("Your account key is saved in iCloud Keychain, so your other Apple devices can sign in to Yao."))
           item(
             "faceid", tr("Passkey"),
             tr("Optionally, back up your account key with a passkey. Face ID or your password manager unlocks it on a new device."))
@@ -34,9 +34,9 @@ struct RecoveryHelpSheet: View {
             tr("Optionally, keep a recovery key. Enter it on another device to get your account back."))
           item(
             "arrow.triangle.2.circlepath.icloud.fill", tr("Account Backup"),
-            tr("Your contacts, groups and settings are kept on Yo’s server, encrypted with a key made from your account key, so a new device finds them again. Yos, photos and videos aren’t backed up."))
+            tr("Your contacts, groups and settings are kept on Yao’s server, encrypted with a key made from your account key, so a new device finds them again. Yaos, photos and videos aren’t backed up."))
           Text(
-            tr("Account Backup is end-to-end encrypted. Yo’s server stores it but can’t read it.")
+            tr("Account Backup is end-to-end encrypted. Yao’s server stores it but can’t read it.")
           )
           .font(.footnote)
           .foregroundStyle(.secondary)

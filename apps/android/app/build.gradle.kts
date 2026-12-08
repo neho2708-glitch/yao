@@ -25,7 +25,7 @@ val yoSource = providers.gradleProperty("yoSource").getOrElse("fdroid")
     .also { require(it == "fdroid" || it == "github") { "yoSource '$it' is not fdroid or github" } }
 // Firebase normally gets these resources from the Google Services plugin. Emit them only when google-services.json
 // (ignored: CI writes it from the secret GOOGLE_SERVICES_JSON, a dev copies it; README: Push) is present, so builds
-// without Firebase use the same variant. Each variant takes the client of its own package: release app.justyo.android,
+// without Firebase use the same variant. Each variant takes the client of its own package: release io.github.neho2708glitch.yao,
 // debug app.justyo.android.dev.
 val deviceSoak = providers.gradleProperty("yoDeviceSoak").map(String::toBoolean).getOrElse(false)
 val firebaseConfig = layout.projectDirectory.file("google-services.json")
@@ -52,14 +52,14 @@ android {
     compileSdk { version = release(37) { minorApiLevel = 2 } }
     buildToolsVersion = "37.0.0"
     defaultConfig {
-        applicationId = "app.justyo.android"
-        manifestPlaceholders["yoAppLabel"] = "Yo"
+        applicationId = "io.github.neho2708glitch.yao"
+        manifestPlaceholders["yoAppLabel"] = "Yao"
         minSdk = 34
         targetSdk = 37
         versionCode = yoVersionCode
         versionName = yoVersionName
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
-        buildConfigField("String", "HUB", "\"https://dev.justyo.app\"")  // debug and the device QA build: the dev hub
+        buildConfigField("String", "HUB", "\"https://dev.yao.example\"")  // debug and the device QA build: the dev hub
         // Debug and QA builds say "android/0<build>": digits (OyIP 4.1), 13 of them, not a Play build's minute, so the
         // admin never takes one as the newest; min_build compares its minute.
         buildConfigField("String", "YO_APP", "\"android/0$yoBuild\"")
@@ -109,7 +109,7 @@ android {
             optimization { enable = true }
             proguardFiles("proguard-rules.pro")
             // The store app talks to the live hub, as the iOS App Store and TestFlight build; Hub.kt has its pins.
-            if (!deviceSoak) buildConfigField("String", "HUB", "\"https://hub.justyo.app\"")
+            if (!deviceSoak) buildConfigField("String", "HUB", "\"https://hub.yao.example\"")
             if (!deviceSoak) buildConfigField("String", "YO_APP", "\"android/$yoBuild\"")
         }
     }
@@ -136,7 +136,7 @@ dependencies {
     implementation("androidx.glance:glance-appwidget:1.2.0")
     implementation("androidx.work:work-runtime-ktx:2.12.0")
     "playImplementation"("com.google.android.play:integrity:1.6.0")
-    // The invite a justyo.co/NAME Play link carries, read once on the first start (none in F-Droid's build).
+    // The invite a yao.example/NAME Play link carries, read once on the first start (none in F-Droid's build).
     "playImplementation"("com.android.installreferrer:installreferrer:2.2")
     "playImplementation"("com.google.firebase:firebase-messaging:26.0.2")
     "flossImplementation"("org.unifiedpush.android:connector:3.3.6")
@@ -173,10 +173,10 @@ androidComponents {
     onVariants { variant ->
         val play = variant.flavorName == "play"
         if (deviceSoak) {
-            variant.applicationId.set("app.justyo.android.dev.soak")
-            variant.manifestPlaceholders.put("yoAppLabel", "Yo Device QA")
+            variant.applicationId.set("io.github.neho2708glitch.yao.dev.soak")
+            variant.manifestPlaceholders.put("yoAppLabel", "Yao Device QA")
         } else if (variant.buildType == "debug") {
-            variant.manifestPlaceholders.put("yoAppLabel", if (play) "Yo Dev" else "Yo Dev FLOSS")
+            variant.manifestPlaceholders.put("yoAppLabel", if (play) "Yao Dev" else "Yao Dev FLOSS")
         }
         variant.resValues.put(variant.makeResValueKey("string", "shortcut_target_package"),
             variant.applicationId.map { com.android.build.api.variant.ResValue(it) })

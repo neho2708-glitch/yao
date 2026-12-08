@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Settings' texts (#39), the only part of Yo in more languages: each res/values-<code>/settings.xml has them
-     all (dev/check-settings-l10n.py). The core (strings.xml) stays English; "Yo" is never translated. -->
+<!-- Settings' texts (#39), the only part of Yao in more languages: each res/values-<code>/settings.xml has them
+     all (dev/check-settings-l10n.py). The core (strings.xml) stays English; "Yao" is never translated. -->
 <resources>
     <string name="about_and_licenses">About &amp; Legal</string>
-    <string name="about_operated_by">Operated by Christopher Eller</string>
+    <string name="about_operated_by">Source: github.com/neho2708-glitch/yao</string>
     <string name="about_version">Version</string>
     <string name="about_website">Website</string>
-    <string name="about_yo_by">Yo by Or Arbel</string>
+    <string name="about_yo_by">Yao. Based on Yao by YoAgain (MIT)</string>
     <string name="account_backup">Account Backup</string>
-    <string name="allow_yo_requests">Allow Yo Requests</string>
+    <string name="allow_yo_requests">Allow Yao Requests</string>
     <string name="backup_failed">Failed</string>
     <string name="backup_just_now">Just now</string>
     <string name="backup_pending">Pending</string>
@@ -16,7 +16,7 @@
     <string name="backup_yesterday">Yesterday</string>
     <string name="block_contact">Block Contact</string>
     <string name="block_contact_more">Block Contact…</string>
-    <string name="block_their_yos">You won’t get their Yos.</string>
+    <string name="block_their_yos">You won’t get their Yaos.</string>
     <string name="blocked_contacts">Blocked Contacts</string>
     <string name="clear_verification">Clear Verification</string>
     <string name="compare_code">Compare Code</string>
@@ -42,21 +42,21 @@
     <string name="md_active_yesterday">active yesterday</string>
     <string name="md_add">Add</string>
     <string name="md_add_device">Add Device</string>
-    <string name="md_add_message">%1$s can Yo you and you can Yo %1$s.</string>
+    <string name="md_add_message">%1$s can Yao you and you can Yao %1$s.</string>
     <string name="md_add_title">Add %1$s?</string>
     <string name="md_already_used">This code was already used. Make a new one on the new device.</string>
-    <string name="md_confirm_message">This device gets access to your account: your name, friends and Yos. Only continue if the code is on a device in front of you.</string>
+    <string name="md_confirm_message">This device gets access to your account: your name, friends and Yaos. Only continue if the code is on a device in front of you.</string>
     <string name="md_confirm_title">Link this device?</string>
     <string name="md_devices">Devices</string>
     <string name="md_devices_count">%1$d of 16 Devices</string>
     <string name="md_expired_other">This code expired. Make a new one on the new device.</string>
     <string name="md_feedback">Feedback</string>
-    <string name="md_invalid_code">That isn’t a current Yo link code.</string>
+    <string name="md_invalid_code">That isn’t a current Yao link code.</string>
     <string name="md_left_footer">Left-Handed swaps the bars’ sides and moves Settings to the bottom right.</string>
     <string name="md_look">Look</string>
     <string name="md_my_code">My Code</string>
     <string name="md_paste_code">Paste Code Instead</string>
-    <string name="md_remove_message">It gets signed out and can’t send or get Yos until it’s linked again.</string>
+    <string name="md_remove_message">It gets signed out and can’t send or get Yaos until it’s linked again.</string>
     <string name="md_remove_title">Remove %1$s?</string>
     <string name="md_scan">Scan</string>
     <string name="md_scan_again">Scan Again</string>
@@ -92,8 +92,8 @@
     <string name="problem_needs_screen_lock">Needs a Screen Lock</string>
     <string name="recovery_copied">Copied</string>
     <string name="recovery_copy">Copy</string>
-    <string name="recovery_help_backup">Your contacts, groups and settings are kept on Yo’s server, encrypted with a key made from your account key, so a new phone finds them again. Yos, photos and videos aren’t backed up.</string>
-    <string name="recovery_help_footer">Account Backup is end-to-end encrypted. Yo’s server stores it but can’t read it.</string>
+    <string name="recovery_help_backup">Your contacts, groups and settings are kept on Yao’s server, encrypted with a key made from your account key, so a new phone finds them again. Yaos, photos and videos aren’t backed up.</string>
+    <string name="recovery_help_footer">Account Backup is end-to-end encrypted. Yao’s server stores it but can’t read it.</string>
     <string name="recovery_help_intro">Your account is protected by an account key that only your devices hold.</string>
     <string name="recovery_help_key">Optionally, keep a recovery key. Enter it on any phone to get your account back.</string>
     <string name="recovery_help_passkey">Optionally, back up your account key with a passkey. Your screen lock or your password manager unlocks it on a new phone.</string>
@@ -103,10 +103,10 @@
     <string name="services_connected_since">Connected since %1$s</string>
     <string name="services_connecting">Connecting…</string>
     <string name="services_disconnect">Disconnect</string>
-    <string name="services_disconnect_message">%1$s can’t Yo you any more and forgets your account. You can connect it again later.</string>
+    <string name="services_disconnect_message">%1$s can’t Yao you any more and forgets your account. You can connect it again later.</string>
     <string name="services_disconnect_title">Disconnect %1$s?</string>
     <string name="services_disconnecting">Disconnecting…</string>
-    <string name="services_footer">A connected service can Yo you and sees the Yos you send it.</string>
+    <string name="services_footer">A connected service can Yao you and sees the Yaos you send it.</string>
     <string name="services_footer_none">Services you connect, like IFTTT, show here.</string>
     <string name="services_none">No Connected Services</string>
     <string name="services_title">Services</string>
@@ -123,7 +123,7 @@
     <string name="settings_hide_key">Hide Key</string>
     <string name="settings_language">Language</string>
     <string name="settings_language_auto">Auto</string>
-    <string name="settings_leaving_yo">Leaving Yo for good?</string>
+    <string name="settings_leaving_yo">Leaving Yao for good?</string>
     <string name="settings_link">Link</string>
     <string name="settings_md_android">Android</string>
     <string name="settings_md_apple_watch">Apple Watch</string>
@@ -166,15 +166,15 @@
     <string name="status_push_via">Push Via</string>
     <string name="status_ready">Ready</string>
     <string name="status_server">Server</string>
-    <string name="status_total_yos">Total Yos</string>
+    <string name="status_total_yos">Total Yaos</string>
     <string name="status_usage">Usage</string>
-    <string name="status_yos">Yos</string>
+    <string name="status_yos">Yaos</string>
     <string name="support_empty_title">How can we help?</string>
-    <string name="support_message">Message the Yo team</string>
+    <string name="support_message">Message the Yao team</string>
     <string name="support_offline">Couldn’t refresh the conversation. Your messages are kept here.</string>
     <string name="support_privacy">Not end-to-end encrypted</string>
     <string name="technical_details">Technical Details</string>
-    <string name="top_friend">Most Yos With</string>
+    <string name="top_friend">Most Yaos With</string>
     <string name="turn_off_passkey_message">Delete the passkey in your password manager too.</string>
     <string name="turn_off_recovery_key">Turn Off Recovery Key?</string>
     <string name="turn_off_recovery_key_google">Your saved recovery key will stop working. Only your Google backup will remain. If you lose access to it, you may lose your account.</string>
@@ -182,11 +182,11 @@
     <string name="type_to_confirm">Type %1$s to confirm.</string>
     <string name="ui_account">Account</string>
     <string name="ui_account_key">Account Key</string>
-    <string name="ui_anonymous_crash_reports_include_android_version_os_exit_reason_an">Anonymous crash and error reports: code details, build, Android version and model. No account, names, Yos or photos. While off, they stay on this phone.</string>
+    <string name="ui_anonymous_crash_reports_include_android_version_os_exit_reason_an">Anonymous crash and error reports: code details, build, Android version and model. No account, names, Yaos or photos. While off, they stay on this phone.</string>
     <string name="ui_anyone_with_this_key_can_sign_in_as_you_keep_it_safe_and_don">Anyone with this key can sign in as you. Keep it safe and don’t share it.</string>
     <string name="ui_back">Back</string>
     <string name="ui_blocked">Blocked</string>
-    <string name="ui_blocked_friends_can_t_send_you_yos_tap_unblock_to_unblock">Blocked friends can’t send you Yos. Tap Unblock to unblock.</string>
+    <string name="ui_blocked_friends_can_t_send_you_yos_tap_unblock_to_unblock">Blocked friends can’t send you Yaos. Tap Unblock to unblock.</string>
     <string name="ui_changed_confirm_before_sending">Changed — confirm before sending</string>
     <string name="ui_checking">Checking…</string>
     <string name="ui_confirm_it_s_you">Confirm it’s you</string>
@@ -198,7 +198,7 @@
     <string name="ui_deleted">Deleted</string>
     <string name="ui_direct">Direct</string>
     <string name="ui_encryption">Encryption</string>
-    <string name="ui_every_yo_photo_and_video_is_end_to_end_encrypted_only_you_an">Every Yo, photo and video is end-to-end encrypted. Only you and your friends can open them.</string>
+    <string name="ui_every_yo_photo_and_video_is_end_to_end_encrypted_only_you_an">Every Yao, photo and video is end-to-end encrypted. Only you and your friends can open them.</string>
     <string name="ui_friends">Friends</string>
     <string name="ui_hub">Hub</string>
     <string name="ui_hub_connected">Hub Connected</string>
@@ -212,7 +212,7 @@
     <string name="ui_no_chat_yet">No Chat Yet</string>
     <string name="ui_no_reply">No reply</string>
     <string name="ui_not_checked">Not checked</string>
-    <string name="ui_on_yo">On Yo</string>
+    <string name="ui_on_yo">On Yao</string>
     <string name="ui_post_quantum">Post-Quantum</string>
     <string name="ui_privacy_relay">Privacy Relay</string>
     <string name="ui_round_trip">Round Trip</string>
@@ -230,8 +230,8 @@
     <string name="ui_verified_contacts">Verified Contacts</string>
     <string name="ui_waiting">Waiting</string>
     <string name="ui_yes">Yes</string>
-    <string name="ui_yo_is_mit_licensed_this_app_includes_libsignal_licensed_unde">Yo is MIT licensed. This app includes libsignal, licensed under AGPL-3.0. Complete corresponding source: this repository, including the uncommitted Android changes for this development build.</string>
-    <string name="ui_yo_team">Yo Team</string>
+    <string name="ui_yo_is_mit_licensed_this_app_includes_libsignal_licensed_unde">Yao is MIT licensed. This app includes libsignal, licensed under AGPL-3.0. Complete corresponding source: this repository, including the uncommitted Android changes for this development build.</string>
+    <string name="ui_yo_team">Yao Team</string>
     <string name="unblock_name">Unblock %1$s?</string>
     <plurals name="undo_seconds"><item quantity="one">Wait %1$d Second</item><item quantity="other">Wait %1$d Seconds</item></plurals>
     <string name="verified">Verified</string>

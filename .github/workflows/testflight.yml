@@ -156,9 +156,9 @@ jobs:
           path: .oad
 
       # OAD's App Intents metadata knows one system protocol (WidgetConfiguration) and leaves LiveActivityIntent out,
-      # which Xcode writes as com.apple.link.systemProtocol.SessionStarting. Without it the system runs Send Yo and Yo
-      # Back from a control in YoControls, where no Live Activity may start ("Sent Yo! to Mia" never showed;
-      # liveactivitiesd: "Target does not include NSSupportsLiveActivities"), and the list never heard of the Yo. With
+      # which Xcode writes as com.apple.link.systemProtocol.SessionStarting. Without it the system runs Send Yao and Yao
+      # Back from a control in YoControls, where no Live Activity may start ("Sent Yao! to Mia" never showed;
+      # liveactivitiesd: "Target does not include NSSupportsLiveActivities"), and the list never heard of the Yao. With
       # it they run in the app's process. Patched into this checkout only; fails if the tool changed.
       - name: OAD, LiveActivityIntent metadata
         run: |
@@ -187,7 +187,7 @@ jobs:
           EOF
 
       # OAD trains App Shortcuts for CFBundleDevelopmentRegion only (Metadata.appintents/nlu, "trained for en"), so
-      # Siri in German answered "Die App „Yo“ unterstützt diesen Vorgang mit Siri nicht". Xcode's
+      # Siri in German answered "Die App „Yao“ unterstützt diesen Vorgang mit Siri nicht". Xcode's
       # appintentsnltrainingprocessor (in this runner's Xcode) trains every localization: the development region in
       # Metadata.appintents/nlu, each <lang>.lproj with an AppShortcuts.strings in <lang>.lproj/nlu.appintents. With
       # XCODE_NLTRAINING set, the tool's training step runs Xcode's, with the arguments of Xcode's release build
@@ -267,9 +267,9 @@ jobs:
           python3 -I -m py_compile .oad/tools/asc.py
 
       # OAD signs only the capabilities it knows (push, Sign in with Apple, Associated Domains, App Group); the app also
-      # asks for Communication Notifications (a Yo shown as a message from its sender, Siri announce, CarPlay) and Siri
-      # (SiriKit messaging: send, read, mark read) and CarPlay Communication (managed by Apple, granted for Yo and
-      # enabled in the developer portal: Yos announced and answered in CarPlay). Each is signed on the app as its profile grants it (enabled on the
+      # asks for Communication Notifications (a Yao shown as a message from its sender, Siri announce, CarPlay) and Siri
+      # (SiriKit messaging: send, read, mark read) and CarPlay Communication (managed by Apple, granted for Yao and
+      # enabled in the developer portal: Yaos announced and answered in CarPlay). Each is signed on the app as its profile grants it (enabled on the
       # app id); one the profile does not grant is left out with a warning (the notification then shows plainly, the
       # sender's name as title). Patched into this checkout only; fails if the tool changed.
       - name: OAD, Communication Notifications, Siri, CarPlay and App Attest entitlements
@@ -471,7 +471,7 @@ jobs:
 
       # Communication Notifications and Siri (SiriKit messaging, CarPlay) on the app id, through the API with the same key:
       # once, the first time; the app's App Store profile is then deleted so ship.sh makes it anew with both granted.
-      # When the API refuses one, a warning: the owner enables it in the developer portal (Identifiers > app.justyo.ios)
+      # When the API refuses one, a warning: the owner enables it in the developer portal (Identifiers > io.github.neho2708glitch.yao.ios)
       # and the build is signed without it meanwhile (the asc.py patch above).
       - name: Communication Notifications and Siri on the app id
         env:
@@ -482,7 +482,7 @@ jobs:
           import sys
           sys.path.insert(0, sys.argv[1])
           import asc
-          identifier = "app.justyo.ios"
+          identifier = "io.github.neho2708glitch.yao.ios"
           bid = asc.bundle_id(identifier)
           have = {c["attributes"]["capabilityType"]
                   for c in asc.call("GET", f"/v1/bundleIds/{bid}/bundleIdCapabilities")["data"]}
@@ -538,8 +538,8 @@ jobs:
           ls -d "$SSU_RESOURCES"
           # Xcode in place of the Linux SDK and its stand-ins.
           # dev/actool.sh: Xcode's actool, keeping Info.plist's alternate icons through the merge of its partial plist,
-          # compiling the controls' Yo symbols (Resources/Symbols.xcassets) into YoControls, and assembling the iMessage
-          # sticker pack YoStickers.appex (dev/stickers.sh; ship.sh registers app.justyo.ios.stickers and its profile).
+          # compiling the controls' Yao symbols (Resources/Symbols.xcassets) into YoControls, and assembling the iMessage
+          # sticker pack YoStickers.appex (dev/stickers.sh; ship.sh registers io.github.neho2708glitch.yao.ios.stickers and its profile).
           export REAL_ACTOOL=$(xcrun -f actool) ACTOOL=$PWD/../dev/actool.sh DARWIN_SDK=$(dirname "$DEVELOPER_DIR")
           export XCODE_VERSION=$(xcodebuild -version | sed -n 's/^Xcode //p') XCODE_BUILD=$(xcodebuild -version | sed -n 's/^Build version //p')
           # The app and its extensions stripped before signing, their dSYMs kept (step "OAD, symbols stripped …").
@@ -548,7 +548,7 @@ jobs:
 
       # The app and its extensions share the account's state through the App Group (SharedState.swift); without it in
       # their profiles (the group not attached to their app ids in the developer portal) the notification service
-      # names nobody and every push says only "Yo". Fatal, before the upload: such a build does not go to testers.
+      # names nobody and every push says only "Yao". Fatal, before the upload: such a build does not go to testers.
       # The sticker pack (YoStickers, dev/stickers.sh) has no code and reads no state: it needs no group.
       - name: App Group
         working-directory: apps/ios/YoApp
@@ -564,14 +564,14 @@ jobs:
               profile = plistlib.loads(raw[raw.index(b"<?xml"):raw.rindex(b"</plist>") + 8])
               groups = profile["Entitlements"].get("com.apple.security.application-groups", [])
               print(f"{bundle.name}: {groups}")
-              if "group.app.justyo.ios" not in groups:
-                  print(f"::error::{bundle.name}: no App Group group.app.justyo.ios in its profile")
+              if "group.io.github.neho2708glitch.yao.ios" not in groups:
+                  print(f"::error::{bundle.name}: no App Group group.io.github.neho2708glitch.yao.ios in its profile")
                   missing = True
           sys.exit(1 if missing else 0)
           EOF
 
-      # Invite links (justyo.co/NAME, a scanned Yo QR code) open the app only if its signature carries
-      # applinks:justyo.co, which the profile grants only with Associated Domains on the app id. Fatal, before the
+      # Invite links (yao.example/NAME, a scanned Yao QR code) open the app only if its signature carries
+      # applinks:yao.example, which the profile grants only with Associated Domains on the app id. Fatal, before the
       # upload, as the App Group.
       - name: Associated Domains
         working-directory: apps/ios/YoApp
@@ -620,7 +620,7 @@ jobs:
           unzip -l xtool/YoApp.ipa | grep -q " MessagesApplicationExtensionSupport/MessagesApplicationExtensionStub$"
 
       # Communication Notifications, Siri and CarPlay Communication as signed on the app that goes up: without them a
-      # Yo is no message from its sender, Siri cannot send or read Yos and CarPlay leaves Yo out. Fatal, before the
+      # Yao is no message from its sender, Siri cannot send or read Yaos and CarPlay leaves Yao out. Fatal, before the
       # upload, as the App Group.
       - name: Messaging entitlements
         working-directory: apps/ios/YoApp

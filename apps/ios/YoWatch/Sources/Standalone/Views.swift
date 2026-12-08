@@ -39,7 +39,7 @@ struct StandaloneRootView: View {
 private struct StandaloneLoadingView: View {
   var body: some View {
     VStack(spacing: 8) {
-      Text("Yo")
+      Text("Yao")
         .font(.yo(24))
         .foregroundStyle(Color.amethyst)
       ProgressView()
@@ -219,7 +219,7 @@ private struct StandaloneFriendsView: View {
         ScrollView {
           LazyVStack(spacing: 0) {
             if let lastYoFrom {
-              Text("Yo from \(lastYoFrom)")
+              Text("Yao from \(lastYoFrom)")
                 .font(.footnote.bold())
                 .foregroundStyle(Color.amethyst)
                 .lineLimit(1)
@@ -265,7 +265,7 @@ private struct StandaloneFriendsView: View {
         }
       }
       .ignoresSafeArea(edges: .horizontal)
-      .navigationTitle("Yo")
+      .navigationTitle("Yao")
       .toolbarTitleDisplayMode(.inline)
     }
   }

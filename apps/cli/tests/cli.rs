@@ -34,7 +34,7 @@ fn register_add_send_and_receive_once() {
     yo.ok(&["send", &alice_name]);
     assert_eq!(yos_until_quiet(&mut alice, Duration::from_millis(500)), [me["user"].as_str().unwrap()]);
 
-    // A Yo and a photo to it: `sync` hands them out once, the photo with its reference.
+    // A Yao and a photo to it: `sync` hands them out once, the photo with its reference.
     let photo_bytes = picture_of(3000);
     let me_user = me["user"].as_str().unwrap();
     alice.send_yo(me_user).unwrap();
@@ -246,7 +246,7 @@ fn the_bots_state_file_of_before_goes_on_as_the_same_device() {
     assert!(!yo.state.join("state").exists() && yo.state.join("state.v2").exists());
     let events = yo.ok(&["sync", "--wait", "1"]);
     let yos = events.as_array().unwrap().iter().filter(|e| e["content"] == "yo").count();
-    assert_eq!(yos, 1, "the Yo waiting at the hub opens in the sessions of before: {events}");
+    assert_eq!(yos, 1, "the Yao waiting at the hub opens in the sessions of before: {events}");
     yo.ok(&["send", pal.user_id()]);
     assert_eq!(yos_until_quiet(&mut pal, Duration::from_millis(500)).len(), 1);
     // A second start takes nothing again.
@@ -336,13 +336,13 @@ fn friends_who_added_each_other_send_no_requests_and_a_held_send_says_so() {
     a.ok(&["sync"]);
     b.ok(&["sync"]);
     for i in 0..6 {
-        assert_eq!(a.ok(&["send", &name_b]), serde_json::json!({ "sent": true }), "Yo {i}");
+        assert_eq!(a.ok(&["send", &name_b]), serde_json::json!({ "sent": true }), "Yao {i}");
     }
     let from_a = |events: &serde_json::Value, user: &serde_json::Value| {
         events.as_array().unwrap().iter().filter(|e| e["type"] == "message" && e["from"] == *user).count()
     };
     let user_a = a.ok(&["whoami"])["user"].clone();
-    assert_eq!(from_a(&b.ok(&["sync", "--wait", "1"]), &user_a), 6, "all of a friend's Yos");
+    assert_eq!(from_a(&b.ok(&["sync", "--wait", "1"]), &user_a), 6, "all of a friend's Yaos");
 
     // A stranger past its bucket (3): what the hub holds says so, and only what it took arrives.
     let mut sent = 0;
@@ -385,7 +385,7 @@ fn a_friends_name_is_sent_to_without_a_lookup() {
 
 /// The friends an account the CLI made keeps come to a new device of it through a door (found with a watch: "No
 /// friends yet" until a friend wrote): one added (`yo add`) before the vault and one after it, one said yes to
-/// (`yo requests accept`), one only Yo'd (`yo send`, which makes a friend too). Each checked on a new device right
+/// (`yo requests accept`), one only Yao'd (`yo send`, which makes a friend too). Each checked on a new device right
 /// after its own command, so no later command writes the storage for it.
 #[test]
 fn a_friend_the_cli_added_comes_to_a_new_device_through_a_door() {
@@ -423,12 +423,12 @@ fn a_friend_the_cli_added_comes_to_a_new_device_through_a_door() {
     wanted.push(dave.user_id().to_owned());
     wanted.sort();
     assert_eq!(new_device(), wanted, "after a yes");
-    // One only Yo'd, the last command.
+    // One only Yao'd, the last command.
     yo.ok(&["send", bob.username().unwrap()]);
     wanted.push(bob.user_id().to_owned());
     wanted.sort();
     assert_eq!(users(&yo.ok(&["friends"])), wanted, "here");
-    assert_eq!(new_device(), wanted, "after a Yo");
+    assert_eq!(new_device(), wanted, "after a Yao");
     // Not only friends: the requests switch and a group made, each the last command before a new device.
     yo.ok(&["requests", "off"]);
     let phone = Yo::new(&hub);

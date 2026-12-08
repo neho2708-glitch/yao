@@ -5,7 +5,7 @@ import OSLog
 
 extension StateKeyOneCopy {
   /// Before the app opens its state (`AccountStore.openShared`): the own copy into the group where the group has none.
-  /// Only for a build with an App Group: one without keeps its own key (Yo Dev from dev/push.sh).
+  /// Only for a build with an App Group: one without keeps its own key (Yao Dev from dev/push.sh).
   static func beforeOpening() {
     guard let slots = KeychainSlots.here() else { return }
     if prepare(slots) { log("copied into the group") }

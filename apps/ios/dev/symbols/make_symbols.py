@@ -1,7 +1,7 @@
-# Makes Yo's custom SF Symbols (.symbolset, template v3: Ultralight/Regular/Black small masters with margins)
+# Makes Yao's custom SF Symbols (.symbolset, template v3: Ultralight/Regular/Black small masters with margins)
 # from Montserrat's outlines (variable font, so the three masters are point-compatible and interpolate).
 # The Regular master is Montserrat Bold (the brand's), Ultralight wght 250, Black wght 900; sizes are balanced against
-# camera.fill (Yo Camera) in the circular controls.
+# camera.fill (Yao Camera) in the circular controls.
 # usage: uv run --with uharfbuzz dev/symbols/make_symbols.py <Montserrat[wght].ttf> YoApp/Resources/Symbols.xcassets
 #   (the variable font: github.com/google/fonts, ofl/montserrat/Montserrat[wght].ttf)
 # Check: dev/symbols/preview.swift renders the four controls from the compiled catalog (actool on a Mac).
@@ -81,11 +81,11 @@ def shapes(name, weight):
   w = MASTERS[weight]
   size = SIZES[name]
   if name == "yo.wordmark":
-    return text_paths("Yo", w, size)
+    return text_paths("Yao", w, size)
   if name == "yo.letter":
     return text_paths("Y", w, size)
   # yo.back: the wordmark under a reply arrow (arrowshape.turn.up.left's shape) that turns down into the "o".
-  yo = text_paths("Yo", w, size)
+  yo = text_paths("Yao", w, size)
   x0, _, x1, _ = bbox(yo)
   t = ARROW_T[weight] * size
   xh = size * 517 / 700           # x-height

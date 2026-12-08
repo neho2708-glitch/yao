@@ -66,7 +66,7 @@ class YoCamera(private val context: Context) {
     private var image: ImageCapture? = null
     private var video: VideoCapture<Recorder>? = null
     private var recording: Recording? = null
-    /** The invite names of the Yo codes in view (other QR codes left out), on the main thread; never while filming. */
+    /** The invite names of the Yao codes in view (other QR codes left out), on the main thread; never while filming. */
     var codes: ((List<String>) -> Unit)? = null
     private var codeReader: java.util.concurrent.ExecutorService? = null
     @Volatile private var filming = false

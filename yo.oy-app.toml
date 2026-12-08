@@ -1,4 +1,4 @@
-# Yo's app section for an Oy server (github.com/chriopter/Oy): everything that sets the app `yo` apart.
+# Yao's app section for an Oy server (github.com/chriopter/Oy): everything that sets the app `yo` apart.
 # The defaults for any operator; an operator overrides values in its own config (oy-deploy merges both).
 # No secrets here: files are named relative to the server's config, ids the operator fills in are commented out.
 # Check: python3 -I dev/check-app-section.py
@@ -19,7 +19,7 @@ min_unattested = 8
 [apps.yo.limits]              # the rates and quotas are the server's defaults
 group_size = 20
 
-[apps.yo.retention]           # days: Yos and photos not fetched by then are deleted
+[apps.yo.retention]           # days: Yaos and photos not fetched by then are deleted
 envelope_days = 14
 blob_days = 14
 
@@ -28,9 +28,9 @@ enabled = true
 apns_key_file = "yo/apns.p8"
 # apns_key_id = "…"           # required: the server refuses to start without it
 # apns_team_id = "…"          # required
-apns_topic = "app.justyo.ios"
+apns_topic = "io.github.neho2708glitch.yao.ios"
 fcm_service_account_file = "yo/fcm.json"
-alert = "You may have received a Yo"
+alert = "You may have received a Yao"
 sound = "yo.caf"
 category = "yo"
 data_key = "yo"
@@ -39,6 +39,6 @@ data_key = "yo"
 enabled = false
 # play_decrypt_key_file = "yo/play-decrypt.key"
 # play_verify_key_file = "yo/play-verify.key"
-play_package = "app.justyo.android"
-# apple_app_ids = ["TEAMID.app.justyo.ios"]   # passkeys for the server's domain, App Attest
-# apple_development = true   # the dev hub only (Yo Dev attests in App Attest's development environment); never live
+play_package = "io.github.neho2708glitch.yao"
+# apple_app_ids = ["TEAMID.io.github.neho2708glitch.yao.ios"]   # passkeys for the server's domain, App Attest
+# apple_development = true   # the dev hub only (Yao Dev attests in App Attest's development environment); never live

@@ -1,5 +1,5 @@
 // Standalone watchOS session: opens existing state on launch or links this watch via QR,
-// sends Yos, and long-polls while the scene is active.
+// sends Yaos, and long-polls while the scene is active.
 import Foundation
 import Observation
 import os
@@ -7,10 +7,10 @@ import WatchKit
 
 import YoCore
 
-private let syncLog = Logger(subsystem: "app.justyo.watch", category: "sync")
-private let doorLog = Logger(subsystem: "app.justyo.watch", category: "door")
+private let syncLog = Logger(subsystem: "io.github.neho2708glitch.yao.watch", category: "sync")
+private let doorLog = Logger(subsystem: "io.github.neho2708glitch.yao.watch", category: "door")
 
-private let linkLog = Logger(subsystem: "app.justyo.watch", category: "link")
+private let linkLog = Logger(subsystem: "io.github.neho2708glitch.yao.watch", category: "link")
 
 struct StandaloneFriend: Identifiable, Equatable, Sendable {
   let user: String
@@ -322,7 +322,7 @@ final class StandaloneSession {
         guard client === c else { return }
         if let absorbed { apply(absorbed) }
         WKInterfaceDevice.current().play(.success)
-        flashStatus(for: user, text: "Sent Yo!")
+        flashStatus(for: user, text: "Sent Yao!")
       } catch is CancellationError {
         return
       } catch YoError.Replaced {
@@ -435,7 +435,7 @@ final class StandaloneSession {
     syncTask = nil
     linkTask?.cancel()
     linkTask = nil
-    screen = .error("Please update Yo")
+    screen = .error("Please update Yao")
   }
 
   private nonisolated static func absorbOnWorker(_ client: YoClient, events: [YoEvent]) -> Absorbed {
@@ -515,7 +515,7 @@ final class StandaloneSession {
 
   private static func errorText(_ error: Error) -> String {
     switch error {
-    case YoError.Network: "Can't reach Yo"
+    case YoError.Network: "Can't reach Yao"
     case YoError.Refused(let status): "Refused (\(status))"
     case YoError.Clock: "Check Watch Date & Time"
     case YoError.State: "Account unavailable"

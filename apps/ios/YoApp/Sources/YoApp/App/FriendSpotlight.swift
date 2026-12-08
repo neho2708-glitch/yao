@@ -1,5 +1,5 @@
-// Yo's friends and groups in Spotlight: the names the list shows, nothing else, as Core Spotlight items by target
-// (ShareBridge.Friend.to). Tapping one opens Yo on that bar (YoApp's CSSearchableItemActionType). Plain items, not an
+// Yao's friends and groups in Spotlight: the names the list shows, nothing else, as Core Spotlight items by target
+// (ShareBridge.Friend.to). Tapping one opens Yao on that bar (YoApp's CSSearchableItemActionType). Plain items, not an
 // IndexedEntity: the App Intents metadata ship.sh makes (OAD's appintentsmeta.py) does not support IndexedEntity, and
 // associateAppEntity takes only one.
 // Kept in step with the list ShareInbox publishes: renamed, added, removed and blocked ones (blocked are not in the

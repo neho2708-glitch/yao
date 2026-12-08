@@ -132,10 +132,10 @@ struct StatusPage: View {
       } header: {
         Text(tr("Crashes"))
       } footer: {
-        Text(tr("Crash reports don’t include names, Yos or photos."))
+        Text(tr("Crash reports don’t include names, Yaos or photos."))
       }
       Section(tr("Usage")) {
-        // A tap cycles total, sent/received, the friend with the most Yos.
+        // A tap cycles total, sent/received, the friend with the most Yaos.
         Button {
           withAnimation(.smooth) { yosView = (yosView + 1) % 3 }
         } label: {
@@ -143,7 +143,7 @@ struct StatusPage: View {
             Text(["\(sent + received)", "↑\(sent) · ↓\(received)", mostYos][yosView])
               .foregroundStyle(.secondary)
           } label: {
-            Text([tr("Total Yos"), tr("Yos"), tr("Most Yos With")][yosView])
+            Text([tr("Total Yaos"), tr("Yaos"), tr("Most Yaos With")][yosView])
           }
           .contentTransition(.interpolate)
         }
@@ -431,13 +431,13 @@ private struct IdentitySheet: View {
     NavigationStack {
       Form {
         Section {
-          StatusRow(title: tr("Signed by Yo"), value: status.hubSigned ? "" : tr("No"), check: checks[0])
+          StatusRow(title: tr("Signed by Yao"), value: status.hubSigned ? "" : tr("No"), check: checks[0])
           StatusRow(
             title: tr("One-Time Keys"), value: "\(status.prekeysAtHub)" + (status.refillPending ? " · " + tr("Refilling") : ""),
             check: checks[1])
           StatusRow(title: tr("Signed Key"), value: tr("%lld days old", Int(status.signedPrekeyDays)), check: checks[2])
           StatusRow(title: tr("Quantum-Safe Sessions"), value: tr("%lld of %lld", Int(status.pqSessions), Int(status.devices)), check: checks[3])
-          // A new friend waits for a session until the first Yo between you.
+          // A new friend waits for a session until the first Yao between you.
           let contacts = productContactsCheck(encrypted: tally.map { UInt32($0.encrypted) }, total: UInt32(tally?.total ?? 0))
           StatusRow(
             title: tr("Encrypted Friends"), value: tally.map { tr("%lld of %lld", $0.encrypted, $0.total) } ?? "…",

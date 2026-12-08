@@ -14,7 +14,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 
-APP = os.environ.get("YO_APP_ID", "app.justyo.android.dev")
+APP = os.environ.get("YO_APP_ID", "io.github.neho2708glitch.yao.dev")
 RES = pathlib.Path(__file__).resolve().parent.parent / "app/src/main/res"
 # Each page: the steps from the list, a step a string's name in settings.xml (its text, or the content description
 # with "desc:"), or "card" (the profile card, by the account's name).

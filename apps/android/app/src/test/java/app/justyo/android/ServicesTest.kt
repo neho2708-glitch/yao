@@ -16,7 +16,7 @@ class ServicesTest {
     }
 
     @Test fun connectIsOnFromYo11() {
-        assertTrue("Yo 1.1: a connect link asks (which services there are is the hub's)", SERVICES_CONNECT)
+        assertTrue("Yao 1.1: a connect link asks (which services there are is the hub's)", SERVICES_CONNECT)
     }
 
     @Test fun onTheWayInOrOutHasNoDateAndRefusedOrEndedIsNotShown() {

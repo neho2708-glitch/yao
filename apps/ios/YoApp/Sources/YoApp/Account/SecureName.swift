@@ -196,7 +196,7 @@ struct RecoveryKeySheet: View {
     }
     .animation(reduceMotion ? nil : .smooth(duration: 0.3), value: saved)
     .animation(reduceMotion ? nil : .smooth(duration: 0.25), value: showingKey)
-    // Hidden again when Yo leaves the screen, so the app switcher's snapshot does not show it.
+    // Hidden again when Yao leaves the screen, so the app switcher's snapshot does not show it.
     .onChange(of: phase) { _, now in
       if now != .active { showingKey = false }
     }
@@ -418,7 +418,7 @@ private struct KeyCard: View {
   static func recoveryKey(name: String, key: String, completion: @escaping @MainActor (Bool) -> Void) {
     let renderer = ImageRenderer(content: RecoveryCard(name: name, key: key))
     renderer.scale = 3
-    var items: [Any] = ["Yo recovery key for \(name): " + RecoveryCode.shown(key)]  // l10n: core (the saved key)
+    var items: [Any] = ["Yao recovery key for \(name): " + RecoveryCode.shown(key)]  // l10n: core (the saved key)
     if let image = renderer.uiImage { items.insert(image, at: 0) }
     present(items, completion: completion)
   }

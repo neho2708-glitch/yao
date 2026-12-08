@@ -1,4 +1,4 @@
-//! Photos and videos end to end (spec 3.2, 4.3): a Yo that carries one, its blob uploaded first, fetched and opened by
+//! Photos and videos end to end (spec 3.2, 4.3): a Yao that carries one, its blob uploaded first, fetched and opened by
 //! the receiver once, then gone at the hub; a hub that says "not now" holds the upload until there is room.
 
 use oy_hub::config::Config;
@@ -28,7 +28,7 @@ fn media_in(events: &[Event]) -> Vec<(String, Content)> {
         .collect()
 }
 
-/// What the app does: seal, upload for the chat's other devices, then send the Yo that carries it.
+/// What the app does: seal, upload for the chat's other devices, then send the Yao that carries it.
 fn send_media(from: &mut Client, to: &str, plain: &[u8], video: Option<u32>) -> Result<Media, Error> {
     let (media, sealed) = media::seal(plain, 1080, 1920)?;
     let fetches = from.media_fetches(to).expect("a chat");
@@ -45,7 +45,7 @@ fn send_media(from: &mut Client, to: &str, plain: &[u8], video: Option<u32>) -> 
 fn a_photo_and_a_video_go_with_their_yos_and_are_seen_once() {
     let hub = TestHub::start();
     let (mut a, mut b, pa, pb) = pair(&hub);
-    // A chat first (the app sends the first Yo of a new friend plain, or opens the chat before the upload).
+    // A chat first (the app sends the first Yao of a new friend plain, or opens the chat before the upload).
     a.send_yo(&pb).unwrap();
     b.sync(0).unwrap();
     assert_eq!(a.media_fetches(&pb), Some(1), "one device on the other side, none other of A's");
@@ -68,7 +68,7 @@ fn a_photo_and_a_video_go_with_their_yos_and_are_seen_once() {
     assert_eq!(media::fetch_open(transport.as_ref(), v).unwrap().unwrap(), video);
     media::ack(transport.as_ref(), &p.id).unwrap();
     media::ack(transport.as_ref(), &v.id).unwrap();
-    // Fetched by every device it was for: gone at the hub. The Yo stays a Yo for whoever comes late.
+    // Fetched by every device it was for: gone at the hub. The Yao stays a Yao for whoever comes late.
     assert_eq!(media::fetch(transport.as_ref(), p).unwrap(), None);
     assert_eq!(media::fetch(transport.as_ref(), v).unwrap(), None);
     assert_eq!(a.dropped() + b.dropped(), 0);
@@ -95,7 +95,7 @@ fn a_full_hub_holds_the_upload_and_the_yo_until_there_is_room() {
     a.send_yo(&pb).unwrap();
     b.sync(0).unwrap();
     let first = send_media(&mut a, &pb, &[1; 40_000], None).unwrap();
-    // Waiting for its fetch, the first takes A's room: the second is "later", and its Yo is not sent.
+    // Waiting for its fetch, the first takes A's room: the second is "later", and its Yao is not sent.
     let refused = send_media(&mut a, &pb, &[2; 20_000], None).unwrap_err();
     assert_eq!(refused, Error::Refused(429));
     assert!(media::retry_later(&refused));

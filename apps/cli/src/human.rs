@@ -214,7 +214,7 @@ pub fn render(kind: &str, value: &Value) -> String {
             s(&value["waiting"]).replace('_', " "),
             value["retry_at_ms"].as_u64().map(|at| format!(", tried again {}", until(at))).unwrap_or_default()
         ),
-        k if k.starts_with("send ") => format!("Sent Yo! → {}", k[5..].trim_start_matches('@').to_uppercase()),
+        k if k.starts_with("send ") => format!("Sent Yao! → {}", k[5..].trim_start_matches('@').to_uppercase()),
         _ => match value {
             Value::Object(o) if o.len() == 1 && o.values().all(|v| v == &Value::Bool(true)) => "Done".into(),
             Value::Array(a) if a.is_empty() => "Nothing".into(),

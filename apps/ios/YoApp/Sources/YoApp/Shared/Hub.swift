@@ -10,15 +10,15 @@ import Synchronization
 import YoCore
 
 enum Hub {
-  static let live = URL(string: "https://hub.justyo.app")!
-  static let dev = URL(string: "https://dev.justyo.app")!
+  static let live = URL(string: "https://hub.yao.example")!
+  static let dev = URL(string: "https://dev.yao.example")!
 
-  /// "Yo Dev" (and its extensions) talks to the dev hub, "Yo" to the live one: two apps side by side.
+  /// "Yao Dev" (and its extensions) talks to the dev hub, "Yao" to the live one: two apps side by side.
   static let isDevApp = Bundle.main.bundleIdentifier?.split(separator: ".").contains("dev") == true
 
   /// Accounts are kept under its name (SyncedAccount).
   static var home: URL { isDevApp ? dev : live }
-  /// Yo Dev only: YO_HUB lets dev/sim take the hub away while the accounts stay the dev hub's.
+  /// Yao Dev only: YO_HUB lets dev/sim take the hub away while the accounts stay the dev hub's.
   static var url: URL {
     guard isDevApp, let other = ProcessInfo.processInfo.environment["YO_HUB"].flatMap(URL.init(string:)) else {
       return home
@@ -30,18 +30,18 @@ enum Hub {
   /// Keys each hub signs key-handing answers with (spec 4.1, `oy hub-key public`): the one in use and an offline
   /// spare, so a replaced hub key needs no app update. A hub with none here is not checked.
   static let keys: [String: [String]] = [
-    "hub.justyo.app": ["X7-jqvmZLam-Oh_4VKIB2ozPLUACspOZ2K09v5R5yyY", "NJRBNxJ12bZa1JK8fCLCGFTgM1oJ658mrwKYCdgbmHY"],
-    "dev.justyo.app": ["LPiW1TOvv_ricbn7bXmS_fNdVbgtEw_3o7OdelvEdVo", "nFQuDMd-2Ueoec6oYG-Ty7lHQELq1OHs4TVODmPmryg"],
+    "hub.yao.example": ["X7-jqvmZLam-Oh_4VKIB2ozPLUACspOZ2K09v5R5yyY", "NJRBNxJ12bZa1JK8fCLCGFTgM1oJ658mrwKYCdgbmHY"],
+    "dev.yao.example": ["LPiW1TOvv_ricbn7bXmS_fNdVbgtEw_3o7OdelvEdVo", "nFQuDMd-2Ueoec6oYG-Ty7lHQELq1OHs4TVODmPmryg"],
   ]
 
   /// Sender-certificate trust roots (spec 4.1): in use and an offline spare. A hub with none fails closed: no sealed
-  /// Yo opens and every Yo goes identified.
+  /// Yao opens and every Yao goes identified.
   static let trustRoots: [String: [String]] = [
-    "hub.justyo.app": [
+    "hub.yao.example": [
       "yj7lt_zG5IrePgCcIsK7gQoVqFDsmOBfUvO4NyK1GF0",  // live: the root in use
       "mJjpj2WXfUy95PRcuA4tl9b_gZxJzRZhyGFq9iVglHU",  // live: the spare, kept offline
     ],
-    "dev.justyo.app": [
+    "dev.yao.example": [
       "kKVskVCuVwESdvLeYWAEVAQmT9mdwvkQ2uhOlnxXO3Q",  // dev: the root in use
       "Fj-t9EAOsTDPSHPT1Y39FdbcIvl2I7aEEdqlcRAQc0c",  // dev: the spare, kept offline
     ],
@@ -50,10 +50,10 @@ enum Hub {
   /// zkgroup public params (spec 3.4). A hub with none fails closed: no groups.
   static let zkParams: [String: String] = [
     // live (`oy zk public`)
-    "hub.justyo.app":
+    "hub.yao.example":
       "ALb95DB0Ug3_2sTqjQrBkwhU80zTvUUOepEXF_UIP94kpNslgM89eclAFgszuPloThXdfYihyreYIu_4EH7R8yoOGMKgWiIwxjUcjjuX-n664-nDWet72Epx7NRonkZpBtCTv5Wdy6KVNrRwyb6gS5K3kkOLza9T2wx-jUUri-Q4auRulgrLoJ5WTldL5x2HIXeLvv2lQHjEfvbKUKl3dm-A92r8aHYBP2nsoAykAJ5U4oWvsDRGTnLdtMy-CIM4O5TuZLI7NB6mLOUSsCJKU4cZgz0LsglhzS6V9Jsa64kZzoIsqOIqJm9a-zsRCo7zkWTDRK1C5M77AtPil6OdejogIsru0LXoD74GYO0OjY8XEMPrxcRdqrcVUb1mhFxIGwJxGkaEx9Z-a0q4Oti8mO11d0R1OrTBrM8R_SAuo_FnlKRAkyHrya3EsJGeUenYsNgeYkGV8Dw2QZdKTJZKQHPQHnl1HuT0XJU8QzsXMTFMymujijlIPgF3-5X0TKqPE86rDH2fzXcmfo2nsckJ560DRW8VA2jV3wcKPa3i_hFqJklg7iqMm9Zi-s0dkLxgY6GK69MspMf5imJ7eVYLzlIY2Dr9AxIDIytElgpXsugufEtCC4gBn2N2dpfC6qiQKOpZ7_TL3wmFiFayGsplxPz4alSfEPvfEceIU0x7ZzxlfPsBh48ne0GtldAyg4v8t0C2Pmz5qZSVqQSfbhu_AS3O2gVOeRf1E0wqBkfuz97PPbX0R_MpUD9FmAFC2DTnTkS4kU-ygDsFRDe8bRTTHoXNfn9Caby2jlp5ZQKSfipR_HmLO5mG8PwyxzP5EQ0PVcBIozgHanfhgSUku_cXiDFOxLZfbhALRp3yWAYnG5myHGnLJhzld8RJtIxsJ0QnAA",
     // dev
-    "dev.justyo.app":
+    "dev.yao.example":
       "AABte-FyyNG7G0rm_Swi9dLOf6khh32C0-TmfHELCW5J4k4m_beuhn-LDZ6GFT19xzzza_-DQfEKUPdsKy99Knl4FgkgVTu8j8yZP5JoagLdul10PyCTaUcx649Z-JJuUWidD_T_ZYOgvSS61z9QixJQB6LAB_k0AYFY563qzWItEncY_vD68l2OUM1aTDNuXO6QeT0MgeRwrlsqLhF10C2SMQJotdkaEOGAMdr4E261qG0CNuVEua6ojEXs7BXCOpTIPvZhkxQf6N2-WWXVXyrm65kQSDkE32SYFSTxhP9dNNdVop_SDJE24rMYPJy1SH5DD1gs7Y67w0RNQIooUHmaUn3WlOjHXFMgwHpDDMGlDuMqgEMkz1D-ArhgAoYsXG6LduuWJgSRWi3KED6jZRm2QCUpd_LIkZKR2vmQp_Y68IvRf_myayJE33VuqTbfT0jp9KBeiJuIOdqubZBWb2vG_jI0ihgyFRJPTrFtpW0iv1tpngyN0m7_V3I-jUlzIGQSJRJDvDvlEvKPMDeA9Sc2Nh5tRY3JiMTqcFwCVMsbCujL_mhC4VBfXUFy-urGdLiqdTBZF53mInuT_yR8VFoSPLeTi7mHnRSlACAnh_GFnE80FlbXVEbW8EdMXzwycwLy3GajU4z0wOLmeI58jYlwZw8A-dNcB2CHG4zBwpkTiD2ZHZcdAL4kSljBUqE2Tml9cfKtGzqcvH7zrxOhjCL6Sn9IyV36TVf6lKf-oRjDHsPHP9pSp3apVZfG1dEdRQr2UEvHRHla3C8jQrte8e02zrqQwG0KxsUTueOVgiVsWtaUV3YohIHtxbSUOljwoaA-iRmPQsvUHgcpL2UoOghIMYvKSbwRIde_-NYhyQVSCBpcgz5bhRbHcc-uS_j7Qg",
   ]
 
@@ -62,13 +62,13 @@ enum Hub {
     guard let host = url.host() else { return }
     let roots = (trustRoots[host] ?? []).compactMap { Data(base64URL: $0) }.filter { $0.count == 32 }
     if roots.isEmpty {
-      print("Yo: no trust root pinned for \(host): sealed Yos do not open, Yos go identified (Hub.trustRoots)")
+      print("Yao: no trust root pinned for \(host): sealed Yaos do not open, Yaos go identified (Hub.trustRoots)")
     }
     Diagnostics.attempt({ try client.setTrustRoots(keys: roots) })
     if let params = zkParams[host].flatMap({ Data(base64URL: $0) }), !params.isEmpty {
       Diagnostics.attempt({ try client.setZkParams(params: params) })
     } else {
-      print("Yo: no group params pinned for \(host): no groups (Hub.zkParams)")
+      print("Yao: no group params pinned for \(host): no groups (Hub.zkParams)")
     }
     let pinned = hubKeys
     guard !pinned.isEmpty else { return }
@@ -209,12 +209,12 @@ final class HubTransport: HttpTransport {
   init(base: URL, timeout: TimeInterval = 70) {
     self.base = base
     self.timeout = timeout
-    // Oblivious HTTP to the hub's pinned key (spec 4.1); Yo Dev goes direct with YO_DIRECT=1 (measurements). The app
+    // Oblivious HTTP to the hub's pinned key (spec 4.1); Yao Dev goes direct with YO_DIRECT=1 (measurements). The app
     // names itself inside the wrapping too: the hub takes that one first.
     useApp(wire: AppUpdate.wire)
     useHub(url: base.absoluteString, direct: Hub.isDevApp && ProcessInfo.processInfo.environment["YO_DIRECT"] == "1")
     // The network (the hub's host, as the pins) and the app an account identity is bound to (Oy spec 2.6); a vault
-    // the hub no longer has is made again only by Yo Dev away from the live hub (a test network), never by the
+    // the hub no longer has is made again only by Yao Dev away from the live hub (a test network), never by the
     // store app.
     let host = base.host()?.lowercased()
     if let host { try? setVaultScope(network: host, app: "yo") }
@@ -290,7 +290,7 @@ final class HubTransport: HttpTransport {
   }
 
   /// One session per line for the process: its HTTP/2 connection stays open between requests (no new TCP+TLS for the
-  /// next Yo); `reconnect` drops it after a suspension or a network change.
+  /// next Yao); `reconnect` drops it after a suspension or a network change.
   private static func plain() -> URLSessionConfiguration {
     let config = URLSessionConfiguration.ephemeral
     // Each request has its own timeout (the inbox's wait 70 s); a blob on a slow line may take longer, never 7 days.
@@ -521,12 +521,12 @@ enum StateFile {
   }
 }
 
-/// The 32-byte state key, this device only: in the App Group's keychain group (extensions read it), Yo Dev in its own.
+/// The 32-byte state key, this device only: in the App Group's keychain group (extensions read it), Yao Dev in its own.
 enum StateKey {
   private static var query: [String: Any] {
     [
       kSecClass as String: kSecClassGenericPassword,
-      kSecAttrService as String: "app.justyo.state-key",
+      kSecAttrService as String: "io.github.neho2708glitch.yao.state-key",
       kSecAttrAccount as String: "state",
     ]
   }
@@ -608,7 +608,7 @@ enum StateKey {
     return key
   }
 
-  /// Yo Dev (`Keychain.scoped`): keys of this name in the team's other groups. Older builds took the first one found,
+  /// Yao Dev (`Keychain.scoped`): keys of this name in the team's other groups. Older builds took the first one found,
   /// so its state may be sealed under one; tried only when its own key fails, never changed there.
   static func others() -> [Data] {
     guard Keychain.scoped, let own = Keychain.ownGroup() else { return [] }
@@ -645,7 +645,7 @@ enum Keychain {
     }
   }
 
-  /// Yo Dev scopes its queries to the concrete app group set by dev/sign.sh. Older builds used the profile's
+  /// Yao Dev scopes its queries to the concrete app group set by dev/sign.sh. Older builds used the profile's
   /// wildcard default; StateKey.others tries those keys only against this app's sealed state before adopting one.
   static let scoped = Hub.isDevApp && ShareBridge.container == nil
 
@@ -665,7 +665,7 @@ enum Keychain {
     if let probed { return probed }
     let probe: [String: Any] = [
       kSecClass as String: kSecClassGenericPassword,
-      kSecAttrService as String: "app.justyo.keychain-group",
+      kSecAttrService as String: "io.github.neho2708glitch.yao.keychain-group",
       kSecAttrAccount as String: Bundle.main.bundleIdentifier ?? "app",
     ]
     var add = probe
@@ -759,7 +759,7 @@ final class Availability {
       settle()
     }
   }
-  /// A request asked since Yo came to the front failed. One from before (cut off or hung by the suspension) is no sign.
+  /// A request asked since Yao came to the front failed. One from before (cut off or hung by the suspension) is no sign.
   var remote = false { didSet { settle() } }
   /// Only after a moment unreachable (a launch's or a return's first try is not "offline").
   private(set) var offline = false {

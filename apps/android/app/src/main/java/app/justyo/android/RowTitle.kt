@@ -7,10 +7,10 @@ import uniffi.yo.listBarTitle
 import uniffi.yo.productRequestRow
 import uniffi.yo.productText
 
-/** Yo's own words come from the core (`yo_ui`), in English like iOS. */
+/** Yao's own words come from the core (`yo_ui`), in English like iOS. */
 internal val Words = ProductLanguage.ENGLISH
 /** Fixed for the language: asked of the core once each (a core call allocates JNA structures, ~50 µs on the A34,
- *  and every bar asked for "Sent Yo!" on each composition of the list). */
+ *  and every bar asked for "Sent Yao!" on each composition of the list). */
 private val texts = java.util.concurrent.ConcurrentHashMap<ProductText, String>()
 internal fun copy(text: ProductText): String = texts.getOrPut(text) { productText(text, Words) }
 

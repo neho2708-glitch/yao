@@ -1,8 +1,8 @@
-//! A service's connections with another one (YoIP §3.5, §4.3): Yo's, not Oy's. The account's storage field `s` keeps
+//! A service's connections with another one (YoIP §3.5, §4.3): Yao's, not Oy's. The account's storage field `s` keeps
 //! them (by the service's user id: `[connection, ms]`, merged as every field, the later winning), and content type 14
 //! carries them between a user and a service: the user's connect (the code of its link), end or decline; the
 //! service's connected, refused or ended, each with the code it answers. Oy only carries the field and hands the
-//! content to Yo (`AppContent::app_only`).
+//! content to Yao (`AppContent::app_only`).
 
 use crate::{Client, Content, Event, Result};
 use oy_client::app_only::{AppHost, AppSend, AppStorage};
@@ -126,14 +126,14 @@ pub(crate) fn taken(user: &str, kind: u8, code: [u8; 32], content: &Content, hos
     host.changed(FIELD, user);
 }
 
-/// What only Yo calls a client to do with services' connections.
+/// What only Yao calls a client to do with services' connections.
 pub trait Connections {
     /// The services connected, waiting, refused or ending, by name; kept in the storage.
     fn connections(&self) -> Vec<ConnectionInfo>;
     /// Since when a service (user id) is connected (ms since 1970): when its first yes came, on whichever device of the
     /// account; a connect again while connected keeps it. None when it is not, or was connected before it was kept.
     fn connected_since(&self, user: &str) -> Option<u64>;
-    /// Whether a connect link's `service` is on Yo, asked of the hub before the app asks "Connect …?": `false` only
+    /// Whether a connect link's `service` is on Yao, asked of the hub before the app asks "Connect …?": `false` only
     /// when the hub says it is not (no such account, or one that is no service). Offline or any other failure is
     /// `true`: the app asks as before, and Allow then says what is wrong.
     fn service_on_yo(&mut self, service: &str) -> bool;
@@ -270,7 +270,7 @@ mod tests {
         assert_eq!(*at, 1765000000123);
         assert!(ifttt.connected && ifttt.since == Some(1765000000000) && ifttt.waiting.is_none());
         assert_eq!(read["cd"].0.waiting.as_deref(), Some("code"));
-        // Written by Yo now: the very bytes Oy wrote, so either side reads the other's.
+        // Written by Yao now: the very bytes Oy wrote, so either side reads the other's.
         for (user, (connection, _)) in &read {
             let before: Before = serde_json::from_value(field[user][0].clone()).unwrap();
             assert_eq!(serde_json::to_string(connection).unwrap(), serde_json::to_string(&before).unwrap(), "{user}");

@@ -71,7 +71,7 @@ fn a_full_mailbox_refuses_until_it_is_read_and_strangers_cannot_rate_limit_it() 
     // A stranger fills B's inbox with well-formed junk...
     let statuses: Vec<u16> = (0..6).map(|_| deliver_raw(&hub.url(), b.user_id(), junk.clone())).collect();
     assert_eq!(statuses, vec![202, 202, 202, 202, 202, 507]);
-    // ... which holds A's Yo back only until B reads its mailbox.
+    // ... which holds A's Yao back only until B reads its mailbox.
     a.send_yo(&pb).unwrap();
     assert_eq!(a.waiting(), 1);
     assert_eq!(yos(&b.sync(0).unwrap()), 0);
@@ -225,15 +225,15 @@ fn signed_prekeys_rotate_weekly_and_sessions_still_start() {
     assert_eq!(c.dropped(), 0, "{:?}", c.drop_reasons());
 }
 
-/// B moves to a new phone while A's Yo waits: the hub names B's devices (`409`), A starts a session with the new one,
-/// and the Yo goes there; nothing is lost on either side.
+/// B moves to a new phone while A's Yao waits: the hub names B's devices (`409`), A starts a session with the new one,
+/// and the Yao goes there; nothing is lost on either side.
 #[test]
 fn a_new_phone_gets_what_waits_once_its_device_is_named() {
     let hub = TestHub::start();
     let (mut a, b, ha, _, pa, pb) = chat(&hub);
     let mut b2 = new_phone(Http::new(hub.url()), &pb, &b);
     drop(b);
-    // The lookup for the new device's bundle fails once: the Yo waits for the next delivery.
+    // The lookup for the new device's bundle fails once: the Yao waits for the next delivery.
     ha.fault(api::LOOKUP, Fault::Answer(503));
     a.send_yo(&user_of(&pb)).unwrap();
     assert_eq!(a.waiting(), 1, "waits for the new device's session");
@@ -258,8 +258,8 @@ fn a_signed_put_saves_its_signing_time() {
     assert_ne!(*saved.0.lock().unwrap(), before, "saved after the signed request");
 }
 
-/// The first Yo to a new friend while the hub cannot answer who they are (its lookups limited, 429): an error the app
-/// keeps and tries again ("not now", one rule for all, spec 3.2), and the Yo goes once it can.
+/// The first Yao to a new friend while the hub cannot answer who they are (its lookups limited, 429): an error the app
+/// keeps and tries again ("not now", one rule for all, spec 3.2), and the Yao goes once it can.
 #[test]
 fn a_first_yo_the_hub_cannot_look_up_now_goes_when_tried_again() {
     let hub = TestHub::start();
@@ -288,7 +288,7 @@ fn sending_leaves_inbox_reception_and_acknowledgement_to_sync() {
     let events = b.send_yo(&pa).unwrap();
     assert_eq!(yos(&events), 0, "send does not receive first");
     assert_eq!(acks(&hb), before, "send does no inbox housekeeping");
-    assert_eq!(yos(&b.sync(0).unwrap()), 1, "sync hands out the Yo");
+    assert_eq!(yos(&b.sync(0).unwrap()), 1, "sync hands out the Yao");
     assert_eq!(acks(&hb), before, "not acknowledged before events are durable");
     b.sync(0).unwrap();
     assert_eq!(acks(&hb), before + 1, "the next call acknowledges it");
@@ -312,7 +312,7 @@ fn a_send_the_hub_cannot_take_now_succeeds_and_waits() {
     a.sync(0).unwrap();
     assert_eq!((posts(&ha), a.waiting_unheld()), (before, 2), "never retried into the limit, the banner says so");
     a.pass_time_for_tests(5_000);
-    // Two faults: the first Yo's next try (before the second goes) and the next round's.
+    // Two faults: the first Yao's next try (before the second goes) and the next round's.
     ha.fault(&path, Fault::Answer(503));
     ha.fault(&path, Fault::Answer(507));
     a.sync(0).unwrap();

@@ -21,7 +21,7 @@ enum ShareInbox {
       } else {
         try? FileManager.default.removeItem(at: file)
       }
-      // Siri and Shortcuts know friends by name ("Yo Mia").
+      // Siri and Shortcuts know friends by name ("Yao Mia").
       YoShortcuts.updateAppShortcutParameters()
       SiriMessages.teachNames(list)
     }
@@ -29,21 +29,21 @@ enum ShareInbox {
     FriendSpotlight.update(list)
   }
 
-  /// Coalesced: a run of Yos reorders the list with each.
+  /// Coalesced: a run of Yaos reorders the list with each.
   private static func reloadWidgets() {
     guard widgetReload == nil else { return }
     widgetReload = Task {
       try? await Task.sleep(for: .seconds(2))
       widgetReload = nil
       WidgetCenter.shared.reloadAllTimelines()
-      // A renamed friend: the Yo Back control names them as the list does.
+      // A renamed friend: the Yao Back control names them as the list does.
       ControlCenter.shared.reloadControls(ofKind: ShareBridge.yoBackControlKind)
     }
   }
 
   private static var widgetReload: Task<Void, Never>?
 
-  private static let writing = DispatchQueue(label: "app.justyo.share-list", qos: .utility)
+  private static let writing = DispatchQueue(label: "io.github.neho2708glitch.yao.share-list", qos: .utility)
 
   static func clear() {
     WatchLink.shared.publish(nil)

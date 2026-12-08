@@ -2,7 +2,7 @@ import SwiftUI
 import UIKit
 import YoCore
 
-/// Blocking: block a contact, refuse strangers, the blocked contacts (spec 3.3); its own page under Yodentity › the account.
+/// Blocking: block a contact, refuse strangers, the blocked contacts (spec 3.3); its own page under Yaodentity › the account.
 @MainActor
 struct BlockedPage: View {
   @Environment(AccountStore.self) private var accounts
@@ -24,7 +24,7 @@ struct BlockedPage: View {
   @ViewBuilder private var sections: some View {
     Section {
       Toggle(
-        tr("Allow Yo Requests"),
+        tr("Allow Yao Requests"),
         isOn: Binding(get: { requestsOpen ?? true }, set: { setRequestsOpen($0) })
       )
       .disabled(requestsOpen == nil)
@@ -68,7 +68,7 @@ struct BlockedPage: View {
         } else {
           ForEach(candidates) { friend in
             ContactRow(
-              friend: friend, action: tr("Block"), question: { tr("Block %@?", $0) }, message: tr("You won’t get their Yos."),
+              friend: friend, action: tr("Block"), question: { tr("Block %@?", $0) }, message: tr("You won’t get their Yaos."),
               run: block)
           }
         }

@@ -3,4 +3,4 @@ Account vault, ready for when the server turns it on
 • Your account can be kept in an encrypted vault, opened by your recovery key, a passkey or your iCloud Keychain / Google backup.
 • Settings › Devices shows your ways back into your account and lets you name this device.
 • Linking a new device uses post-quantum encryption.
-• Nothing changes until Yo’s server turns the vault on.
+• Nothing changes until Yao’s server turns the vault on.

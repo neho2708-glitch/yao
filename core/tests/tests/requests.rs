@@ -111,7 +111,7 @@ fn a_removed_friends_next_yo_is_a_request_and_adding_again_makes_a_contact() {
     let (mut b, hb, pb) = account(&hub, "BOB");
     friends(&mut a, &mut b, &pb);
     b.set_friend(a.user_id(), Some("Alice".into()), Some(1)).unwrap();
-    // Removed as a restored phone has it: no contact. A still holds B's key, so its Yo comes sealed, yet is a request.
+    // Removed as a restored phone has it: no contact. A still holds B's key, so its Yao comes sealed, yet is a request.
     b.remove_friend(a.user_id()).unwrap();
     assert_eq!(accepted(&b, &a), Some(false));
     let sent = deliveries(&hb, &a);
@@ -125,7 +125,7 @@ fn a_removed_friends_next_yo_is_a_request_and_adding_again_makes_a_contact() {
     // Added again: a contact.
     b.set_friend(a.user_id(), Some("Alice".into()), Some(1)).unwrap();
     assert_eq!(accepted(&b, &a), Some(true));
-    // And a Yo to a removed friend makes them one again too.
+    // And a Yao to a removed friend makes them one again too.
     b.remove_friend(a.user_id()).unwrap();
     b.send_yo(&pa).unwrap();
     assert_eq!(accepted(&b, &a), Some(true));
@@ -209,7 +209,7 @@ fn requests_are_limited_per_sender_and_a_blocked_stranger_takes_nobody_elses() {
     let (mut a, _, _) = account(&hub, "ALICE");
     let (mut b, _, pb) = account(&hub, "BOB");
     friends(&mut a, &mut b, &pb);
-    // A spammer: 3 requests at once to B (its key, then a Yo each), the rest waits with it.
+    // A spammer: 3 requests at once to B (its key, then a Yao each), the rest waits with it.
     let (mut s, _, _) = account(&hub, "SPAM");
     s.maintenance().unwrap();
     for _ in 0..4 {
@@ -252,7 +252,7 @@ fn a_request_past_its_bucket_waits_its_retry_after_and_holds_no_one_else() {
     settle(&mut [&mut s, &mut b, &mut c]);
     let store = Arc::new(yo_core::Memory::default());
     s.persist_to(store.clone(), [3; 32]).unwrap();
-    // Its key and 2 Yos: 3 requests; the next 2 Yos wait.
+    // Its key and 2 Yaos: 3 requests; the next 2 Yaos wait.
     for _ in 0..4 {
         s.send_yo(&pb).unwrap();
     }
@@ -270,7 +270,7 @@ fn a_request_past_its_bucket_waits_its_retry_after_and_holds_no_one_else() {
         h.recorded.lock().unwrap().iter().skip(refused).filter(|(_, p, _, _)| *p == path).count()
     };
     assert_eq!(to_b(&hs), 0, "held till its Retry-After");
-    // An hour later (both clocks): one more token, one more Yo.
+    // An hour later (both clocks): one more token, one more Yao.
     hub.hub.shift_clock(3_600_000);
     let later = || std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as u64;
     s.set_clock(Arc::new(move || later() + 3_600_000));
@@ -295,7 +295,7 @@ fn a_blocked_contact_loses_sealed_delivery_at_once_the_others_keep_it() {
     friends(&mut a, &mut b, &pb);
     friends(&mut c, &mut b, &pb);
     b.set_requests_open(false).unwrap();
-    // C's next Yo waits in its outbox (the hub busy): C away from here on.
+    // C's next Yao waits in its outbox (the hub busy): C away from here on.
     hc.fault(&api::deliver_path(&user_id(b.user_id())), Fault::Answer(503));
     c.send_yo(&pb).unwrap();
     assert_eq!(c.waiting(), 1);
@@ -321,7 +321,7 @@ fn a_blocked_contact_loses_sealed_delivery_at_once_the_others_keep_it() {
     a.after_sync().unwrap();
     assert_eq!(a.waiting(), 0);
     assert_eq!(yos(&b.sync(0).unwrap(), &a), 0);
-    // C back: the waiting Yo goes first with the old key, refused, kept; the inbox brings the new key, and it goes
+    // C back: the waiting Yao goes first with the old key, refused, kept; the inbox brings the new key, and it goes
     // again, sealed.
     let (_, sealed) = kinds(&hc, &b);
     c.maintenance().unwrap();
@@ -340,7 +340,7 @@ fn a_contact_without_the_new_key_goes_as_a_request_and_is_no_request_to_the_reci
     let (mut c, hc, _) = account(&hub, "CAROL");
     friends(&mut a, &mut b, &pb);
     friends(&mut c, &mut b, &pb);
-    // The new key does not reach C (its inbox full for a while): C's Yo with the old one is refused, then it goes
+    // The new key does not reach C (its inbox full for a while): C's Yao with the old one is refused, then it goes
     // signed, the requests' way.
     hb.fault(&api::deliver_path(&user_id(c.user_id())), Fault::Answer(507));
     b.set_blocked(a.user_id(), true).unwrap();
@@ -350,7 +350,7 @@ fn a_contact_without_the_new_key_goes_as_a_request_and_is_no_request_to_the_reci
     c.after_sync().unwrap();
     assert_eq!((c.waiting(), c.dropped()), (0, 0), "{:?}", c.drop_reasons());
     assert!(kinds(&hc, &b).0 > signed, "sent as a request");
-    // B knows C as a contact: shown as a Yo of a contact, not a request.
+    // B knows C as a contact: shown as a Yao of a contact, not a request.
     assert_eq!(yos(&b.sync(0).unwrap(), &c), 1);
     assert_eq!(accepted(&b, &c), Some(true));
     // The key comes later; from then on sealed again.
@@ -379,7 +379,7 @@ fn declining_a_strangers_group_sends_its_members_no_key() {
     b.set_requests_open(false).unwrap();
     b.maintenance().unwrap();
     assert_eq!(deliveries(&hb, &c), told, "nothing after the leave: no key, no name");
-    // The hub takes C's Yo as a request; B, its switch off, drops it unseen.
+    // The hub takes C's Yao as a request; B, its switch off, drops it unseen.
     c.send_yo(b.user_id()).unwrap();
     c.sync(0).unwrap();
     c.after_sync().unwrap();
@@ -431,8 +431,8 @@ fn the_access_key_comes_from_the_profile_key_and_a_block_replaces_it() {
     assert_eq!(yo_tests::deliver_raw_with(&hub.url(), b.user_id(), Some(&new), envelope), 202);
 }
 
-/// A contact that missed a new key heals with its first identified Yo (spec 3.3): A blocks C, its new key never
-/// reaches B, B sends A 15 Yos with a request bucket of 3: the first goes identified (a request), A sends its key
+/// A contact that missed a new key heals with its first identified Yao (spec 3.3): A blocks C, its new key never
+/// reaches B, B sends A 15 Yaos with a request bucket of 3: the first goes identified (a request), A sends its key
 /// back at once, the rest go sealed. All arrive.
 #[test]
 fn a_contact_that_missed_the_new_key_heals_with_its_first_identified_yo() {
@@ -472,7 +472,7 @@ fn a_contact_that_missed_the_new_key_heals_with_its_first_identified_yo() {
     assert!(sealed_now - sealed >= 12, "the rest sealed: {}", sealed_now - sealed);
 }
 
-/// A key missed comes with the next Yo too (spec 3.3, as Signal's every message carries it).
+/// A key missed comes with the next Yao too (spec 3.3, as Signal's every message carries it).
 #[test]
 fn a_yo_carries_the_profile_key() {
     let hub = TestHub::start();

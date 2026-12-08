@@ -193,12 +193,12 @@ fn many_clients_at_once() {
         .collect();
     let mut all: Vec<(u64, Client)> = threads.into_iter().flat_map(|t| t.join().unwrap()).collect();
     all.sort_by_key(|(i, _)| *i);
-    // Every client sends a Yo to the next three, all at once.
+    // Every client sends a Yao to the next three, all at once.
     let senders: Vec<_> = all
         .into_iter()
         .map(|(i, mut client)| {
             std::thread::spawn(move || {
-                // A send receives first: Yos that arrive meanwhile come back with it.
+                // A send receives first: Yaos that arrive meanwhile come back with it.
                 let mut events = Vec::new();
                 for k in 1..=3 {
                     events.extend(client.send_yo(&username(base + (i + k) % clients)).unwrap());

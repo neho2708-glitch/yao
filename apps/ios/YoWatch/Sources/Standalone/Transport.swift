@@ -5,7 +5,7 @@ import Security
 import Synchronization
 import YoCore
 
-private let standaloneLog = Logger(subsystem: "app.justyo.watch", category: "standalone")
+private let standaloneLog = Logger(subsystem: "io.github.neho2708glitch.yao.watch", category: "standalone")
 
 /// Runs blocking Rust core calls off Swift's cooperative pool (a 25 s poll must not stall @MainActor), each on a
 /// thread of its own with a 4 MB stack: the identity's ML-DSA-87 key expansion overflows a dispatch thread's 512 KB
@@ -100,7 +100,7 @@ final class StandaloneTransport: HttpTransport {
     // As Hub.swift; a vault the hub no longer has is made again only away from the live hub (a test network).
     let host = base.host()?.lowercased()
     if let host { try? setVaultScope(network: host, app: "yo") }
-    allowVaultRemake(allowed: host != nil && host != "hub.justyo.app")
+    allowVaultRemake(allowed: host != nil && host != "hub.yao.example")
   }
 
   func opened(method: String, path: String, status: UInt16) {
@@ -235,7 +235,7 @@ enum StandaloneKey {
   private static var query: [String: Any] {
     [
       kSecClass as String: kSecClassGenericPassword,
-      kSecAttrService as String: "app.justyo.watch.standalone.state-key",
+      kSecAttrService as String: "io.github.neho2708glitch.yao.watch.standalone.state-key",
       kSecAttrAccount as String: "state",
       kSecAttrSynchronizable as String: kCFBooleanFalse as Any,
     ]
@@ -285,7 +285,7 @@ enum StandaloneKey {
 /// watchOS 7 and later, the same Apple Account, iCloud Keychain on. Read through the iPhone app's keychain group
 /// (YoWatchStandalone.entitlements), never written: the iPhone owns it.
 enum SyncedDoor {
-  static let service = "app.justyo.account"
+  static let service = "io.github.neho2708glitch.yao.account"
 
   /// The account this watch was taken out of (as the iPhone's SyncedAccount.left): its door brings it back only
   /// through a code. Hex user id.

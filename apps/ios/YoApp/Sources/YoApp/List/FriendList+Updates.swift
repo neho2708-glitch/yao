@@ -48,7 +48,7 @@ extension FriendList {
       .onChange(of: outbox.unsentTo, initial: true) { syncUnsent() }
       .onChange(of: inbox.unsentBars) { syncUnsent() }
       .onChange(of: inbox.sentElsewhere) {
-        // Sent from another device of this account: the bar shows it as a Yo sent here.
+        // Sent from another device of this account: the bar shows it as a Yao sent here.
         for user in inbox.takeSentElsewhere() {
           if let bar = friends.all.first(where: { $0.user == user }) { showSent(to: bar, BarSendText.sentYo, thenOnTop: true) }
         }
@@ -61,7 +61,7 @@ extension FriendList {
         }
       }
       .onChange(of: scenePhase, initial: true) { publish(listModel.foreground(now: listNow, active: scenePhase == .active)) }
-      // A Yo sent from outside the list (Action button, Control Center, Siri, a notification's Yo Back): on top.
+      // A Yao sent from outside the list (Action button, Control Center, Siri, a notification's Yao Back): on top.
       .task { IntentSent.listen(); takeIntentSent() }
       .onChange(of: scenePhase) { _, phase in
         guard phase == .active else { return }
@@ -74,7 +74,7 @@ extension FriendList {
         guard scenePhase == .active else { return }
         Task { await inbox.takeSaved(accounts: accounts, friends: friends) }
       }
-      // "Yo Camera" (Shortcuts, Siri, the Action button): open straight in camera mode, once no sheet is up.
+      // "Yao Camera" (Shortcuts, Siri, the Action button): open straight in camera mode, once no sheet is up.
       .onChange(of: AppRoute.shared.camera && !sheetUp && viewing == nil && videoTrim == nil && !libraryOpen, initial: true) { _, on in
         if on { AppRoute.shared.camera = false; if !cameraOn { cameraSwitched(true) } }
       }
@@ -128,7 +128,7 @@ extension FriendList {
         else { return }
         if await invited(name), Invite.shared.pending == name { Invite.shared.pending = nil }
       }
-      // A connect link's service, once the hub can be asked (Connect.swift): none there is "Not on Yo" at once, no
+      // A connect link's service, once the hub can be asked (Connect.swift): none there is "Not on Yao" at once, no
       // question; a hub that does not answer asks as before.
       .task(id: "\(Connect.shared.opened?.service ?? "")/\(Connect.shared.opened?.code ?? "")/\(accounts.client != nil)") {
         guard let request = Connect.shared.opened, let client = accounts.client else { return }
@@ -140,7 +140,7 @@ extension FriendList {
       .task { for await names in camera.codes() { codesSighted(names) } }
   }
 
-  /// New Yos since the last batch (`Inbox.batchSeconds`): one haptic, each sender's bar on top once.
+  /// New Yaos since the last batch (`Inbox.batchSeconds`): one haptic, each sender's bar on top once.
   func arrived() {
     Perf.timed("list.arrived") {
       let batch = inbox.takeArrivals()
@@ -161,7 +161,7 @@ extension FriendList {
 
   func groupSender(_ arrival: Arrival, friend: Friend) -> String? {
     guard friend.group != nil else { return nil }
-    // Plain group Yo ids are group/user/time; media ids start with group+user.
+    // Plain group Yao ids are group/user/time; media ids start with group+user.
     let user = Inbox.sender(of: arrival) ?? arrival.id.split(separator: "/").dropFirst().first.map(String.init)
     if let user, let name = inbox.memberNames[user] ?? friends.all.first(where: { $0.user == user })?.name {
       publish(listModel.senderNamed(now: listNow, user: user, name: name))
@@ -194,7 +194,7 @@ extension FriendList {
       guard (listMedia.each[id] ?? []) != videos else { continue }
       listMedia.each[id] = videos
       publish(listModel.mediaChanged(now: listNow, id: id, kinds: videos.map { $0 ? .video : .photo }))
-      // Kept from before a restart, no Yo told the model who sent it: the newest one's sender, from its id.
+      // Kept from before a restart, no Yao told the model who sent it: the newest one's sender, from its id.
       if friend.group != nil, let user = waiting.last.flatMap(Inbox.sender(of:)) {
         publish(listModel.mediaSender(now: listNow, id: id, user: user))
       }
@@ -239,7 +239,7 @@ extension FriendList {
       let bar = bars.of(friend)
       let sending = !bar.outgoing.isEmpty || !row.sending ? bar.sendingBatch : nil
       let title = sending == nil ? row.title : BarSendText.sentYo
-      // The sent photos go with their "Sent Yo", in the same update.
+      // The sent photos go with their "Sent Yao", in the same update.
       if !bar.sentStack.isEmpty, title != BarSendText.sentYo || !bar.outgoing.isEmpty || bar.sendingBatch != nil {
         bar.sentStack = []
       }

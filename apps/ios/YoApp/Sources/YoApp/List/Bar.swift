@@ -50,18 +50,18 @@ struct LiveBar: View, @MainActor Equatable {
 
   var body: some View {
     RowButton(
-      // A request shows only "Yo Request from X": no count, no photo, not even its 📷 (what spam aims at).
+      // A request shows only "Yao Request from X": no count, no photo, not even its 📷 (what spam aims at).
       title, count: friend.request ? 0 : count, color: color, cameraOn: cameraOn, recording: recording,
       outgoing: bar.outgoing.isEmpty ? (bar.sendingBatch?.items ?? bar.sentStack).last?.started
         : (bar.countdownStarted ?? .distantFuture),
       outgoingItems: bar.outgoing.isEmpty ? (bar.sendingBatch?.items ?? bar.sentStack) : bar.outgoing,
       undoAvailable: !bar.outgoing.isEmpty, sendSeconds: bar.seconds, stop: stop,
       media: friend.request ? [] : media, mediaMarkCount: bar.modelMarkCount, mediaSign: bar.modelMediaSign, yo: friend.request ? nil : yo, hint: hint, hold: hold, cancelHold: cancelHold, holdDrag: holdDrag, press: press, flyBegan: flyBegan, view: view, faded: friend.gone && !bar.hasNotice,
-      // A request's line brings its own "#" ("Yo Request: #FAMILIE") and is shown whole, smaller where it must be.
+      // A request's line brings its own "#" ("Yao Request: #FAMILIE") and is shown whole, smaller where it must be.
       icon: friend.group == nil || friend.request ? nil : "person.3.fill",
       bot: friend.bot && !friend.request && title == friend.name, line: friend.request ? .title : bar.modelLine,
       action: action)
-      // Gone: still their name (whose bar it is), faded; a tap says "Not on Yo".
+      // Gone: still their name (whose bar it is), faded; a tap says "Not on Yao".
       .accessibilityValue(friend.gone ? productText(text: .notOnYo, lang: .english) : "")
   }
 
@@ -147,7 +147,7 @@ private struct OutgoingThumbnail: View {
 struct RowButton: View {
   @Environment(\.rowMetrics) private var rowMetrics
   let title: String
-  /// How many sends the words count ("Sent 3× Yo!").
+  /// How many sends the words count ("Sent 3× Yao!").
   var count = 1
   let color: Color
   var cameraOn = false
@@ -176,7 +176,7 @@ struct RowButton: View {
   var icon: String?
   /// A bot's bar: one "/" before its name ("/PING").
   var bot = false
-  /// What the bar's one line tells (the core's `ListLine`): the title, or the Yos that came after it. A bar never
+  /// What the bar's one line tells (the core's `ListLine`): the title, or the Yaos that came after it. A bar never
   /// grows; a group's senders share it in two small lines.
   var line: ListLine = .title
   let action: (CGPoint?) -> Void
@@ -329,7 +329,7 @@ struct RowButton: View {
   }
 
   private var hasSign: Bool { !media.isEmpty && !mediaSign.isEmpty }
-  /// The Yos that came after the last send, until they are over (then the name again, never the older send).
+  /// The Yaos that came after the last send, until they are over (then the name again, never the older send).
   private var received: Bool { line != .title }
   /// Who the line names: the friend, in a group its one sender.
   private var from: String {
@@ -340,7 +340,7 @@ struct RowButton: View {
   private var sendingMedia: Bool {
     undoAvailable && outgoingItems.contains { productMediaKind(label: $0.text) != .yo }
   }
-  /// The core counts them (photos waiting count as Yos).
+  /// The core counts them (photos waiting count as Yaos).
   private var receivedCount: Int {
     if case .arrival(let count, _) = line { return max(1, Int(count), media.count) }
     return 1
@@ -359,7 +359,7 @@ struct RowButton: View {
         receivedRow
       } else {
         let room = room(sign: hasSign)
-        // A group's sign only beside its name: "Sent 5× Yo!" has the room to itself.
+        // A group's sign only beside its name: "Sent 5× Yao!" has the room to itself.
         let groupSign = title == BarSendText.sentYo ? nil : icon
         // A group: one "#" as part of its name ("#Hey"), in the name's own font (usernames can't hold "#" or "@").
         TitleWords(text: title == BarSendText.sentYo
@@ -380,11 +380,11 @@ struct RowButton: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(media.isEmpty
           ? "\(receivedCount == 1 ? "Yo" : "\(receivedCount) Yos") from \(from)"
-          : (media.count == 1 ? "Yo with a photo or video from \(from)"
-            : "\(media.count) Yos with photos or videos from \(from)"))
+          : (media.count == 1 ? "Yao with a photo or video from \(from)"
+            : "\(media.count) Yaos with photos or videos from \(from)"))
       }
     }
-    // A plain Yo fades out; photos and videos stay until seen.
+    // A plain Yao fades out; photos and videos stay until seen.
     .modifier(ClockFade(since: media.isEmpty ? yo?.fading : nil, seconds: Self.fade,
       paused: media.isEmpty && (yo?.paused ?? false), elapsed: media.isEmpty ? (yo?.fadeElapsed ?? 0) : 0))
   }

@@ -49,7 +49,7 @@ internal class YoNotifications(private val context: Context) {
     private val alert = "yo_alerts"
     private val silent = "yo_followups"
 
-    // The channels from the start, not with the first Yo: Yo's notification settings list them (sound, importance)
+    // The channels from the start, not with the first Yao: Yao's notification settings list them (sound, importance)
     // before anything came, and with notifications first turned off they are there once turned on.
     init {
         manager.createNotificationChannels(listOf(
@@ -68,8 +68,8 @@ internal class YoNotifications(private val context: Context) {
              sender: String? = null, senderColor: Int? = null, account: String? = null, rank: Int = 0) {
         if (!manager.areNotificationsEnabled()) return
         if (manager.getNotificationChannel(alert)?.importance == NotificationManager.IMPORTANCE_NONE) return
-        // One notification per conversation, updated in place with each Yo (MessagingStyle, as Android's messaging
-        // guidance has it); the conversation's line counts them: "5× Yo from Leo · 1 photo" (the core's line).
+        // One notification per conversation, updated in place with each Yao (MessagingStyle, as Android's messaging
+        // guidance has it); the conversation's line counts them: "5× Yao from Leo · 1 photo" (the core's line).
         val tag = "$CONVERSATION$thread"
         val shown = manager.activeNotifications.firstOrNull { it.tag == tag }?.notification
         val ids = shown?.extras?.getStringArray(IDS).orEmpty()
@@ -80,10 +80,10 @@ internal class YoNotifications(private val context: Context) {
             else -> ListKind.YO
         }
         val kinds = (shown?.extras?.getIntArray(KINDS) ?: IntArray(0)).map { ListKind.entries.getOrElse(it) { ListKind.YO } } + listKind
-        // Every Yo rings (the core's rule); the system's own limits apply on top.
+        // Every Yao rings (the core's rule); the system's own limits apply on top.
         val rings = productNotificationSounds(listOf(thread)).first()
-        // Nobody to name ("You may have received a Yo", the push's fallback among them): the line alone, not a
-        // conversation with a made-up "Someone: Yo" in it.
+        // Nobody to name ("You may have received a Yao", the push's fallback among them): the line alone, not a
+        // conversation with a made-up "Someone: Yao" in it.
         val group = friend?.takeIf { it.group != null }?.name
         val anonymous = name == null && group == null
         val line = if (anonymous) productAndroidNotificationLine(null, null, listKind, Words)
@@ -139,7 +139,7 @@ internal class YoNotifications(private val context: Context) {
         val back = context.getString(R.string.yo_back_action)
         builder.addAction(NotificationCompat.Action.Builder(IconCompat.createWithResource(context, R.drawable.ic_notification_reply),
             back, broadcast(YoBackReceiver.ACTION, true))
-            // A reply that is always a Yo: no text field on the phone (a tap sends it), while Android Auto and Wear still
+            // A reply that is always a Yao: no text field on the phone (a tap sends it), while Android Auto and Wear still
             // see a reply action they can offer by voice.
             .addRemoteInput(RemoteInput.Builder("yo_reply").setLabel(back).setChoices(arrayOf(copy(ProductText.YO)))
                 .setAllowFreeFormInput(false).build())
@@ -199,14 +199,14 @@ internal class YoNotifications(private val context: Context) {
         val seen = if (sent.isEmpty()) shown.postTime <= throughMs else sent.all { it <= throughMs.toULong() }
         if (seen) clear(thread)
     }
-    /** A thread's notifications, once its Yo Back went. */
+    /** A thread's notifications, once its Yao Back went. */
     fun clear(thread: String) {
         manager.cancel("$CONVERSATION$thread", 1)
         summarize()
     }
 }
 
-/** A notification's "Yo Back" or "Mark as read": handled in the background, and the account's other devices told. */
+/** A notification's "Yao Back" or "Mark as read": handled in the background, and the account's other devices told. */
 class YoBackReceiver : android.content.BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         val account = intent.getStringExtra("account")
@@ -220,8 +220,8 @@ class YoBackReceiver : android.content.BroadcastReceiver() {
         }
         intent.getStringExtra("thread")?.let { thread ->
             YoNotifications(context).clear(thread)
-            // At once: the core reads the thread through its newest Yo when it runs, so a later run would take in
-            // Yos that came after the tap.
+            // At once: the core reads the thread through its newest Yao when it runs, so a later run would take in
+            // Yaos that came after the tap.
             YoWork.enqueue(context, "seen", friend = thread, account = account, expedited = true)
         }
     }

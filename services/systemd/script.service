@@ -1,5 +1,5 @@
 [Unit]
-Description=Yo service script (%j)
+Description=Yao service script (%j)
 Requires=yo-script-%j.socket
 After=yo-script-%j.socket
 

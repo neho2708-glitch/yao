@@ -27,9 +27,9 @@ import androidx.compose.ui.unit.dp
 import java.util.Locale
 
 /** Settings' language (#39): Auto (the phone's) or one of those Settings has, as Android's per-app language (so it is
- *  also in Android's Settings › Apps › Yo › Language) and kept on this device only. Only Settings has translations
+ *  also in Android's Settings › Apps › Yao › Language) and kept on this device only. Only Settings has translations
  *  (res/values-<code>/settings.xml; a language is added by adding its file, AGP lists it in the locale config): the
- *  rest of Yo has none and stays English whatever is chosen. MainActivity takes the change itself (configChanges),
+ *  rest of Yao has none and stays English whatever is chosen. MainActivity takes the change itself (configChanges),
  *  so it applies at once and the sheet stays where it was. */
 internal object SettingsLanguage {
     private fun manager(context: Context) = context.getSystemService(LocaleManager::class.java)

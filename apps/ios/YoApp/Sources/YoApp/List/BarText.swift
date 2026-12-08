@@ -13,7 +13,7 @@ func textWidth(_ text: String, _ font: UIFont) -> CGFloat {
   ceil((text as NSString).size(withAttributes: [.font: font]).width)
 }
 
-/// A bar's title (a name, "Yo Request from …", a send's words): at the bar's size if it fits, else at the small
+/// A bar's title (a name, "Yao Request from …", a send's words): at the bar's size if it fits, else at the small
 /// size, else over two small lines in whole words. Never cut.
 struct TitleWords: View {
   let text: String
@@ -53,8 +53,8 @@ struct TitleWords: View {
   }
 }
 
-/// One sender's Yos ("3× Yo from MIA"): at the bar's size when the whole line fits, else at the small size over
-/// one or two lines ("3× Yo from" / "MAXIMILIAN_MUELL"). The name is never cut.
+/// One sender's Yaos ("3× Yao from MIA"): at the bar's size when the whole line fits, else at the small size over
+/// one or two lines ("3× Yao from" / "MAXIMILIAN_MUELL"). The name is never cut.
 struct ArrivalWords: View {
   let count: Int
   let name: String
@@ -77,7 +77,7 @@ struct ArrivalWords: View {
   }
 }
 
-/// A bar's senders, newest first, over two lines at the small size ("2× Yo from TOM, 3× ANNA," / "4× PETER,
+/// A bar's senders, newest first, over two lines at the small size ("2× Yao from TOM, 3× ANNA," / "4× PETER,
 /// LUKAS +2"). The core places the names (`listFlowTwoLines`); this only measures the pieces and draws the lines.
 struct SenderFlow: View {
   let senders: [ListSender]
@@ -144,8 +144,8 @@ enum BarSendText {
   static let canceled = productText(text: .canceled, lang: .english)
 }
 
-/// Words with a count that hold still as it changes ("23× Yo" to "24× Yo"): Montserrat has no tabular figures, so
-/// each number gets a block as wide as its digits times the widest figure. Only the words are cut ("3× Yo from Mia…").
+/// Words with a count that hold still as it changes ("23× Yao" to "24× Yao"): Montserrat has no tabular figures, so
+/// each number gets a block as wide as its digits times the widest figure. Only the words are cut ("3× Yao from Mia…").
 struct SteadyText: View {
   let text: String
   init(_ text: String) { self.text = text }
@@ -162,7 +162,7 @@ struct SteadyText: View {
     return width
   }
 
-  /// The text in runs: each count ("23" of "23× Yo") whole, the words between them whole. Only a count gets its steady
+  /// The text in runs: each count ("23" of "23× Yao") whole, the words between them whole. Only a count gets its steady
   /// block, as Android's: digits in a name ("megac2651") are words, not spaced apart.
   private var parts: [(digit: Bool, text: String)] {
     var parts: [(digit: Bool, text: String)] = []

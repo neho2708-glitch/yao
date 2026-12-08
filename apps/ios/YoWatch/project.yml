@@ -3,8 +3,8 @@ options:
   deploymentTarget: {watchOS: "26.0"}
 settings:
   base:
-    YO_COMPANION_BUNDLE: app.justyo.ios
-    YO_WATCH_BUNDLE: app.justyo.ios.watchkitapp
+    YO_COMPANION_BUNDLE: io.github.neho2708glitch.yao.ios
+    YO_WATCH_BUNDLE: io.github.neho2708glitch.yao.ios.watchkitapp
     SWIFT_VERSION: "6.0"
     TARGETED_DEVICE_FAMILY: "4"
     MARKETING_VERSION: "1.0.0"
@@ -30,7 +30,7 @@ targets:
         PRODUCT_NAME: YoWatch
         PRODUCT_BUNDLE_IDENTIFIER: $(YO_WATCH_BUNDLE)
         INFOPLIST_FILE: Info.plist
-        INFOPLIST_KEY_CFBundleDisplayName: Yo
+        INFOPLIST_KEY_CFBundleDisplayName: Yao
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         CODE_SIGN_ENTITLEMENTS: YoWatch.entitlements
@@ -46,7 +46,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(YO_WATCH_BUNDLE).widgets
         INFOPLIST_FILE: YoWatchWidgets-Info.plist
-        INFOPLIST_KEY_CFBundleDisplayName: Yo
+        INFOPLIST_KEY_CFBundleDisplayName: Yao
         CODE_SIGN_ENTITLEMENTS: YoWatchWidgets.entitlements
         SKIP_INSTALL: YES
   YoCore:
@@ -76,7 +76,7 @@ targets:
         PRODUCT_NAME: YoWatchStandalone
         PRODUCT_BUNDLE_IDENTIFIER: $(YO_WATCH_BUNDLE)
         INFOPLIST_FILE: Standalone-Info.plist
-        INFOPLIST_KEY_CFBundleDisplayName: Yo
+        INFOPLIST_KEY_CFBundleDisplayName: Yao
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         CODE_SIGN_ENTITLEMENTS: YoWatchStandalone.entitlements

@@ -10,8 +10,8 @@ import uniffi.yo.*
 /** The app's own rules and the binding itself; the core's rules are tested in Rust. */
 class CoreContractTest {
     @Test fun utf8LimitsNeverSplitAnEmoji() {
-        assertEquals("Yo", utf8Limit("Yo🌈", 5))
-        assertEquals("Yo🌈", utf8Limit("Yo🌈!", 6))
+        assertEquals("Yao", utf8Limit("Yao🌈", 5))
+        assertEquals("Yao🌈", utf8Limit("Yao🌈!", 6))
         assertEquals("", utf8Limit("🌈", 3))
         assertEquals("é", utf8Limit("éé", 3))
     }
@@ -30,7 +30,7 @@ class CoreContractTest {
 
     @Test fun barTitlesComeFromTheCore() {
         val mia = Friend(name = "Mia", color = 0, user = "u")
-        assertEquals("Yo Request from Mia", rowTitle(null, mia.copy(request = true)))
+        assertEquals("Yao Request from Mia", rowTitle(null, mia.copy(request = true)))
         assertEquals("#Hey", rowTitle(null, Friend(name = "Hey", color = 0, group = "g")))
         assertEquals("Mia", rowTitle(null, mia))
     }

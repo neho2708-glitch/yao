@@ -30,9 +30,9 @@ M.forEach((m,i)=>{const near=M.slice(0,i).filter(o=>x(o.x)-x(m.x)<170);m.row=nea
  const ly=14+m.row*16,left=x(m.x)>W/2;
  s+=`<line x1="${x(m.x)}" x2="${x(m.x)}" y1="${ly-10}" y2="${H-B}" stroke="#8b949e" stroke-dasharray="4 4"/>`+
   `<text x="${x(m.x)+(left?-6:6)}" y="${ly}" text-anchor="${left?'end':'start'}" style="fill:#e6edf3">${m.label}</text>`});
-s+=`<polyline points="${D.points.map(([i,v])=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="#9b59b6" stroke-width="3" stroke-linejoin="round"/>`;
+s+=`<polyline points="${D.points.map(([i,v])=>`${x(i)},${y(v)}`).join(' ')}" fill="none" stroke="#0b7a85" stroke-width="3" stroke-linejoin="round"/>`;
 const r=D.dots.length>40?1.5:3.5;
-D.points.forEach(([i,v,l],n)=>{if(D.dots.includes(i))s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${r}" fill="#9b59b6"/>`;
+D.points.forEach(([i,v,l],n)=>{if(D.dots.includes(i))s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${r}" fill="#0b7a85"/>`;
  const bold='style="fill:#e6edf3;font-weight:600;font-size:14px"';
  if(n==D.points.length-1)s+=`<text x="${x(i)+8}" y="${y(v)+5}" ${bold}>${k(v)}</text>`;
  else if(l=='left')s+=`<text x="${x(i)-6}" y="${y(v)-10}" text-anchor="end" ${bold}>${k(v)}</text>`;

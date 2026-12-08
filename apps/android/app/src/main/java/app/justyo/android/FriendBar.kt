@@ -97,7 +97,7 @@ internal class BarTapLock {
     fun locked(key: String) = (until[key] ?: 0) > SystemClock.elapsedRealtime()
 }
 
-/** What a tap on a bar does (the list's `tap`). A request's tap is its yes, a plain Yo, whatever media wait to go
+/** What a tap on a bar does (the list's `tap`). A request's tap is its yes, a plain Yao, whatever media wait to go
  *  (picked, shared): they stay for the next name, as on iOS. Shared media go to nobody blocked or gone. */
 internal enum class BarTap { Nothing, Accept, StageShares, StagePicked, TakePhoto, Retry, Yo }
 
@@ -134,7 +134,7 @@ internal data class BarContent(
     val recording: Boolean,
     val thumbnails: List<OutgoingPreview>,
 ) {
-    /** The core's one line: the title, or the Yos that came after the last send (never both, a bar never grows). */
+    /** The core's one line: the title, or the Yaos that came after the last send (never both, a bar never grows). */
     val line: ListLine = if (friend.request) ListLine.Title else row?.line ?: ListLine.Title
     val received = line !is ListLine.Title && !recording
     /** Media for it waits after a failed try (no connection, refused): the core's "Not Sent · Tap to Retry", as on
@@ -301,7 +301,7 @@ internal data class BarContent(
     Column(Modifier.fillMaxWidth().onGloballyPositioned { rowTop = it.positionInWindow().y }.pointerInput(friend.key) {
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
-            // In camera mode a finger in the controls' strip, beside them, is for the controls: no Yo, no video.
+            // In camera mode a finger in the controls' strip, beside them, is for the controls: no Yao, no video.
             // Only its down and up are taken, so the list still scrolls from there.
             if (currentInControls(rowTop + down.position.y)) {
                 down.consume()
@@ -346,7 +346,7 @@ internal data class BarContent(
                 listOf(title),
                 startInset = if (left) primarySignInset else outgoingInset,
                 endInset = if (left) outgoingInset else primarySignInset,
-                // Gone: still their name (whose bar it is), faded, as iOS; a tap says "Not on Yo".
+                // Gone: still their name (whose bar it is), faded, as iOS; a tap says "Not on Yao".
                 modifier = if (friend.gone && !bar.sent && bar.undo == null) Modifier.graphicsLayer { alpha = 0.55f } else receivedModifier,
             )
             if (showUndo || thumbnails.isNotEmpty()) Box(Modifier.align(start).padding(horizontal = 20.dp)) {
@@ -356,11 +356,11 @@ internal data class BarContent(
         }
         if (friend.request) {
             Row(Modifier.fillMaxWidth().height(BarHeight)) {
-                // Spoken as iOS says them: "Accept and Yo" and "Decline", not the bare words on the bar.
+                // Spoken as iOS says them: "Accept and Yao" and "Decline", not the bare words on the bar.
                 val accept = stringResource(R.string.accept_and_yo)
-                if (left) RequestChoice("Yo", accept, color, Modifier.weight(2f), onTap)
+                if (left) RequestChoice("Yao", accept, color, Modifier.weight(2f), onTap)
                 RequestChoice(stringResource(R.string.ui_no), stringResource(R.string.decline_request), DeclineRed, Modifier.weight(1f), onDecline)
-                if (!left) RequestChoice("Yo", accept, color, Modifier.weight(2f), onTap)
+                if (!left) RequestChoice("Yao", accept, color, Modifier.weight(2f), onTap)
             }
         }
     }
@@ -378,7 +378,7 @@ private val CountDigits = Regex("[0-9]+(?=×)")
 /**
  * Widths of bar words, shared by every bar and kept: each bar measured its words again in each composition with its own
  * measurer (eight entries), and a new bar measured all ten digits first. One measure is 0.3-1 ms of Montserrat on the
- * A34; a Yo's frame measured a dozen (3-4 ms per changed bar). Main thread only, as composition is.
+ * A34; a Yao's frame measured a dozen (3-4 ms per changed bar). Main thread only, as composition is.
  */
 internal class BarMeasure(private val measurer: TextMeasurer) {
     private val sizes = object : LinkedHashMap<Pair<String, TextStyle>, IntSize>(64, .75f, true) {
@@ -406,8 +406,8 @@ private fun BarWords(text: String, modifier: Modifier = Modifier, startInset: In
     BarWords(listOf(text), modifier, startInset, endInset)
 
 /**
- * One sender's Yos ("3× Yo from MIA") at the bar's size when the whole line fits, else at the small size over one or
- * two lines (SenderFlow, "3× Yo from" / "MAXIMILIAN_MUELL"); two or more senders always at the small size. Never cut.
+ * One sender's Yaos ("3× Yao from MIA") at the bar's size when the whole line fits, else at the small size over one or
+ * two lines (SenderFlow, "3× Yao from" / "MAXIMILIAN_MUELL"); two or more senders always at the small size. Never cut.
  */
 @Composable
 private fun ArrivalWords(senders: List<ListSender>, modifier: Modifier = Modifier, startInset: Int = 20, endInset: Int = 20) {
@@ -426,7 +426,7 @@ private fun ArrivalWords(senders: List<ListSender>, modifier: Modifier = Modifie
 }
 
 /**
- * A bar's senders, newest first, over two lines at the small size ("2× Yo from TOM, 3× ANNA," / "4× PETER, LUKAS +2").
+ * A bar's senders, newest first, over two lines at the small size ("2× Yao from TOM, 3× ANNA," / "4× PETER, LUKAS +2").
  * The core places the names (listFlowTwoLines); this measures the pieces and draws.
  */
 @Composable
@@ -511,7 +511,7 @@ private fun fittedScales(lines: List<String>, room: Float, style: TextStyle): Li
     }
 }
 
-/** The first of the core's candidates that fits ("2× Yo from Christopher", "… from Chr…", "2× Yo"). */
+/** The first of the core's candidates that fits ("2× Yao from Christopher", "… from Chr…", "2× Yao"). */
 private val BarStyle = TextStyle(fontFamily = YoFont, fontSize = BarFont, color = Color.White)
 
 @Composable
@@ -529,7 +529,7 @@ private fun BarWords(
         val start = startInset.dp
         val end = endInset.dp
         // As iOS's BarRow: the room between both sides, the line in the middle or moved aside as little as it takes
-        // (a thumbnail or sign on one side must not cut "Sending Yo!" to "Sending Y…").
+        // (a thumbnail or sign on one side must not cut "Sending Yao!" to "Sending Y…").
         val available = (maxWidth - start - end).coerceAtLeast(0.dp)
         fun width(value: String) = measure.width(value, style)
         fun parts(value: String): Triple<String, String, String> {
@@ -542,7 +542,7 @@ private fun BarWords(
             (width(prefix) + digitBlock(digits) + width(suffix)).toDp()
         }
         val single = candidates.singleOrNull()
-        // One title (a name, "Yo Request from …", a send's words) is never cut: too wide at the bar's size, the small
+        // One title (a name, "Yao Request from …", a send's words) is never cut: too wide at the bar's size, the small
         // size, over two lines in whole words where it must be (as iOS's TitleWords).
         if (single != null && total(single) > available) {
             SmallTitle(single, with(density) { available.toPx() }, start, end)

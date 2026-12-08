@@ -236,7 +236,7 @@ fn leave_empty_groups(executor: &Executor) {
     }
 }
 
-/// Is it the account it should be? Asked before the first Yo is taken.
+/// Is it the account it should be? Asked before the first Yao is taken.
 fn check_account(executor: &Executor) -> Result<(), i32> {
     match executor.yo.whoami() {
         Ok((_, username, bot)) if username.eq_ignore_ascii_case(&executor.name) => {

@@ -14,7 +14,7 @@ enum NotifyFallback {
   static let text = productText(text: .notificationFallback, lang: .english)
 
   enum Reason: Error, Equatable, Sendable {
-    /// `busy`: the app held the state longer than the extension may wait (its own send, an Action button's Yo).
+    /// `busy`: the app held the state longer than the extension may wait (its own send, an Action button's Yao).
     case lockedBeforeFirstUnlock, noAccount, network, busy, hubStatus(UInt16), decrypt, timeout, other
 
     var code: String {
@@ -85,7 +85,7 @@ enum CountedErrors {
   }
 
   /// One line "day domain|place|code|expected|details|build" in one O_APPEND write, so processes never interleave.
-  /// The build that counted it: the file waits for the app's next start in front (an Action button's Yo never
+  /// The build that counted it: the file waits for the app's next start in front (an Action button's Yao never
   /// collects), often an update later, and the uploading build's name made a fixed failure look like the new build's
   /// (IntentSend "open busy" 588 under RC21, counted by RC8 on that phone).
   static func record(domain: String, place: String, code: String, expected: Bool = false, details: String = "") {

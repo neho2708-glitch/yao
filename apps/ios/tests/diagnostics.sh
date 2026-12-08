@@ -25,7 +25,7 @@ enum AppUpdate { static let header = "ios/test" }
 enum Hub {
   static let transport = Transport()
 }
-enum ShareBridge { static let group = "app.justyo.diagnostics-test" }
+enum ShareBridge { static let group = "io.github.neho2708glitch.yao.diagnostics-test" }
 struct Transport {
   struct State { var online = true; var refuse = false; var bodies: [Data] = []; var installs: Set<String> = []; var calls = 0 }
   static let state = Mutex(State())

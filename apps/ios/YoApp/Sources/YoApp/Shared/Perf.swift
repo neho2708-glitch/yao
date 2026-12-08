@@ -6,8 +6,8 @@ import QuartzCore
 import os
 
 enum Perf {
-  private static let logger = Logger(subsystem: "app.justyo.perf", category: "run")
-  private static let signposts = OSLog(subsystem: "app.justyo.perf", category: .pointsOfInterest)
+  private static let logger = Logger(subsystem: "io.github.neho2708glitch.yao.perf", category: "run")
+  private static let signposts = OSLog(subsystem: "io.github.neho2708glitch.yao.perf", category: .pointsOfInterest)
   private static let spans = NSLock()
   nonisolated(unsafe) private static var mainSpans: [(Double, Double, String)] = []
 
@@ -23,7 +23,7 @@ enum Perf {
   private static let toStderr = ProcessInfo.processInfo.environment["YO_PERF"] == "stderr"
   /// For a real phone's cold start ("YO_PERF_MARK").
   private static let toSyslog = ProcessInfo.processInfo.environment["YO_PERF"] == "syslog"
-  private static let queue = DispatchQueue(label: "app.justyo.perf", qos: .utility)
+  private static let queue = DispatchQueue(label: "io.github.neho2708glitch.yao.perf", qos: .utility)
   /// Written only on `queue`.
   nonisolated(unsafe) private static var file: FileHandle?
   /// For `dump`: the device's log drops lines in a launch's rush. Only on `queue`.
@@ -59,11 +59,11 @@ enum Perf {
     guard on else { return try work() }
     let start = CACurrentMediaTime()
     let signpost = OSSignpostID(log: signposts)
-    os_signpost(.begin, log: signposts, name: "Yo work", signpostID: signpost, "%{public}@", what)
+    os_signpost(.begin, log: signposts, name: "Yao work", signpostID: signpost, "%{public}@", what)
     let main = Thread.isMainThread
     defer {
       let end = CACurrentMediaTime()
-      os_signpost(.end, log: signposts, name: "Yo work", signpostID: signpost)
+      os_signpost(.end, log: signposts, name: "Yao work", signpostID: signpost)
       if main {
         spans.lock()
         mainSpans.append((start, end, what))

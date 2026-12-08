@@ -2,12 +2,12 @@
 <!-- Settings in Japanese (#39): every string of values/settings.xml (dev/check-settings-l10n.py). -->
 <resources>
     <string name="about_and_licenses">情報と法的事項</string>
-    <string name="about_operated_by">Operated by Christopher Eller</string>
+    <string name="about_operated_by">Source: github.com/neho2708-glitch/yao</string>
     <string name="about_version">バージョン</string>
     <string name="about_website">Webサイト</string>
-    <string name="about_yo_by">Yo by Or Arbel</string>
+    <string name="about_yo_by">Yao. Based on Yao by YoAgain (MIT)</string>
     <string name="account_backup">バックアップ</string>
-    <string name="allow_yo_requests">Yoリクエストを許可</string>
+    <string name="allow_yo_requests">Yaoリクエストを許可</string>
     <string name="backup_failed">失敗</string>
     <string name="backup_just_now">たった今</string>
     <string name="backup_pending">保留中</string>
@@ -15,7 +15,7 @@
     <string name="backup_yesterday">昨日</string>
     <string name="block_contact">連絡先をブロック</string>
     <string name="block_contact_more">連絡先をブロック…</string>
-    <string name="block_their_yos">この相手からのYoは届かなくなります。</string>
+    <string name="block_their_yos">この相手からのYaoは届かなくなります。</string>
     <string name="blocked_contacts">ブロック中の連絡先</string>
     <string name="clear_verification">確認済みを解除</string>
     <string name="compare_code">コードを照合</string>
@@ -41,21 +41,21 @@
     <string name="md_active_yesterday">昨日アクティブ</string>
     <string name="md_add">追加</string>
     <string name="md_add_device">デバイスを追加</string>
-    <string name="md_add_message">%1$sとあなたはお互いにYoを送れます。</string>
+    <string name="md_add_message">%1$sとあなたはお互いにYaoを送れます。</string>
     <string name="md_add_title">%1$sを追加しますか？</string>
     <string name="md_already_used">このコードは使用済みです。新しいデバイスで作り直してください。</string>
-    <string name="md_confirm_message">このデバイスがあなたのアカウント（名前、友達、Yo）にアクセスできるようになります。コードが目の前のデバイスに表示されている場合のみ続けてください。</string>
+    <string name="md_confirm_message">このデバイスがあなたのアカウント（名前、友達、Yao）にアクセスできるようになります。コードが目の前のデバイスに表示されている場合のみ続けてください。</string>
     <string name="md_confirm_title">このデバイスをリンクしますか？</string>
     <string name="md_devices">デバイス</string>
     <string name="md_devices_count">デバイス %1$d/16</string>
     <string name="md_expired_other">このコードは期限切れです。新しいデバイスで作り直してください。</string>
     <string name="md_feedback">フィードバック</string>
-    <string name="md_invalid_code">有効なYoのリンクコードではありません。</string>
+    <string name="md_invalid_code">有効なYaoのリンクコードではありません。</string>
     <string name="md_left_footer">「左利き」ではバーの左右が入れ替わり、設定が右下に移動します。</string>
     <string name="md_look">外観</string>
     <string name="md_my_code">マイコード</string>
     <string name="md_paste_code">コードを貼り付け</string>
-    <string name="md_remove_message">サインアウトされ、再びリンクするまでYoの送受信ができなくなります。</string>
+    <string name="md_remove_message">サインアウトされ、再びリンクするまでYaoの送受信ができなくなります。</string>
     <string name="md_remove_title">%1$sを削除しますか？</string>
     <string name="md_scan">スキャン</string>
     <string name="md_scan_again">再スキャン</string>
@@ -91,8 +91,8 @@
     <string name="problem_needs_screen_lock">画面ロックが必要</string>
     <string name="recovery_copied">コピーしました</string>
     <string name="recovery_copy">コピー</string>
-    <string name="recovery_help_backup">連絡先、グループ、設定は、アカウントキーから作られたキーで暗号化されてYoのサーバーに保管され、新しいデバイスで復元されます。Yo、写真、ビデオはバックアップされません。</string>
-    <string name="recovery_help_footer">アカウントのバックアップはエンドツーエンドで暗号化されます。Yoのサーバーは保存しますが、読むことはできません。</string>
+    <string name="recovery_help_backup">連絡先、グループ、設定は、アカウントキーから作られたキーで暗号化されてYaoのサーバーに保管され、新しいデバイスで復元されます。Yao、写真、ビデオはバックアップされません。</string>
+    <string name="recovery_help_footer">アカウントのバックアップはエンドツーエンドで暗号化されます。Yaoのサーバーは保存しますが、読むことはできません。</string>
     <string name="recovery_help_intro">あなたのアカウントは、あなたのデバイスだけが持つアカウントキーで保護されています。</string>
     <string name="recovery_help_key">必要に応じて、復旧キーを保管できます。どのデバイスでも入力するとアカウントを復旧できます。</string>
     <string name="recovery_help_passkey">必要に応じて、アカウントキーをパスキーでバックアップできます。新しいデバイスでは画面ロックかパスワードマネージャーで解除します。</string>
@@ -102,10 +102,10 @@
     <string name="services_connected_since">%1$sから接続</string>
     <string name="services_connecting">接続中…</string>
     <string name="services_disconnect">接続解除</string>
-    <string name="services_disconnect_message">%1$sはあなたにYoを送れなくなり、あなたのアカウントを忘れます。あとで再接続できます。</string>
+    <string name="services_disconnect_message">%1$sはあなたにYaoを送れなくなり、あなたのアカウントを忘れます。あとで再接続できます。</string>
     <string name="services_disconnect_title">%1$sの接続を解除しますか？</string>
     <string name="services_disconnecting">接続解除中…</string>
-    <string name="services_footer">接続したサービスはあなたにYoを送れて、あなたが送るYoを見られます。</string>
+    <string name="services_footer">接続したサービスはあなたにYaoを送れて、あなたが送るYaoを見られます。</string>
     <string name="services_footer_none">IFTTTなど接続したサービスがここに表示されます。</string>
     <string name="services_none">接続中のサービスなし</string>
     <string name="services_title">サービス</string>
@@ -122,7 +122,7 @@
     <string name="settings_hide_key">キーを隠す</string>
     <string name="settings_language">言語</string>
     <string name="settings_language_auto">自動</string>
-    <string name="settings_leaving_yo">Yoを完全にやめますか？</string>
+    <string name="settings_leaving_yo">Yaoを完全にやめますか？</string>
     <string name="settings_link">リンク</string>
     <string name="settings_md_android">Android</string>
     <string name="settings_md_apple_watch">Apple Watch</string>
@@ -165,15 +165,15 @@
     <string name="status_push_via">プッシュ経路</string>
     <string name="status_ready">準備完了</string>
     <string name="status_server">サーバー</string>
-    <string name="status_total_yos">Yoの合計</string>
+    <string name="status_total_yos">Yaoの合計</string>
     <string name="status_usage">使用状況</string>
-    <string name="status_yos">Yo</string>
+    <string name="status_yos">Yao</string>
     <string name="support_empty_title">どのようなご用件ですか？</string>
-    <string name="support_message">Yoチームにメッセージ</string>
+    <string name="support_message">Yaoチームにメッセージ</string>
     <string name="support_offline">会話を更新できませんでした。メッセージはここに残ります。</string>
     <string name="support_privacy">エンドツーエンド暗号化されていません</string>
     <string name="technical_details">技術的な詳細</string>
-    <string name="top_friend">Yoが最も多い相手</string>
+    <string name="top_friend">Yaoが最も多い相手</string>
     <string name="turn_off_passkey_message">パスワードマネージャーのパスキーも削除してください。</string>
     <string name="turn_off_recovery_key">復旧キーをオフにしますか？</string>
     <string name="turn_off_recovery_key_google">保存した復旧キーは使えなくなります。Googleバックアップだけが残ります。アクセスできなくなるとアカウントを失う可能性があります。</string>
@@ -181,11 +181,11 @@
     <string name="type_to_confirm">確認のため%1$sと入力してください。</string>
     <string name="ui_account">アカウント</string>
     <string name="ui_account_key">アカウントキー</string>
-    <string name="ui_anonymous_crash_reports_include_android_version_os_exit_reason_an">匿名のクラッシュ・エラーレポート：コードの詳細、ビルド、Androidのバージョンと機種。アカウント、名前、Yo、写真は含みません。オフの間はこのデバイスに残ります。</string>
+    <string name="ui_anonymous_crash_reports_include_android_version_os_exit_reason_an">匿名のクラッシュ・エラーレポート：コードの詳細、ビルド、Androidのバージョンと機種。アカウント、名前、Yao、写真は含みません。オフの間はこのデバイスに残ります。</string>
     <string name="ui_anyone_with_this_key_can_sign_in_as_you_keep_it_safe_and_don">このキーがあれば誰でもあなたとしてサインインできます。安全に保管し、共有しないでください。</string>
     <string name="ui_back">戻る</string>
     <string name="ui_blocked">ブロック中</string>
-    <string name="ui_blocked_friends_can_t_send_you_yos_tap_unblock_to_unblock">ブロックした友達はYoを送れません。「ブロック解除」で解除できます。</string>
+    <string name="ui_blocked_friends_can_t_send_you_yos_tap_unblock_to_unblock">ブロックした友達はYaoを送れません。「ブロック解除」で解除できます。</string>
     <string name="ui_changed_confirm_before_sending">変更あり — 送信前に確認</string>
     <string name="ui_checking">確認中…</string>
     <string name="ui_confirm_it_s_you">本人確認</string>
@@ -197,7 +197,7 @@
     <string name="ui_deleted">削除済み</string>
     <string name="ui_direct">直接</string>
     <string name="ui_encryption">暗号化</string>
-    <string name="ui_every_yo_photo_and_video_is_end_to_end_encrypted_only_you_an">すべてのYo、写真、ビデオはエンドツーエンドで暗号化されます。開けるのはあなたと友達だけです。</string>
+    <string name="ui_every_yo_photo_and_video_is_end_to_end_encrypted_only_you_an">すべてのYao、写真、ビデオはエンドツーエンドで暗号化されます。開けるのはあなたと友達だけです。</string>
     <string name="ui_friends">友達</string>
     <string name="ui_hub">Hub</string>
     <string name="ui_hub_connected">Hub接続済み</string>
@@ -211,7 +211,7 @@
     <string name="ui_no_chat_yet">チャットなし</string>
     <string name="ui_no_reply">応答なし</string>
     <string name="ui_not_checked">未確認</string>
-    <string name="ui_on_yo">Yo利用中</string>
+    <string name="ui_on_yo">Yao利用中</string>
     <string name="ui_post_quantum">耐量子</string>
     <string name="ui_privacy_relay">プライバシーリレー</string>
     <string name="ui_round_trip">往復</string>
@@ -229,8 +229,8 @@
     <string name="ui_verified_contacts">確認済みの連絡先</string>
     <string name="ui_waiting">待機中</string>
     <string name="ui_yes">はい</string>
-    <string name="ui_yo_is_mit_licensed_this_app_includes_libsignal_licensed_unde">YoはMITライセンスです。このアプリにはAGPL-3.0ライセンスのlibsignalが含まれます。対応する完全なソース：このリポジトリ（この開発ビルドの未コミットのAndroidの変更を含む）。</string>
-    <string name="ui_yo_team">Yoチーム</string>
+    <string name="ui_yo_is_mit_licensed_this_app_includes_libsignal_licensed_unde">YaoはMITライセンスです。このアプリにはAGPL-3.0ライセンスのlibsignalが含まれます。対応する完全なソース：このリポジトリ（この開発ビルドの未コミットのAndroidの変更を含む）。</string>
+    <string name="ui_yo_team">Yaoチーム</string>
     <string name="unblock_name">%1$sを解除しますか？</string>
     <plurals name="undo_seconds"><item quantity="other">%1$d秒待つ</item></plurals>
     <string name="verified">確認済み</string>

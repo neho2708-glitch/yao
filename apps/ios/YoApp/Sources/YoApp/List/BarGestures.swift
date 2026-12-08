@@ -83,7 +83,7 @@ struct BarTouchObserver: UIGestureRecognizerRepresentable {
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent) {
       guard let gate, let touch = touches.first else { return }
-      // A finger that lands while the list still moves only stops it, as in a table view: no Yo, no photo.
+      // A finger that lands while the list still moves only stops it, as in a table view: no Yao, no photo.
       gate.blocked = touches.count != 1 || listMoving || (spareControls && underControls(touch))
       gate.touch = touch
       gate.origin = touch.location(in: nil)

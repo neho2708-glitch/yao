@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """settings_shots.py DRIVE_DIR UDID OUT [CODE ...] | --check OUT [CODE ...]: every Settings page in each of Settings' languages (#39), on a
-Simulator with Yo Dev signed in and the driver running (dev/sim.sh drive NAME DRIVE_DIR). Each page is opened anew
+Simulator with Yao Dev signed in and the driver running (dev/sim.sh drive NAME DRIVE_DIR). Each page is opened anew
 from the list (the language from the launch arguments, as Look › Language keeps it), photographed into
 OUT/<page>-<code>.png, and its texts measured (the driver's `fit`): a text on one line in English that takes more
 lines in another language, or needs more width than it has, is reported, and the run fails (English: this run's, else

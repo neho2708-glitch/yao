@@ -1,5 +1,5 @@
 // Multi-device (spec 2.5): Settings › Devices lists the account's devices; one scanner reads a friend's code or a new
-// device's link code; a new device shows its link code under "Got Yo? Sign In". Everything about linking shows only on
+// device's link code; a new device shows its link code under "Got Yao? Sign In". Everything about linking shows only on
 // a hub that adds devices (`DeviceLinking.check`).
 import SwiftUI
 import UIKit
@@ -235,7 +235,7 @@ struct DevicesPage: View {
       }
       Button(tr("Cancel"), role: .cancel) { removing = nil }
     } message: {
-      Text(tr("It gets signed out and can’t send or get Yos until it’s linked again."))
+      Text(tr("It gets signed out and can’t send or get Yaos until it’s linked again."))
     }
     .alert(tr("Name This Device"), isPresented: $naming) {
       TextField(tr("Name"), text: $newName)
@@ -343,7 +343,7 @@ struct ScanPage: View {
       }
       Button(tr("Cancel"), role: .cancel) { friend = nil; scannerKey += 1 }
     } message: {
-      Text(tr("%1$@ can Yo you and you can Yo %1$@.", friend ?? ""))
+      Text(tr("%1$@ can Yao you and you can Yao %1$@.", friend ?? ""))
     }
     .sheet(item: Binding(get: { offer.map(OfferBox.init) }, set: { offer = $0?.offer; if $0 == nil { scannerKey += 1 } })) { box in
       LinkConfirmSheet(offer: box.offer) {
@@ -366,17 +366,17 @@ struct ScanPage: View {
         if await DeviceLinking.check() {
           offer = found
         } else {
-          problem = tr("That isn’t a current Yo link code.")
+          problem = tr("That isn’t a current Yao link code.")
           scannerKey += 1
         }
       }
     } else if isLinkCode(text: text) {
-      problem = tr("That isn’t a current Yo link code.")
+      problem = tr("That isn’t a current Yao link code.")
       scannerKey += 1
     } else if let url = URL(string: text), let name = Invite.name(in: url) {
       friend = name
     } else {
-      problem = linking ? tr("That isn’t a Yo code.") : tr("That isn’t a friend’s code.")
+      problem = linking ? tr("That isn’t a Yao code.") : tr("That isn’t a friend’s code.")
       scannerKey += 1
     }
   }
@@ -407,7 +407,7 @@ struct LinkConfirmSheet: View {
         .padding(.top, 28)
       Text(tr("Link this device?")).font(.title2.bold())
       Text(
-        tr("This device gets access to your account: your name, friends and Yos. Only continue if the code is on a device in front of you.")
+        tr("This device gets access to your account: your name, friends and Yaos. Only continue if the code is on a device in front of you.")
       )
       .multilineTextAlignment(.center)
       .foregroundStyle(.secondary)
@@ -460,7 +460,7 @@ struct LinkConfirmSheet: View {
 }
 
 // settings-l10n: off (the list's bar and the new device's linking page are the core: English)
-/// A bar on top of the list after another device joined the account, the Yo way (as the notifications bar): a
+/// A bar on top of the list after another device joined the account, the Yao way (as the notifications bar): a
 /// tap opens Settings › Devices; × or a swipe sideways lets it go.
 struct DeviceLinkedBar: View {
   /// Camera mode: no bar.
@@ -567,7 +567,7 @@ struct LinkThisDevicePage: View {
       ProgressView().padding(.top, 80)
     case .showing:
       Text("Link This Device").font(.yo(28)).multilineTextAlignment(.center)
-      Text("On your other device, open Yo and scan this code with Yo’s camera.")
+      Text("On your other device, open Yao and scan this code with Yao’s camera.")
         .font(.subheadline)
         .multilineTextAlignment(.center)
         .opacity(0.85)
@@ -675,7 +675,7 @@ struct LinkThisDevicePage: View {
       if got.vault != nil {
         // Vault linking cannot pass a replacement slot; free one on the other device first.
         linked = nil
-        phase = .failed("Your account has 16 devices. Remove one on your other device in Yodentity › Devices, then try again.")
+        phase = .failed("Your account has 16 devices. Remove one on your other device in Yaodentity › Devices, then try again.")
       } else {
         pick = nil
         phase = .replace(devices.map(OwnDevice.init))

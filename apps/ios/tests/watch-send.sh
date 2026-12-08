@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# The watch's send through the iPhone (YoWatch's WatchDelivery.swift) without a watch, on Linux or a Mac: "Sent Yo!"
-# only when the iPhone answered ok; unreachable, an error or no reply in time is "Couldn't Yo", and nothing is queued
+# The watch's send through the iPhone (YoWatch's WatchDelivery.swift) without a watch, on Linux or a Mac: "Sent Yao!"
+# only when the iPhone answered ok; unreachable, an error or no reply in time is "Couldn't Yao", and nothing is queued
 # to go later (#31).
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)

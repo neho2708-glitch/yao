@@ -1,4 +1,4 @@
-Fortieth release candidate — Yo in CarPlay.
+Fortieth release candidate — Yao in CarPlay.
 
-• CarPlay shows your list: tap a name to send Yo, newest first
-• Before, Yo in CarPlay opened an empty screen
+• CarPlay shows your list: tap a name to send Yao, newest first
+• Before, Yao in CarPlay opened an empty screen

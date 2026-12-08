@@ -6,7 +6,7 @@ let a = CommandLine.arguments
 let bundle = Bundle(path: a[1])!
 let pt = CGFloat(Double(a[3])!)
 let weights: [String: NSFont.Weight] = ["regular": .regular, "medium": .medium, "semibold": .semibold, "bold": .bold]
-let items: [(String, String?, String)] = [("yo.wordmark", nil, "Send Yo"), ("yo.back", nil, "Yo Back"), ("camera.fill", "sys", "Yo Camera"), ("yo.letter", nil, "Open Yo")]
+let items: [(String, String?, String)] = [("yo.wordmark", nil, "Send Yao"), ("yo.back", nil, "Yao Back"), ("camera.fill", "sys", "Yao Camera"), ("yo.letter", nil, "Open Yao")]
 let s: CGFloat = 3, d: CGFloat = 64, gapX: CGFloat = 30, padX: CGFloat = 28, padY: CGFloat = 26, labelH: CGFloat = 34
 let W = padX * 2 + d * 4 + gapX * 3, H = padY * 2 + d + labelH
 let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(W * s), pixelsHigh: Int(H * s), bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!

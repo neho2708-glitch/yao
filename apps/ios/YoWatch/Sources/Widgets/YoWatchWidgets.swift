@@ -70,18 +70,18 @@ private struct BackView: View {
 
 private struct YoBack: Widget {
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: "app.justyo.ios.watch.back", provider: Provider(showsLast: true)) { entry in
+    StaticConfiguration(kind: "io.github.neho2708glitch.yao.ios.watch.back", provider: Provider(showsLast: true)) { entry in
       BackView(last: entry.last)
     }
-    .configurationDisplayName("Yo Back")
-    .description("Send a Yo back to the last sender.")
+    .configurationDisplayName("Yao Back")
+    .description("Send a Yao back to the last sender.")
     .supportedFamilies([.accessoryCircular, .accessoryRectangular])
   }
 }
 
 private struct Yo: Widget {
   var body: some WidgetConfiguration {
-    StaticConfiguration(kind: "app.justyo.ios.watch.yo", provider: Provider(showsLast: false)) { _ in
+    StaticConfiguration(kind: "io.github.neho2708glitch.yao.ios.watch.yo", provider: Provider(showsLast: false)) { _ in
       Image("yo.wordmark")
         .resizable()
         .scaledToFit()
@@ -89,8 +89,8 @@ private struct Yo: Widget {
         .containerBackground(.clear, for: .widget)
         .widgetURL(URL(string: "yo://open"))
     }
-    .configurationDisplayName("Yo")
-    .description("Open your Yo list.")
+    .configurationDisplayName("Yao")
+    .description("Open your Yao list.")
     .supportedFamilies([.accessoryCorner, .accessoryCircular])
   }
 }

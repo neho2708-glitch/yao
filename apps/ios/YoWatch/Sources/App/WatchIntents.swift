@@ -33,20 +33,20 @@ private enum SendError: Error, CustomLocalizedStringResourceConvertible {
   var localizedStringResource: LocalizedStringResource {
     switch self {
     case .notSent: "Not Sent"
-    case .noPhone: "Couldn't Yo"
+    case .noPhone: "Couldn't Yao"
     }
   }
 }
 
 struct SendYoIntent: AppIntent {
-  static let title: LocalizedStringResource = "Send Yo"
+  static let title: LocalizedStringResource = "Send Yao"
   static let openAppWhenRun = false
 
   @Parameter(title: "Friend") var friend: FriendEntity
 
   func perform() async throws -> some IntentResult & ProvidesDialog {
     switch await WatchLink.shared.send(to: friend.id, back: false) {
-    case .sent: return .result(dialog: "Sent Yo!")
+    case .sent: return .result(dialog: "Sent Yao!")
     case .notSent: throw SendError.notSent
     case .noPhone: throw SendError.noPhone
     }
@@ -56,6 +56,6 @@ struct SendYoIntent: AppIntent {
 struct YoWatchShortcuts: AppShortcutsProvider {
   static var appShortcuts: [AppShortcut] {
     AppShortcut(intent: SendYoIntent(), phrases: ["\(.applicationName) \(\.$friend)"],
-                shortTitle: "Send Yo", systemImageName: "hand.wave.fill")
+                shortTitle: "Send Yao", systemImageName: "hand.wave.fill")
   }
 }

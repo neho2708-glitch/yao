@@ -24,7 +24,7 @@ use std::time::Duration;
 const AT_ONCE: usize = 16;
 const CALL_TIME: Duration = Duration::from_secs(10);
 /// The connect page; the request is told in the fragment, which no server sees.
-const PAGE: &str = "https://justyo.co/services/";
+const PAGE: &str = "https://yao.example/services/";
 const MAX_STATE: usize = 512;
 
 /// Few of `AT_ONCE`: pages that ask take no place from the calls. The entrance does the waiting.
@@ -172,7 +172,7 @@ pub fn hooked(executor: &Executor, call: &Value) -> Value {
     };
     let cors = |mut headers: serde_json::Map<String, Value>| {
         if path == "allowed" {
-            headers.insert("access-control-allow-origin".into(), json!("https://justyo.co"));
+            headers.insert("access-control-allow-origin".into(), json!("https://yao.example"));
         }
         headers.insert("referrer-policy".into(), json!("no-referrer"));
         Value::Object(headers)

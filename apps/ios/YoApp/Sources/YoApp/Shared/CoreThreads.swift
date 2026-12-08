@@ -8,7 +8,7 @@ import Foundation
 enum CoreThreads {
   static let stackSize = 4 << 20
   static let most = 64
-  private static let name = "app.justyo.core"
+  private static let name = "io.github.neho2708glitch.yao.core"
   private static let gate = NSLock()
   nonisolated(unsafe) private static var line: [@Sendable () -> Void] = []
   nonisolated(unsafe) private static var running = 0

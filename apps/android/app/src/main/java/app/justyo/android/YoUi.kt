@@ -123,12 +123,12 @@ import uniffi.yo.usernameValid
     Surface(Modifier.fillMaxSize(),color=Amethyst,contentColor=Color.White) {
         when {
             state.update -> Column(Modifier.fillMaxSize().safeDrawingPadding().padding(32.dp),verticalArrangement=Arrangement.Center,horizontalAlignment=Alignment.CenterHorizontally) {
-                BrandText("Yo",96); Spacer(Modifier.height(24.dp)); BrandText(stringResource(R.string.ui_update_yo),30)
+                BrandText("Yao",96); Spacer(Modifier.height(24.dp)); BrandText(stringResource(R.string.ui_update_yo),30)
                 Text(stringResource(R.string.ui_this_version_of_yo_no_longer_works_install_a_newer_build_to_),textAlign=TextAlign.Center,modifier=Modifier.padding(top=20.dp))
             }
             state.loading -> Box(Modifier.fillMaxSize(),contentAlignment=Alignment.Center) { LoadingIndicator() }
             state.updating && state.username == null -> Column(Modifier.fillMaxSize().safeDrawingPadding().padding(32.dp),verticalArrangement=Arrangement.Center,horizontalAlignment=Alignment.CenterHorizontally) {
-                BrandText("Yo",96); Spacer(Modifier.height(24.dp)); LoadingIndicator()
+                BrandText("Yao",96); Spacer(Modifier.height(24.dp)); LoadingIndicator()
                 Text(stringResource(R.string.yo_is_updating),textAlign=TextAlign.Center,modifier=Modifier.padding(top=20.dp))
             }
             state.broken -> RecoveryRequired(model)
@@ -143,10 +143,10 @@ import uniffi.yo.usernameValid
     }
     SnackbarHost(snackbar,Modifier.align(Alignment.BottomCenter).safeDrawingPadding().padding(16.dp))
     }
-    // As iOS: without notifications it offers them, a Yo back would otherwise go unnoticed.
+    // As iOS: without notifications it offers them, a Yao back would otherwise go unnoticed.
     val notificationsOn by model.notificationsEnabled.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    // One alert at a time, as iOS: a link opened while "First Yo Sent!" is up would cover it with a second window
+    // One alert at a time, as iOS: a link opened while "First Yao Sent!" is up would cover it with a second window
     // and its scrim (only the edge of the first one showing). The others follow when it is closed.
     val request = state.connecting
     val invitation = state.invitation; val group = state.emptyGroup; val change = state.keyChanged
@@ -294,7 +294,7 @@ import uniffi.yo.usernameValid
                 scaleX = scale; scaleY = scale; alpha = if (scale < 0.3f) 0f else 1f
             }, paused = keyboardVisible) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    BrandText("Yo", 150, maxLines = 1)
+                    BrandText("Yao", 150, maxLines = 1)
                     BrandText(copy(ProductText.THAT_SIMPLE), 20, Modifier.alpha(0.85f), maxLines = 1)
                 }
             }
@@ -351,7 +351,7 @@ import uniffi.yo.usernameValid
             Text(
                 buildAnnotatedString {
                     append(stringResource(R.string.terms_consent_prefix))
-                    withLink(LinkAnnotation.Url("https://justyo.co/p/legal#terms", TextLinkStyles(
+                    withLink(LinkAnnotation.Url("https://yao.example/p/legal#terms", TextLinkStyles(
                         SpanStyle(color = Color.White, textDecoration = TextDecoration.Underline)
                     ))) {
                         append(stringResource(R.string.terms_of_use))
@@ -492,7 +492,7 @@ private fun SignInCard(model: YoViewModel, s: AppState, code: String, onCode: (S
                     fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
             }
         }
-        // As the welcome's "Got Yo? Sign In": the quiet question, then the action.
+        // As the welcome's "Got Yao? Sign In": the quiet question, then the action.
         val keyLabel = stringResource(if (capable == true) R.string.md_use_key else R.string.signin_use_a_key)
         TextButton(
             onClick = { opened = !open },
@@ -802,7 +802,7 @@ private fun DeviceLinkedRow(onClick: () -> Unit, onDismiss: () -> Unit) {
     var recording by remember { mutableStateOf<String?>(null) }
     val camera=remember { YoCamera(context) }
     var linking by remember { mutableStateOf<YoLinkOffer?>(null) }
-    // A Yo code in the live camera's view is taken as an opened invite link or device link, once while it stays in
+    // A Yao code in the live camera's view is taken as an opened invite link or device link, once while it stays in
     // view (iOS); one's own says nothing, and nothing asks while filming or a dialog is up.
     val sightings=remember { CodeSightings() }
     LaunchedEffect(cameraOn) { sightings.reset() }
@@ -829,7 +829,7 @@ private fun DeviceLinkedRow(onClick: () -> Unit, onDismiss: () -> Unit) {
     LaunchedEffect(cameraOn) { if (cameraOn) hintNeeded = true }
     LaunchedEffect(cameraOn,hintEpoch,picked) { hint=false; if(cameraOn && hintNeeded) { delay(3000); hint=true } }
     LaunchedEffect(cameraOn) { repo.camera(cameraOn) }
-    // A Yo landing: a heavy tick, as iOS's arrival haptic (several in one frame play once).
+    // A Yao landing: a heavy tick, as iOS's arrival haptic (several in one frame play once).
     LaunchedEffect(repo) { repo.arrivals.collect { view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS); withFrameNanos { } } }
     // The viewer opening: a selection tick.
     LaunchedEffect(viewing != null) { if (viewing != null) view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) }
@@ -908,7 +908,7 @@ private fun DeviceLinkedRow(onClick: () -> Unit, onDismiss: () -> Unit) {
                     catch(e: Exception) { model.error(e.message ?: uiResources.getString(R.string.ui_couldn_t_take_photo)) }
                 }
             }
-            // "Not Sent · Tap to Retry": what waits for this bar goes again, no new Yo.
+            // "Not Sent · Tap to Retry": what waits for this bar goes again, no new Yao.
             BarTap.Retry -> repo.retryBar(friend)
             else -> repo.command { send(friend) }
         }
@@ -1025,7 +1025,7 @@ private fun DeviceLinkedRow(onClick: () -> Unit, onDismiss: () -> Unit) {
         if(!held) camera.recordZoomEnd()
     }
     // One object for every bar's callbacks, the same from one composition to the next: a bar whose content did not
-    // change skips its recomposition when the list recomposes (each Yo, each viewport change), as do its swipe box.
+    // change skips its recomposition when the list recomposes (each Yao, each viewport change), as do its swipe box.
     val rowActions = remember { RowActions() }
     rowActions.tap = { currentTap(it) }
     rowActions.press = { friend, down -> currentPress(friend, down) }
@@ -1045,7 +1045,7 @@ private fun DeviceLinkedRow(onClick: () -> Unit, onDismiss: () -> Unit) {
         if(recording==friend.key && camera.recordZoom(y,top,bottom,height))
             view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
     }
-    // A group's swipe leaves it, asked first as from its menu (Yo has no group blocking); a friend's removes them.
+    // A group's swipe leaves it, asked first as from its menu (Yao has no group blocking); a friend's removes them.
     rowActions.remove = { friend -> if(friend.group!=null) leaving=friend else repo.requestRemove(friend) }
     rowActions.inControls = { y -> cameraOn && controlsStrip.let { y >= it.top && y <= it.bottom } }
     Box(Modifier.fillMaxSize()) {
@@ -1095,7 +1095,7 @@ private fun DeviceLinkedRow(onClick: () -> Unit, onDismiss: () -> Unit) {
             if (showNotificationBar && !cameraOn) item(key = "notification-settings") {
                 NotificationSettingsRow { openNotificationSettings(context) }
             }
-            // Another device joined the account: a bar on top, the Yo way (as iOS); a tap opens Settings › Devices.
+            // Another device joined the account: a bar on top, the Yao way (as iOS); a tap opens Settings › Devices.
             if (s.deviceAdded && !cameraOn) item(key = "device-linked") {
                 DeviceLinkedRow(onClick = { repo.dismissDeviceBanner(); openDevices = true; profile = true },
                     onDismiss = repo::dismissDeviceBanner)
@@ -1184,7 +1184,7 @@ private fun DeviceLinkedRow(onClick: () -> Unit, onDismiss: () -> Unit) {
             // moves as it comes and goes.
             androidx.compose.animation.AnimatedVisibility(s.banner != null && s.deletion == null,
                 enter = androidx.compose.animation.fadeIn(), exit = androidx.compose.animation.fadeOut()) {
-                // "Check Your Phone's Date & Time": the system's date settings, in Yo's task (Back comes back here).
+                // "Check Your Phone's Date & Time": the system's date settings, in Yao's task (Back comes back here).
                 val clockText = remember { productProblemText(ProductProblem.WRONG_CLOCK, Words) }
                 ConnectionBanner(s.banner.orEmpty(), onRetry = {
                     if (s.banner == clockText) runCatching { context.startActivity(Intent(android.provider.Settings.ACTION_DATE_SETTINGS)) }
@@ -1242,7 +1242,7 @@ private fun DeviceLinkedRow(onClick: () -> Unit, onDismiss: () -> Unit) {
                             }
                         }
                         // The red dot, over the glass and not through it: the account is not backed up (Settings ›
-                        // Account Recovery says why), or the Yo team answered in the support chat (Send Feedback).
+                        // Account Recovery says why), or the Yao team answered in the support chat (Send Feedback).
                         if (s.backupMissing || s.supportUnread) RedDot(Modifier.align(Alignment.TopEnd).offset((-2).dp, 2.dp))
                     }
                 }
@@ -1316,7 +1316,7 @@ private fun DeviceLinkedRow(onClick: () -> Unit, onDismiss: () -> Unit) {
     }
 }
 
-internal fun inviteLink(name: String) = "https://justyo.co/${Uri.encode(name)}"
+internal fun inviteLink(name: String) = "https://yao.example/${Uri.encode(name)}"
 
 @Composable fun PhotoUri(uri: Uri,modifier: Modifier=Modifier) {
     val context=LocalContext.current

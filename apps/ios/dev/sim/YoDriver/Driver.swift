@@ -1,4 +1,4 @@
-// Drives Yo Dev in the Simulator by commands from a folder (dev/sim/drive.py writes them): one UI test that runs
+// Drives Yao Dev in the Simulator by commands from a folder (dev/sim/drive.py writes them): one UI test that runs
 // until it is told to stop, so a person or a script can tap through the app step by step and look at each screen.
 // The folder is YO_DRIVER_DIR (xcodebuild passes TEST_RUNNER_YO_DRIVER_DIR). A command is `cmd.json`, its answer
 // `out.json`, both {"id": n, ...}.
@@ -6,11 +6,11 @@ import UIKit
 import XCTest
 
 @MainActor final class Driver: XCTestCase {
-  private let app = XCUIApplication(bundleIdentifier: "app.justyo.ios.dev")
+  private let app = XCUIApplication(bundleIdentifier: "io.github.neho2708glitch.yao.ios.dev")
   private let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
 
   /// `sb=true`: SpringBoard; `app=BUNDLE_ID`: another app (`com.apple.Spotlight`, whose search field and keyboard are
-  /// its own); else Yo.
+  /// its own); else Yao.
   private func chosen(_ c: [String: Any]) -> XCUIApplication {
     if c["sb"] as? Bool == true { return springboard }
     if let id = c["app"] as? String { return XCUIApplication(bundleIdentifier: id) }
@@ -140,8 +140,8 @@ import XCTest
       XCUIDevice.shared.perform(NSSelectorFromString("pressLockButton"))
       return [:]
     case "siri":
-      // Siri as if spoken (text=…, in the Simulator's Siri language): App Shortcuts ("Yo Mia") and SiriKit
-      // messaging ("Send a message to Mia with Yo") end to end, without a voice.
+      // Siri as if spoken (text=…, in the Simulator's Siri language): App Shortcuts ("Yao Mia") and SiriKit
+      // messaging ("Send a message to Mia with Yao") end to end, without a voice.
       XCUIDevice.shared.siriService.activate(voiceRecognitionText: c["text"] as? String ?? "")
       return [:]
     case "tree":

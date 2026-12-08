@@ -1,5 +1,5 @@
 // What the app and its extensions hand each other in the App Group: the friends list, shares the extension could
-// not send itself, and Yo notifications. One writer per file.
+// not send itself, and Yao notifications. One writer per file.
 import Foundation
 import Intents
 import UserNotifications
@@ -10,7 +10,7 @@ enum ShareBridge {
   struct Friend: Codable, Equatable, Sendable {
     var name: String
     var color: Int
-    /// The user id at the hub, else the name (before the first Yo).
+    /// The user id at the hub, else the name (before the first Yao).
     var to: String
     /// A bot ("/" before its name); nil in lists saved before it was kept.
     var bot: Bool?
@@ -37,8 +37,8 @@ enum ShareBridge {
     var original: String? = nil
   }
 
-  /// Without the group in the signature (Yo Dev from dev/push.sh) the container is nil and nothing is shared.
-  static let group = Hub.isDevApp ? "group.app.justyo.ios.dev" : "group.app.justyo.ios"
+  /// Without the group in the signature (Yao Dev from dev/push.sh) the container is nil and nothing is shared.
+  static let group = Hub.isDevApp ? "group.io.github.neho2708glitch.yao.ios.dev" : "group.io.github.neho2708glitch.yao.ios"
 
   static var container: URL? {
     FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: group)
@@ -104,14 +104,14 @@ enum ShareBridge {
     }
   }
 
-  /// "Yo Back" works on the Lock Screen without unlocking (sent as a guest). The hub's push names the category too, so
+  /// "Yao Back" works on the Lock Screen without unlocking (sent as a guest). The hub's push names the category too, so
   /// the action is there even when the notification service runs out of time.
   static let yoCategory = "yo"
   static let yoBackAction = "yo.back"
 
-  /// Set by the app and the service alike: after a restart the service may show a Yo before the app has run.
+  /// Set by the app and the service alike: after a restart the service may show a Yao before the app has run.
   static func registerCategories() {
-    let yoBack = UNNotificationAction(identifier: yoBackAction, title: "Yo Back", options: [],
+    let yoBack = UNNotificationAction(identifier: yoBackAction, title: "Yao Back", options: [],
       icon: UNNotificationActionIcon(templateImageName: "yo.back"))
     UNUserNotificationCenter.current().setNotificationCategories([
       // Siri announces communication notifications automatically.
@@ -120,7 +120,7 @@ enum ShareBridge {
     ])
   }
 
-  /// One Yo, one notification of its own (iOS stacks them by thread).
+  /// One Yao, one notification of its own (iOS stacks them by thread).
   struct Yos: Sendable {
     /// "Mia"; a group's "Mia in #Hey".
     let name: String
@@ -148,7 +148,7 @@ enum ShareBridge {
     var sentAtMs: UInt64 { UInt64(id.split(separator: "/").last ?? "") ?? 0 }
   }
 
-  /// The Yos among `events`, newest first. `requests`: senders and groups not accepted yet (`requests(of:)`).
+  /// The Yaos among `events`, newest first. `requests`: senders and groups not accepted yet (`requests(of:)`).
   static func yos(
     in events: [YoEvent], name: (String) -> String, group: (String) -> String = { _ in "" },
     requests: Set<String> = []
@@ -196,7 +196,7 @@ enum ShareBridge {
     return productText(text: .someone, lang: .english)
   }
 
-  /// One Yo notification, threaded by sender or group (iOS ignores a summary argument since iOS 15). Every Yo is
+  /// One Yao notification, threaded by sender or group (iOS ignores a summary argument since iOS 15). Every Yao is
   /// `.active` (it lights the screen) and rings (the core's `notification_sounds`).
   static func yo(_ content: UNMutableNotificationContent, _ yo: Yos, sounds: Bool) {
     (content.title, content.subtitle, content.body) = (yo.title, "", yo.body)
@@ -204,7 +204,7 @@ enum ShareBridge {
     content.interruptionLevel = .active
     content.categoryIdentifier = yoCategory
     content.threadIdentifier = yo.user
-    // `user` for Yo Back, also to someone not on the list yet; `id` so the app shows the Yo once.
+    // `user` for Yao Back, also to someone not on the list yet; `id` so the app shows the Yao once.
     content.userInfo = ["from": yo.bar ?? yo.name, "sender": yo.name, "user": yo.user, "id": yo.id,
       "senderUser": yo.senderUser, "senderName": yo.senderName]
     if yo.bar != nil { content.userInfo["group"] = yo.title }
@@ -212,18 +212,18 @@ enum ShareBridge {
 
   /// The newest of `new` goes into `content`, each other one is added as its own. Returns the identifiers of the
   /// notifications `content` replaces.
-  /// `unread`: the core's count of Yos received since the app last showed them, the badge (else the Yo notifications
+  /// `unread`: the core's count of Yaos received since the app last showed them, the badge (else the Yao notifications
   /// on the screen are counted).
   static func write(
     _ content: UNMutableNotificationContent, _ new: [Yos], over delivered: [UNNotification], unread: UInt32? = nil
   ) -> [String] {
-    // Nothing new (a push whose Yos an earlier push or the app took): never one more bare "Yo" (an empty one is not
-    // hidden either, without the filtering entitlement), but the newest Yo notification again, quietly, in its place.
+    // Nothing new (a push whose Yaos an earlier push or the app took): never one more bare "Yao" (an empty one is not
+    // hidden either, without the filtering entitlement), but the newest Yao notification again, quietly, in its place.
     guard let newest = new.first else { return again(content, over: delivered, unread: unread) }
     let shown = delivered.filter { $0.request.content.categoryIdentifier == yoCategory }
-    // The unread Yos; opening the app clears both (Inbox.collectDelivered, YoClient.markRead).
+    // The unread Yaos; opening the app clears both (Inbox.collectDelivered, YoClient.markRead).
     let badge = NSNumber(value: unread.map(Int.init) ?? shown.count + new.count)
-    // Every Yo rings (the core's rule).
+    // Every Yao rings (the core's rule).
     let sounds = productNotificationSounds(new: new.reversed().map(\.user))
     // Oldest first, so this push's own lands on top.
     for (other, sound) in zip(new.dropFirst().reversed(), sounds) {
@@ -248,8 +248,8 @@ enum ShareBridge {
     }
   }
 
-  /// The newest Yo notification on screen repeated quietly into `content`; returns its identifier to remove. None on
-  /// screen: a bare silent "Yo" (an empty one would show "You may have received a Yo").
+  /// The newest Yao notification on screen repeated quietly into `content`; returns its identifier to remove. None on
+  /// screen: a bare silent "Yao" (an empty one would show "You may have received a Yao").
   private static func again(
     _ content: UNMutableNotificationContent, over delivered: [UNNotification], unread: UInt32?
   ) -> [String] {
@@ -270,7 +270,7 @@ enum ShareBridge {
     return [newest.request.identifier]
   }
 
-  /// Yos the app or share extension took themselves (the service then finds them read); skips ones already shown.
+  /// Yaos the app or share extension took themselves (the service then finds them read); skips ones already shown.
   static func post(_ yos: [Yos], unread: UInt32? = nil) async {
     let center = UNUserNotificationCenter.current()
     let delivered = await center.deliveredNotifications()
@@ -291,7 +291,7 @@ enum ShareBridge {
     }.map(\.request.identifier)
   }
 
-  /// Whether `marks` cover the Yo of a notification thread (`Yos.user`) and id (`Yos.id`): sent up to then.
+  /// Whether `marks` cover the Yao of a notification thread (`Yaos.user`) and id (`Yaos.id`): sent up to then.
   static func covered(thread: String, id: String?, by marks: [SeenThread]) -> Bool {
     guard let sentAt = sentAt(id) else { return false }
     let thread = threadID(thread)
@@ -309,8 +309,8 @@ enum ShareBridge {
   }
 }
 
-/// Who sent the newest Yo, for the Yo Back intent: written wherever Yos are taken, newest wins. Readable after first
-/// unlock, so Yo Back works while locked.
+/// Who sent the newest Yao, for the Yao Back intent: written wherever Yaos are taken, newest wins. Readable after first
+/// unlock, so Yao Back works while locked.
 extension ShareBridge {
   struct LastYo: Codable, Equatable, Sendable {
     /// As `List.owner`: another account never sends it back.
@@ -352,7 +352,7 @@ extension ShareBridge {
     CFNotificationCenterPostNotification(
       CFNotificationCenterGetDarwinNotifyCenter(), CFNotificationName(lastYoChanged as CFString), nil, nil, true)
     guard last else { return }
-    // The Lock Screen's Yo Back and "Yo from …" name the newest sender, and so does the Yo Back control.
+    // The Lock Screen's Yao Back and "Yao from …" name the newest sender, and so does the Yao Back control.
     WidgetCenter.shared.reloadAllTimelines()
     ControlCenter.shared.reloadControls(ofKind: yoBackControlKind)
   }
@@ -367,16 +367,16 @@ extension ShareBridge {
     return true
   }
 
-  static let yoBackControlKind = "app.justyo.ios.controls.back"
+  static let yoBackControlKind = "io.github.neho2708glitch.yao.ios.controls.back"
 }
 
-/// The Yos taken lately, wherever they were taken (the app, the notification service, the share extension), for
+/// The Yaos taken lately, wherever they were taken (the app, the notification service, the share extension), for
 /// CarPlay's list: it moves and names their bars itself while the app's list does not run (the iPhone locked).
 extension ShareBridge {
   struct RecentYo: Codable, Equatable, Sendable {
     /// As `List.owner`.
     let owner: String
-    /// The Yo's own id ("user/sent at", "group/user/sent at"): each one counts once.
+    /// The Yao's own id ("user/sent at", "group/user/sent at"): each one counts once.
     let id: String
     /// Its bar, as `Friend.to`: the sender's user id, or "group:" and the group's id.
     let bar: String
@@ -424,7 +424,7 @@ extension MessageKind {
   }
 }
 
-/// Yos sent from outside the list, for the list to move the bar on top with "Sent Yo" (FriendList). A file in the App
+/// Yaos sent from outside the list, for the list to move the bar on top with "Sent Yao" (FriendList). A file in the App
 /// Group (the send may run in YoControls or YoShare) plus a Darwin notification for a list on screen.
 struct IntentSent: Codable, Sendable {
   let to: String
@@ -434,7 +434,7 @@ struct IntentSent: Codable, Sendable {
   static let changed = Notification.Name("yo.intentSent")
   private static var darwinName: String { ShareBridge.group + ".intentSent" }
   private static var file: URL? { ShareBridge.container?.appending(path: "intent-sent.json") }
-  /// A Yo sent a day ago is no news on opening.
+  /// A Yao sent a day ago is no news on opening.
   static let kept: TimeInterval = 24 * 3600
 
   static func note(to: String, back: Bool) {

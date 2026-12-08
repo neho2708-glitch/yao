@@ -79,7 +79,7 @@ struct GroupMembersSheet: View {
       }
       .confirmDestructive(
         $removing, title: { "Remove \($0.name)?" },
-        message: { _ in "They won’t receive any more Yos from this group." },
+        message: { _ in "They won’t receive any more Yaos from this group." },
         action: { "Remove \($0.name)" },
         run: { who in
           change(remove: [who.user], line: [.user(GroupNotice.me(accounts)), " removed ", .user(who.name), " from ", .group(bar.name)])

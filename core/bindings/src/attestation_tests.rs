@@ -101,7 +101,7 @@ fn a_pinned_hub_goes_wrapped_on_separate_lines() {
     let header = |headers: &[Header], name: &str| headers.iter().find(|h| h.name == name).map(|h| h.value.clone());
     let device = [("yo-device".to_owned(), "d".to_owned())];
     let seen = Arc::new(Seen(Mutex::new(Vec::new())));
-    use_hub("https://dev.justyo.app".into(), false);
+    use_hub("https://dev.yao.example".into(), false);
     let wired = wire(seen.clone());
     assert!(yo_core::Transport::authenticated(&*wired));
     let _ = wired.request("GET", "/v1/certificate", &device, &[]);
@@ -116,7 +116,7 @@ fn a_pinned_hub_goes_wrapped_on_separate_lines() {
         assert_eq!(header(&seen[1].2, HEADER_LINE).as_deref(), Some("anonymous"));
     }
     // A hub without a pinned key, or the debug override: direct as before.
-    for (hub, direct) in [("https://example.org", false), ("https://dev.justyo.app", true)] {
+    for (hub, direct) in [("https://example.org", false), ("https://dev.yao.example", true)] {
         use_hub(hub.into(), direct);
         let seen = Arc::new(Seen(Mutex::new(Vec::new())));
         let _ = wire(seen.clone()).request("GET", "/v1/certificate", &device, &[]);

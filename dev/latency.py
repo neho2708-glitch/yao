@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Yo-to-Yo round trip between two CLI accounts: A sends a Yo to B, B's responder answers it at once over B's
+"""Yao-to-Yao round trip between two CLI accounts: A sends a Yao to B, B's responder answers it at once over B's
 listener's control socket (as a bot does), A's listener prints the answer.
 
   dev/latency.py YO_BINARY STATE_A STATE_B [N] [--socket]
@@ -14,7 +14,7 @@ yo, state_a, state_b = sys.argv[1:4]
 rest = sys.argv[4:]
 n = int(next((a for a in rest if a.isdigit()), "20"))
 via_socket = "--socket" in rest
-hub = os.environ.get("YO_HUB_URL", "https://dev.justyo.app")
+hub = os.environ.get("YO_HUB_URL", "https://dev.yao.example")
 extra = os.environ.get("YO_EXTRA", "").split()
 env = dict(os.environ)
 

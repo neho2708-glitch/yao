@@ -10,8 +10,8 @@ struct AppIconPage: View {
   @State private var iconError: String?
   @Environment(\.scenePhase) private var scenePhase
   static let icons: [(name: String?, image: String, label: String)] = [
-    (nil, "IconStandard", "Yo"), ("Negative", "IconNegative", "Yo!"),
-    ("Original", "IconOriginal", "Just Yo"), ("OG2014", "IconOG2014", "2014"),
+    (nil, "IconStandard", "Yao"), ("Negative", "IconNegative", "Yao!"),
+    ("Original", "IconOriginal", "Just Yao"), ("OG2014", "IconOG2014", "2014"),
     ("Lilac2015", "IconLilac2015", "2015"),
   ]
 
@@ -77,7 +77,7 @@ struct AppIconPage: View {
     AppIconPicture(asset: asset)
       .frame(width: side, height: side)
       .clipShape(.rect(cornerRadius: 14))
-      // The white icons (Negative Yo) keep their edge on the white page.
+      // The white icons (Negative Yao) keep their edge on the white page.
       .overlay { RoundedRectangle(cornerRadius: 14).strokeBorder(Color(.separator), lineWidth: 0.5) }
       .accessibilityHidden(true)
   }

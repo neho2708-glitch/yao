@@ -1,8 +1,8 @@
-Yo 1.0.1, first release candidate.
+Yao 1.0.1, first release candidate.
 
 • More private: requests are sealed end to end, so the network in between can't see what you do
-• Faster Yos: the connection stays warm and friends you know are not looked up again
+• Faster Yaos: the connection stays warm and friends you know are not looked up again
 • Bots show a "/" before their name, as groups show "#"
-• Invite opens your Yo code with the share sheet on top
+• Invite opens your Yao code with the share sheet on top
 • Settings: Security and Devices, one scanner for every code
 • Fixes: sign-up and sign-in with a recovery key, and many smaller ones

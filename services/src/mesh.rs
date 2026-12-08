@@ -1,6 +1,6 @@
 //! The executor on an Oy mesh (Oy spec 4.5): when Oy runs it (`OY_SVC_SOCKET`), every node runs one, each a linked
-//! device of the account. A Yo is answered by the instance that claims it: the claim first, then the script, then the
-//! claim marked done, and only then the answer sent, so no Yo is answered twice. An instance without an account links
+//! device of the account. A Yao is answered by the instance that claims it: the claim first, then the script, then the
+//! claim marked done, and only then the answer sent, so no Yao is answered twice. An instance without an account links
 //! itself through its node, and approves the others'.
 
 use serde_json::{json, Value};
@@ -45,7 +45,7 @@ fn ask(socket: &Path, method: &str, path: &str, body: Option<&Value>) -> (u16, V
 }
 
 /// The claim of a trigger, until it is decided: the round this instance holds, or None (another did it, or it is too
-/// old). With what Oy needs to know of it: a Yo's inbox id (`{"inbox": …}`, when `yo listen` knows it: the node it
+/// old). With what Oy needs to know of it: a Yao's inbox id (`{"inbox": …}`, when `yo listen` knows it: the node it
 /// came in at claims it first), or a reminder's occurrence (`{"timer": {"id", "generation"}}`).
 pub fn claim_with(socket: &Path, id: &str, trigger: Value) -> Option<i64> {
     let mut body = trigger;

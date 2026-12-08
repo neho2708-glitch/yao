@@ -42,7 +42,7 @@ struct SwipeActions<Content: View>: View {
       .offset(x: direction * offset)
       .background(alignment: mirrored ? .leading : .trailing) {
         if request != nil, offset != 0 {
-          Text(offset > 0 ? "No" : "Yo")
+          Text(offset > 0 ? "No" : "Yao")
             .font(.yo(rowMetrics.font))
             .foregroundStyle(.white)
             .frame(width: abs(offset), height: rowMetrics.height)

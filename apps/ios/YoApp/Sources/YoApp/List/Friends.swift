@@ -1,4 +1,4 @@
-// Your friends: usernames you add, and whoever sends you a Yo. Friends known by user id are kept for the account by
+// Your friends: usernames you add, and whoever sends you a Yao. Friends known by user id are kept for the account by
 // the core (its storage at the hub, spec 4.3); this list is the phone's cache of it. Friends known only by a typed name
 // stay on this phone until the hub names them.
 import Foundation
@@ -14,7 +14,7 @@ struct Friend: Codable, Hashable, Identifiable {
   /// A group's bar (spec 3.4): the group's id. No user id then.
   var group: String?
   var blocked = false
-  /// Their account is deleted: the bar says "Not on Yo". The name added again may be someone else's now.
+  /// Their account is deleted: the bar says "Not on Yao". The name added again may be someone else's now.
   var gone = false
   /// Their account key changed (spec 2.1): Contacts says so until their details are opened.
   var keyChanged = false
@@ -22,7 +22,7 @@ struct Friend: Codable, Hashable, Identifiable {
   var request = false
   /// They declare themselves a bot (spec 2.1, the core's `ContactInfo.bot`): "/" before their name.
   var bot = false
-  /// "Undo Before Sending" (Per Contact): a Yo to them waits `undoSeconds` under the undo ring, as a photo does.
+  /// "Undo Before Sending" (Per Contact): a Yao to them waits `undoSeconds` under the undo ring, as a photo does.
   var undoFirst = false
   var undoSeconds: Double = Double(listTimings().undoMs) / 1000
   /// Who they are on this phone, for good: a new spelling or user id keeps the bar in its place.
@@ -145,7 +145,7 @@ final class Friends {
   @ObservationIgnored private var quiet = false
 
   private static let key = "friends"
-  private static let persistence = DispatchQueue(label: "app.justyo.friends-cache", qos: .utility)
+  private static let persistence = DispatchQueue(label: "io.github.neho2708glitch.yao.friends-cache", qos: .utility)
 
   init() {
     let saved = UserDefaults.standard.data(forKey: Self.key).flatMap { try? JSONDecoder().decode([Friend].self, from: $0) }
@@ -160,7 +160,7 @@ final class Friends {
 
   private static func typed(_ friend: Friend) -> Bool { friend.user == nil && friend.group == nil }
 
-  /// One bar per group this account is in (spec 3.4), new ones at the bottom until a Yo (the one sent as it is made)
+  /// One bar per group this account is in (spec 3.4), new ones at the bottom until a Yao (the one sent as it is made)
   /// lifts them (`yo_ui::list`); a group left goes.
   func takeGroups(_ groups: [YoGroup]) {
     Perf.timed("friends.groups") {
@@ -209,7 +209,7 @@ final class Friends {
     return Color.rows.indices.min { (used[$0] ?? 0, $0) < (used[$1] ?? 0, $1) } ?? 0
   }
 
-  /// Adds a name at the bottom (the Yo the add sends lifts it, `yo_ui::list`); an empty or known one (in any
+  /// Adds a name at the bottom (the Yao the add sends lifts it, `yo_ui::list`); an empty or known one (in any
   /// spelling) is ignored. A gone friend gives its place to the name's new owner. Where both user ids are known, they
   /// decide.
   func add(_ typed: String, user: String? = nil, bot: Bool = false) {
@@ -459,8 +459,8 @@ final class Friends {
     all.first { $0.name == name && !$0.blocked }
   }
 
-  /// The bar a Yo arrived on: a group's by its id (a group Yo's id starts with it, a group photo comes by the bar's
-  /// `mediaKey`), a person's by name, so a group named as a friend never takes the friend's Yos, nor the friend the
+  /// The bar a Yao arrived on: a group's by its id (a group Yao's id starts with it, a group photo comes by the bar's
+  /// `mediaKey`), a person's by name, so a group named as a friend never takes the friend's Yaos, nor the friend the
   /// group's.
   func shownBar(for arrival: Arrival) -> Friend? {
     let first = arrival.id.split(separator: "/").first.map(String.init)

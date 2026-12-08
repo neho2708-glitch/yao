@@ -1,5 +1,5 @@
 // The list, as in 2014: one coloured bar per friend from edge to edge, the name large in the middle; a tap sends a
-// Yo. Whoever you last sent a Yo to or got one from is on top; each friend keeps their colour as they move. Camera
+// Yao. Whoever you last sent a Yao to or got one from is on top; each friend keeps their colour as they move. Camera
 // mode (an edge swipe or the button) turns the bars see-through over the live picture: a tap sends a photo, a hold
 // records a video, both waiting `sendDelay` under an undo ring.
 import PhotosUI
@@ -64,7 +64,7 @@ struct FriendList: View {
   @State var adding = false
   @State var newGroup = false
   @State var invite = false
-  /// The own code opened by Yodentity's Add Friends (the name field gets the keyboard once it closes), not Invite.
+  /// The own code opened by Yaodentity's Add Friends (the name field gets the keyboard once it closes), not Invite.
   @State var codeFromAdd = false
   @State var newName = ""
   /// Shown in the empty field for a moment instead of "Name": the lookup, "No Such User", "That’s You".
@@ -99,11 +99,11 @@ struct FriendList: View {
   @State var problem: (title: String, message: String)?
   /// The camera button tapped with camera access turned off in Settings.
   @State var cameraRefused = false
-  /// A scanned or tapped invite, verified by the hub, waiting for "Add & Yo" (`invited`).
+  /// A scanned or tapped invite, verified by the hub, waiting for "Add & Yao" (`invited`).
   @State var inviting: Invitation?
   /// A device link code seen in live camera mode, waiting for confirmation (`LinkConfirmSheet`).
   @State var linking: YoLinkOffer?
-  /// The Yo codes the camera saw (`codesSighted`).
+  /// The Yao codes the camera saw (`codesSighted`).
   @State var sightings = CodeSightings()
   @State var firstYo: Notifications?
   enum Notifications { case allowed, notAsked, denied }
@@ -154,7 +154,7 @@ struct FriendList: View {
   /// Picked in the library and still loading (a video takes seconds): a tap then neither takes a photo nor records.
   @State var libraryLoading = false
   @State var picked: [Picked] = []
-  /// The trimmer, open for a picked video longer than a Yo's.
+  /// The trimmer, open for a picked video longer than a Yao's.
   @State var videoTrim: VideoTrim?
 
   @State var cheers = 0
@@ -204,13 +204,13 @@ struct FriendList: View {
     @objc func tick() { update?() }
   }
 
-  /// A bar's run of Yos: each new one adds a "!" and restarts its time; after `yoSolidSeconds` on screen the last
+  /// A bar's run of Yaos: each new one adds a "!" and restarts its time; after `yoSolidSeconds` on screen the last
   /// fades out.
   struct Landing: Equatable {
     var first: String
-    /// The "!"s shown now: all of the run's Yos, fewer while its time counts them down.
+    /// The "!"s shown now: all of the run's Yaos, fewer while its time counts them down.
     var count: Int
-    /// All Yos of this run: a Yo coming while the "!"s go down shows them all again, and one more.
+    /// All Yaos of this run: a Yao coming while the "!"s go down shows them all again, and one more.
     var total: Int
     var fading: Date?
     var paused = false
@@ -227,7 +227,7 @@ struct FriendList: View {
       Button("Leave", role: .destructive) { leave(bar) }
       Button("Cancel", role: .cancel) {}
     } message: { _ in
-      Text("You won’t get its Yos any more. A member can add you again.")
+      Text("You won’t get its Yaos any more. A member can add you again.")
     }
     .alert(
       inviting?.name ?? "", isPresented: $inviting.isPresent, presenting: inviting
@@ -250,7 +250,7 @@ struct FriendList: View {
       Button("Allow") { allow(request) }.keyboardShortcut(.defaultAction)
       Button("Cancel", role: .cancel) {}
     } message: { request in
-      Text("\(request.service) can Yo you, and sees the Yos you send it.")
+      Text("\(request.service) can Yao you, and sees the Yaos you send it.")
     }
     .alert(
       productText(text: .groupEmpty, lang: .english),
@@ -302,7 +302,7 @@ struct FriendList: View {
         if let contacts = try? await Hub.run({ client.contacts() }) { friends.markRequests(contacts) }
         if let groups = try? await Hub.run({ try client.groups() }) { friends.takeGroups(groups) }
         guard client === accounts.client else { return }
-        await yoNow(bar)  // accepting sends a Yo
+        await yoNow(bar)  // accepting sends a Yao
       } else if let group = bar.group {
         await leaveGroup(group, client: client)
       } else {
@@ -342,7 +342,7 @@ struct FriendList: View {
         .sheet(isPresented: $newGroup) { NewGroupSheet().systemAppearance().appObjects() }
         .sheet(isPresented: $invite, onDismiss: inviteClosed) {
           if let account = accounts.account {
-            // Invite and Yodentity's Add Friends alike: the share sheet on top (from Add Friends the name field waits
+            // Invite and Yaodentity's Add Friends alike: the share sheet on top (from Add Friends the name field waits
             // under the code).
             YourCodeSheet(name: account.username, shareOnAppear: true).systemAppearance().appObjects()
           }
@@ -361,8 +361,8 @@ struct FriendList: View {
           title: { $0.reported ? "Thanks for Reporting" : "Block \($0.friend.name)?" },
           message: {
             $0.reported
-              ? "Block \($0.friend.name) too? You won’t get their Yos."
-              : "You won’t get their Yos. Unblock them under Yodentity › \(accounts.account?.username ?? "your name") › Blocked."
+              ? "Block \($0.friend.name) too? You won’t get their Yaos."
+              : "You won’t get their Yaos. Unblock them under Yaodentity › \(accounts.account?.username ?? "your name") › Blocked."
           },
           action: { "Block \($0.friend.name)" },
           cancel: blocking?.reported == true ? "Not Now" : "Cancel",
@@ -401,10 +401,10 @@ struct FriendList: View {
           }
           Button("Not Now", role: .cancel) {}
         } message: {
-          Text("To send photos and videos, allow Yo to use the camera in Settings.")
+          Text("To send photos and videos, allow Yao to use the camera in Settings.")
         }
         .alert(
-          "First Yo Sent!", isPresented: $firstYo.isPresent,
+          "First Yao Sent!", isPresented: $firstYo.isPresent,
           presenting: firstYo
         ) { notifications in
           if notifications == .allowed {
@@ -416,8 +416,8 @@ struct FriendList: View {
         } message: { notifications in
           let me = accounts.account?.username ?? "you"
           Text(
-            "They’ll get “Yo from \(me)” with a sound that says Yo."
-              + (notifications == .allowed ? "" : " To get a Yo back, turn on notifications."))
+            "They’ll get “Yao from \(me)” with a sound that says Yao."
+              + (notifications == .allowed ? "" : " To get a Yao back, turn on notifications."))
         }
         // Whether the contact whose key changed waits for a confirmation (was verified): asked as the alert comes.
         .task(id: keyChanged?.key) {
@@ -434,7 +434,7 @@ struct FriendList: View {
           presenting: keyChanged
         ) { friend in
           Button("OK", role: .cancel) {}
-          // Only for a contact that was verified: its Yos wait for this (spec 2.3).
+          // Only for a contact that was verified: its Yaos wait for this (spec 2.3).
           if let user = friend.user, unconfirmed.contains(user) {
             Button("Confirm New Key") {
               Task { try? await Verification.confirm(user, accounts: accounts, inbox: inbox, friends: friends, outbox: outbox) }
@@ -442,7 +442,7 @@ struct FriendList: View {
           }
         } message: { friend in
           Text(
-            "\(friend.name) may have a new iPhone. If you didn’t expect this, compare safety numbers under Yodentity › "
+            "\(friend.name) may have a new iPhone. If you didn’t expect this, compare safety numbers under Yaodentity › "
               + "\(accounts.account?.username ?? "your name") › Contacts.")
         }
         .overlay {
@@ -754,7 +754,7 @@ struct FriendList: View {
       mirrored: leftHanded,
       activity: lastActivity(for: friend),
       began: { if swiped != friend.key { withAnimation(.snappy) { swiped = nil } } },
-      // A group swipes open to Leave alone, the menu's own Leave with its confirmation; Yo has no group blocking.
+      // A group swipes open to Leave alone, the menu's own Leave with its confirmation; Yao has no group blocking.
       block: friend.group == nil ? { blocking = (friend, false) } : nil,
       removeTitle: friend.group == nil ? "Trash" : "Leave",
       remove: { if friend.group == nil { remove(friend) } else { withAnimation(.snappy) { swiped = nil }; leaving = friend } }
@@ -767,7 +767,7 @@ struct FriendList: View {
           .contentShape(.contextMenuPreview, Rectangle())
           .contextMenu {
             // A request's long press is its own menu, never a yes (a held finger lifting would be the bar's tap,
-            // and that accepts and sends a Yo to the stranger one meant to report).
+            // and that accepts and sends a Yao to the stranger one meant to report).
             if !cameraOn {
               if friend.request { requestMenu(for: friend) } else { menu(for: friend) }
             }
@@ -779,7 +779,7 @@ struct FriendList: View {
       }
         .accessibilityActions {
           if friend.request {
-            Button("Accept and Yo") { chooseRequest(friend, yes: true) }
+            Button("Accept and Yao") { chooseRequest(friend, yes: true) }
             Button("Decline") { chooseRequest(friend, yes: false) }
           }
         }
@@ -798,7 +798,7 @@ struct FriendList: View {
 
   func requestChoice(_ friend: Friend, shade: Color, yes: Bool, width: CGFloat, font: CGFloat) -> some View {
     Button { chooseRequest(friend, yes: yes) } label: {
-      Text(yes ? "Yo" : "No")
+      Text(yes ? "Yao" : "No")
         .font(.yo(font))
         .foregroundStyle(.white)
         .frame(width: width)
@@ -807,21 +807,21 @@ struct FriendList: View {
         .contentShape(Rectangle())
     }
     .buttonStyle(.plain)
-    .accessibilityLabel(yes ? "Accept and Yo" : "Decline")
+    .accessibilityLabel(yes ? "Accept and Yao" : "Decline")
   }
 
   func lastActivity(for friend: Friend) -> BarActivity {
     let out = Stats.lastSent(to: friend.name), back = Stats.lastReceived(from: friend.name)
     let mine = (out ?? .distantPast) >= (back ?? .distantPast)
     let date = mine ? out : back
-    let text = date.map { let age = Arrival.age($0); return age == "now" ? "Yo now" : "Yo \(age) ago" } ?? "No Yo yet"
+    let text = date.map { let age = Arrival.age($0); return age == "now" ? "Yao now" : "Yao \(age) ago" } ?? "No Yao yet"
     return BarActivity(text: text, icon: date == nil ? "clock" : mine ? "arrow.up" : "arrow.down",
-      accessibility: date == nil ? text : "Last Yo \(mine ? "sent" : "received"), \(text)")
+      accessibility: date == nil ? text : "Last Yao \(mine ? "sent" : "received"), \(text)")
   }
 
   /// A bar's menu: a friend's Report, Block and Remove; a group's Members, Rename and Leave.
   @ViewBuilder func menu(for friend: Friend) -> some View {
-    // The last Yo, either way, greyed at the menu's top: "↑ Yo 7m ago" sent, "↓ Yo 1d ago" received.
+    // The last Yao, either way, greyed at the menu's top: "↑ Yao 7m ago" sent, "↓ Yao 1d ago" received.
     let activity = lastActivity(for: friend)
     let run = bars.of(friend)
     let stacked = (run.outgoing.isEmpty ? run.sendingBatch?.items ?? [] : run.outgoing)

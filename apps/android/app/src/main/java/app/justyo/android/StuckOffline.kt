@@ -181,7 +181,7 @@ class StuckOffline(context: Context, private val crashes: CrashReports, private 
 
     @Synchronized fun tapped() { lastTap = System.currentTimeMillis(); trail.note("notification tapped") }
 
-    /** Yo in front or gone from it (`Repository.active`): back in front, an episode left before ended there. */
+    /** Yao in front or gone from it (`Repository.active`): back in front, an episode left before ended there. */
     @Synchronized fun active(on: Boolean) {
         trail.note(if (on) "foreground" else "background")
         foreground = on
@@ -194,7 +194,7 @@ class StuckOffline(context: Context, private val crashes: CrashReports, private 
 
     private fun forget() { episode = null; preferences.edit { remove("episode") } }
 
-    /** How Yo came to the front last: by a tapped notification (within 10 s) or otherwise. */
+    /** How Yao came to the front last: by a tapped notification (within 10 s) or otherwise. */
     private val opened: String get() {
         if (lastReturn == 0L) return "not yet in front"
         var how = if (lastTap != 0L && kotlin.math.abs(lastTap - lastReturn) < 10_000) "notification tap" else "icon or other"
@@ -260,7 +260,7 @@ class StuckOffline(context: Context, private val crashes: CrashReports, private 
     }
 
     companion object {
-        /** Set on the notifications' intents: Yo opened by a tap on one. */
+        /** Set on the notifications' intents: Yao opened by a tap on one. */
         const val OPENED_BY_NOTIFICATION = "yo_opened_by_notification"
     }
 }

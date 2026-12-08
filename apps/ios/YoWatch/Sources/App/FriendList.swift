@@ -17,7 +17,7 @@ struct FriendList: View {
     NavigationStack {
       Group {
         if link.state.friends.isEmpty {
-          Text("Open Yo on your iPhone")
+          Text("Open Yao on your iPhone")
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
@@ -41,7 +41,7 @@ struct FriendList: View {
                       .contentShape(Rectangle())
                   }
                   .buttonStyle(.plain)
-                  // No iPhone to send through: dimmed, a tap still tries (and says "Couldn't Yo").
+                  // No iPhone to send through: dimmed, a tap still tries (and says "Couldn't Yao").
                   .opacity(link.phoneAway ? 0.5 : 1)
                   // Double tap (thumb and finger, Series 9 and Ultra 2 on) sends to the underlined row.
                   .handGestureShortcut(.primaryAction, isEnabled: index == selected)
@@ -72,7 +72,7 @@ struct FriendList: View {
         }
       }
       // The system's title, inline: on the clock's line from the start, in the app's tint (amethyst).
-      .navigationTitle("Yo")
+      .navigationTitle("Yao")
       .toolbarTitleDisplayMode(.inline)
     }
     .onOpenURL { url in

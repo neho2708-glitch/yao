@@ -40,7 +40,7 @@ enum Noise {
       if route == "/v1/lookup" || route == "/v1/group-credential" { return status == 404 }
       // A name too short or taken at sign-up: the person picks another.
       if route == "/v1/register" { return status == 400 || status == 409 }
-      // The account was deleted ("Not on Yo") or its device changed (send again to the one named), or the key shown
+      // The account was deleted ("Not on Yao") or its device changed (send again to the one named), or the key shown
       // is not the recipient's any more or they take no requests (403: the core sends it again identified).
       if route.hasPrefix("/v1/inbox/"), route != "/v1/inbox/ack" { return [403, 404, 409].contains(status) }
       // Removed from the group or it ended (403, 404), or another member changed it (apply to that revision).
@@ -75,7 +75,7 @@ enum Noise {
 enum Diagnostics {
   private struct LegacyCrash: Codable { let id: UUID; let date: Date; let text: String }
 
-  private static let queue = DispatchQueue(label: "app.justyo.diagnostics", qos: .utility)
+  private static let queue = DispatchQueue(label: "io.github.neho2708glitch.yao.diagnostics", qos: .utility)
   private static let pendingKey = "diagnostics.reports"
   // Recursive: a write to UserDefaults can wake a SwiftUI view that reads here again on the same thread (a plain lock
   // deadlocked the app on Status, killed by the watchdog).
@@ -111,7 +111,7 @@ enum Diagnostics {
           code: name(yo), expected: true)
         return
       case .NotOnYo, .Blocked, .GroupEmpty, .Clock:
-        // An answer the person is shown ("Not on Yo", blocked, the group empty, the phone's date and time): about
+        // An answer the person is shown ("Not on Yao", blocked, the group empty, the phone's date and time): about
         // them, not a fault of the app.
         CountedErrors.record(domain: String(reflecting: YoError.self), place: "\(file):\(line) \(place)",
           code: name(yo), expected: true)
@@ -402,7 +402,7 @@ enum Dropped {
 
   static func add(_ status: UInt16) {
     // On the phone's log too: never only a count.
-    NSLog("Yo diagnostics: a report dropped, the hub answered %d", Int(status))
+    NSLog("Yao diagnostics: a report dropped, the hub answered %d", Int(status))
     lock.withLock {
       var days = stored
       days[today] = [(days[today]?.first ?? 0) + 1, Int(status)]
@@ -443,7 +443,7 @@ enum Dropped {
 enum InstallID {
   private static let key = "help.install"
   private static let lock = NSLock()
-  /// The App Group's defaults; Yo Dev without the group keeps its own.
+  /// The App Group's defaults; Yao Dev without the group keeps its own.
   static var defaults: UserDefaults { UserDefaults(suiteName: ShareBridge.group) ?? .standard }
 
   /// The id, made now if there is none.

@@ -151,7 +151,7 @@ pub fn link_cli(config: &Config) -> Result<Value, Failure> {
         println!("{}", json!({ "link": request.text }));
     } else {
         eprintln!("{}", qr(&request.text));
-        eprintln!("On your other device open Yo › Settings › Devices › Add Device and scan this, or paste:");
+        eprintln!("On your other device open Yao › Settings › Devices › Add Device and scan this, or paste:");
         eprintln!("  {}", request.text);
         eprintln!("Waiting, up to 10 minutes…");
     }
@@ -199,7 +199,7 @@ pub fn confirm_link(text: Option<&str>) -> Result<String, Failure> {
             read_link(&mut std::io::stdin().lock()).map_err(|e| Failure::new(e.to_string()))?
         }
     };
-    yo_core::link::offer(&text).map_err(|_| Failure::usage("not a Yo link"))?;
+    yo_core::link::offer(&text).map_err(|_| Failure::usage("not a Yao link"))?;
     if std::io::stdin().is_terminal() {
         eprint!("Give the new device access to your account? [y/N] ");
         let _ = std::io::stderr().flush();

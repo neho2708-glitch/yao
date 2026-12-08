@@ -1,17 +1,17 @@
-//! yo-send: an account that sends Yos, for timing the apps against a hub (README.md, iOS).
+//! yo-send: an account that sends Yaos, for timing the apps against a hub (README.md, iOS).
 //!
-//!   yo-send --url https://dev.justyo.app --state FILE --name NAME --to NAME [--count 1] [--every-ms 0] [--sync]
+//!   yo-send --url https://dev.yao.example --state FILE --name NAME --to NAME [--count 1] [--every-ms 0] [--sync]
 //!           [--photo FILE | --video FILE] [--group] [--delete]
 //!
 //!           [--make-group NAME --members A,B | --group --to GROUP --add A | --remove A | --rename NEW]
 //!
-//! With `--url https://dev.justyo.app` the dev hub is pinned as the app pins it (hub keys, trust roots, zk params).
+//! With `--url https://dev.yao.example` the dev hub is pinned as the app pins it (hub keys, trust roots, zk params).
 //!
-//! `--group`: `--to` names a group this account is in (after a sync); the Yos and the photo or video go there.
+//! `--group`: `--to` names a group this account is in (after a sync); the Yaos and the photo or video go there.
 //!
 //! The account is registered as NAME the first time and kept in FILE (a state database under a fixed key: a test
 //! account).
-//! `--sync` first receives (Yos sent to it). Each Yo is a line: when it was sent (wall clock,
+//! `--sync` first receives (Yaos sent to it). Each Yao is a line: when it was sent (wall clock,
 //! ms, to compare with the app's YO_PERF marks) and how long `send_yo` took.
 
 use std::sync::Arc;
@@ -63,7 +63,7 @@ fn main() {
             other => panic!("unknown flag {other}"),
         }
     }
-    let dev = url.contains("dev.justyo.app");
+    let dev = url.contains("dev.yao.example");
     let http = Http::new(url);
     let db = Arc::new(StateDb::open_fresh(&state, KEY, Arc::new(|_| {})).expect("state file"));
     let (mut client, word) = match db.load(None, &KEY).expect("state file") {
@@ -95,9 +95,9 @@ fn main() {
         println!("deleted");
         return;
     }
-    // A user id by name: a Yo first makes them a contact, then the contact names them.
+    // A user id by name: a Yao first makes them a contact, then the contact names them.
     let user_of = |client: &mut Client, name: &str| -> String {
-        client.send(name, yo_core::Content::Yo).expect("a Yo to them first");
+        client.send(name, yo_core::Content::Yo).expect("a Yao to them first");
         let handle = yo_core::handle::skeleton(name);
         client
             .contacts()
@@ -133,7 +133,7 @@ fn main() {
         println!("renamed to {name}");
         return;
     }
-    // A known contact by its user id, as the app sends: a name would be looked up at the hub for every Yo (its limit
+    // A known contact by its user id, as the app sends: a name would be looked up at the hub for every Yao (its limit
     // per device and day).
     if !group {
         let handle = yo_core::handle::skeleton(&to);
@@ -146,11 +146,11 @@ fn main() {
     let send =
         |client: &mut Client, content| if group { client.send_group(&to, content) } else { client.send(&to, content) };
     if let Some(file) = photo.or(video.clone()) {
-        // What the app does: seal, upload for the chat's other devices, then the Yo that carries it.
+        // What the app does: seal, upload for the chat's other devices, then the Yao that carries it.
         let plain = std::fs::read(&file).expect("photo or video");
         let (media, sealed) = yo_core::media::seal(&plain, 1080, 1920).expect("seal");
         let fetches = if group { client.group_media_fetches(&to) } else { client.media_fetches(&to) };
-        let fetches = fetches.expect("a chat (send a Yo first)");
+        let fetches = fetches.expect("a chat (send a Yao first)");
         let wall = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_secs_f64() * 1000.0;
         client.upload(&media, fetches).expect("upload").send(&sealed).expect("upload send");
         let content = match video {

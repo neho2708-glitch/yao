@@ -7,7 +7,7 @@ publish = false
 [package.metadata]
 cargo-fuzz = true
 
-# Not part of the main workspace: built with nightly by dev/fuzz. Yo's targets only (what arrives at the core, Yo's
+# Not part of the main workspace: built with nightly by dev/fuzz. Yao's targets only (what arrives at the core, Yao's
 # content); the protocol's and the server's targets are Oy's.
 [workspace]
 

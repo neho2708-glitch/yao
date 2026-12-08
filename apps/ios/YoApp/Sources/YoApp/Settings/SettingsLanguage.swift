@@ -3,7 +3,7 @@ import Observation
 import SwiftUI
 
 /// The language of Settings (#39). Only Settings is translated: the list, its controls, the camera, sending, sign-up
-/// and notifications keep Yo's clear English, and "Yo" is never translated. Each language is one file,
+/// and notifications keep Yao's clear English, and "Yao" is never translated. Each language is one file,
 /// Resources/Settings/<code>.strings ("English" = "translation";), and the English is the key itself: a language is
 /// added by adding its file, which Look › Language then offers. dev/check-settings-l10n.py checks every key of the
 /// Settings sources in every file.

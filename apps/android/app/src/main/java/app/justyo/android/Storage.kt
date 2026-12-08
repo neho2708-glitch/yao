@@ -140,7 +140,7 @@ class CoreState(context: Context, private val diagnostics: StateDiagnostics) {
  * (`YoClient.pushOff`, as iOS's `PushOff`). Not confirmed at once (offline, the hub away): the state's files are kept
  * aside (`yo-pushoff/`, one entry per sign-out, never opened as an account) with their key, and ask again
  * (`pushOffParked`) at the next start, network and push until the hub confirms. Else the hub kept waking the
- * signed-out phone for every Yo.
+ * signed-out phone for every Yao.
  */
 class PushOff(dir: File, private val vault: Secrets, private val diagnostics: StateDiagnostics) {
     private val folder = File(dir, "yo-pushoff")

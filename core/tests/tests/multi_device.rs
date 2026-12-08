@@ -56,9 +56,9 @@ fn exercise(http: Arc<dyn Transport>) {
     assert!(matches!(&sent[..], [Event::Sent { user, content: Content::Yo, .. }] if user == b.user_id()), "{sent:?}");
     assert_eq!(yos(&sent), 0);
 
-    // A2 shows B's thread: A1 lets its notifications of it go, through B's Yo (its sent time, not a clock).
+    // A2 shows B's thread: A1 lets its notifications of it go, through B's Yao (its sent time, not a clock).
     let through = a2.saved().state.last_in[b.user_id()];
-    assert_eq!((a1.unread(), a2.unread()), (1, 2), "B's Yos counted where they came (A1 joined after the first)");
+    assert_eq!((a1.unread(), a2.unread()), (1, 2), "B's Yaos counted where they came (A1 joined after the first)");
     a2.mark_seen(&[b.user_id().to_owned()]).unwrap();
     assert_eq!(a2.unread(), 0, "shown here: off this badge");
     a2.mark_seen(&[b.user_id().to_owned()]).unwrap();
@@ -244,7 +244,7 @@ fn transcripts_reach_every_own_device() {
     }
 }
 
-/// OyIP 3.2 (sent transcripts): a Yo to a contact found by name carries the name, sealed, in its transcript, so the
+/// OyIP 3.2 (sent transcripts): a Yao to a contact found by name carries the name, sealed, in its transcript, so the
 /// account's other device, which does not know the contact yet, shows it by that name once the storage brings it,
 /// without looking the contact up.
 #[test]
@@ -263,7 +263,7 @@ fn a_transcript_names_a_contact_the_other_device_does_not_know_yet() {
     a2.sync(0).unwrap();
     h2.sent.lock().unwrap().clear();
 
-    // A1 finds C by name and sends a Yo: C gets it, A2 a transcript for a contact it does not know, and the storage
+    // A1 finds C by name and sends a Yao: C gets it, A2 a transcript for a contact it does not know, and the storage
     // (A1 keeps C as a friend) changed.
     a1.send_yo(&cn).unwrap();
     a1.write_storage().unwrap();
@@ -296,8 +296,8 @@ fn contains(haystack: &[u8], needle: &[u8]) -> bool {
     haystack.windows(needle.len()).any(|w| w == needle)
 }
 
-/// Spec 3.1, 3.2: a Yo to a contact by its pinned name asks the hub nothing; a device the contact added since comes
-/// back as `409 Devices`, is looked up and gets the Yo; a name no contact has is looked up.
+/// Spec 3.1, 3.2: a Yao to a contact by its pinned name asks the hub nothing; a device the contact added since comes
+/// back as `409 Devices`, is looked up and gets the Yao; a name no contact has is looked up.
 #[test]
 fn a_known_contact_gets_a_yo_without_a_lookup() {
     let hub = TestHub::start_with(config(), "127.0.0.1:0");
@@ -328,7 +328,7 @@ fn a_known_contact_gets_a_yo_without_a_lookup() {
     }
     assert_eq!(yos(&b.sync(0).unwrap()), 2);
 
-    // B's new device: the delivery's 409 Devices, one lookup for its bundle, and the Yo reaches both.
+    // B's new device: the delivery's 409 Devices, one lookup for its bundle, and the Yao reaches both.
     let mut b2 = yo_tests::new_phone(Http::new(hub.url()), &bn, &b);
     b2.sync(0).unwrap();
     a.send_yo(&bn).unwrap();

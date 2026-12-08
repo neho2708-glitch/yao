@@ -15,11 +15,11 @@ fun utf8Limit(text: String, bytes: Int): String {
     }
     return out.toString()
 }
-/** yo://services/NAME/connect?code=CODE, from a service's connect page (justyo.co/p/services/NAME). */
+/** yo://services/NAME/connect?code=CODE, from a service's connect page (yao.example/p/services/NAME). */
 data class ConnectRequest(val service: String, val code: String)
 fun isServiceLink(uri: Uri) = uri.scheme?.lowercase() == "yo" && uri.host?.lowercase() == "services"
 /**
- * On from Yo 1.1: a connect link asks, then sends the code. Which services there are is the hub's (a service's connect
+ * On from Yao 1.1: a connect link asks, then sends the code. Which services there are is the hub's (a service's connect
  * page); off, a connect link is swallowed and nothing is asked or sent.
  */
 const val SERVICES_CONNECT = true
@@ -31,7 +31,7 @@ fun connectRequest(uri: Uri): ConnectRequest? {
     return ConnectRequest(service.uppercase(), code)
 }
 /**
- * The invited name in an install referrer (justyo.co/NAME's Play link: `&referrer=yo_invite%3DNAME`, so the referrer
+ * The invited name in an install referrer (yao.example/NAME's Play link: `&referrer=yo_invite%3DNAME`, so the referrer
  * is `yo_invite=NAME`, its value percent-encoded); null for any other referrer. The name is checked as a username by
  * the caller (`usernameValid`) and by the hub before anything is added.
  */
@@ -60,30 +60,30 @@ class InstallReferrerOnce(private val isRead: () -> Boolean, private val markRea
     }
 }
 
-/** justyo.co's own one-part pages, never an invite (App Links take every one-part path; iOS has the same list). */
+/** yao.example's own one-part pages, never an invite (App Links take every one-part path; iOS has the same list). */
 val SITE_PAGES = setOf("privacy", "security", "terms", "legal", "faq", "support", "services", "cli")
 
-/** A site page that opened Yo (justyo.co/privacy): the same page under /p/, for the browser. The site's link rules
+/** A site page that opened Yao (yao.example/privacy): the same page under /p/, for the browser. The site's link rules
  *  leave its pages to the browser only on Android 15 with Google; elsewhere the manifest's one-part pattern takes every
  *  page too. /p/NAME is two parts, which the app never takes, so opening it cannot come back here. */
 fun sitePageLink(host: String?, path: String?, fragment: String?): String? {
-    if (host?.lowercase() !in setOf("justyo.co", "www.justyo.co")) return null
+    if (host?.lowercase() !in setOf("yao.example", "www.yao.example")) return null
     val page = path?.trim('/')?.lowercase()?.takeIf { it in SITE_PAGES } ?: return null
-    return "https://justyo.co/p/$page" + (fragment?.takeIf { it.isNotEmpty() }?.let { "#$it" } ?: "")
+    return "https://yao.example/p/$page" + (fragment?.takeIf { it.isNotEmpty() }?.let { "#$it" } ?: "")
 }
 
 fun inviteName(uri: Uri): String? {
     if (isServiceLink(uri)) return null
     val raw = when (uri.scheme?.lowercase()) {
-        "yo" -> uri.encodedAuthority?.let(Uri::decode)  // yo://NAME, the website's "Open in Yo"
-        "https", "http" -> uri.pathSegments.firstOrNull()?.takeIf { uri.host?.lowercase() in setOf("justyo.co", "www.justyo.co") }
+        "yo" -> uri.encodedAuthority?.let(Uri::decode)  // yo://NAME, the website's "Open in Yao"
+        "https", "http" -> uri.pathSegments.firstOrNull()?.takeIf { uri.host?.lowercase() in setOf("yao.example", "www.yao.example") }
         else -> null
     }
-    // yo://camera and yo://open are Yo's own (iOS's intents), not names.
+    // yo://camera and yo://open are Yao's own (iOS's intents), not names.
     if (uri.scheme?.lowercase() == "yo" && raw?.lowercase() in setOf("camera", "open")) return null
     return raw?.takeIf { it.isNotBlank() && it.lowercase() !in SITE_PAGES }
 }
-/** Yo codes the camera sees: each asks once, as an opened invite link does (iOS CodeSightings). A code stays answered
+/** Yao codes the camera sees: each asks once, as an opened invite link does (iOS CodeSightings). A code stays answered
  *  while it is in view, also after its dialog was closed; out of view for [AwayMs] (or the camera closed), it may ask
  *  again. [sighted] with `canAsk` false (a dialog up, a video recording) asks nothing; a new code waits for the next. */
 class CodeSightings {
@@ -135,7 +135,7 @@ data class AppState(
     val recoverySaved: Boolean = true, val recoveryPasskey: Boolean = false,
     /** Whether this device holds the account's vault (Oy spec 2.6). */
     val hasVault: Boolean = false,
-    /** `updating`: an old install signs in again ("Yo is updating…"). `googleBackup`: wanted in Google's cloud;
+    /** `updating`: an old install signs in again ("Yao is updating…"). `googleBackup`: wanted in Google's cloud;
      *  `backedUp`: it is there, end-to-end encrypted (else the red dot on the menu). */
     val updating: Boolean = false, val googleBackup: Boolean = !BuildConfig.FLOSS, val backedUp: Boolean = !BuildConfig.FLOSS,
     /** Why it is not there: no screen lock, or Google's device backup is off (Block Store's cloud copy rides on it). */
@@ -145,25 +145,25 @@ data class AppState(
     val sent: Long = 0, val received: Long = 0, val pendingInvite: String? = null,
     val keepConnection: Boolean = false,
     val lastSync: Long? = null, val firstYo: Boolean = false, val notice: String? = null, val appIcon: String? = null,
-    /** A scanned or tapped invite, verified by the hub, waiting for "Add & Yo" (not saved). */
+    /** A scanned or tapped invite, verified by the hub, waiting for "Add & Yao" (not saved). */
     val invitation: Invitation? = null,
     /** A service to connect, waiting for "Allow" (not saved). */
     val connecting: ConnectRequest? = null,
-    /** A contact whose account key changed (spec 2.1), said once in a dialog; `confirm`: their Yos wait for it (was verified). */
+    /** A contact whose account key changed (spec 2.1), said once in a dialog; `confirm`: their Yaos wait for it (was verified). */
     val keyChanged: KeyChange? = null,
-    /** A group with nobody else in it any more, after a Yo to it: asked whether to delete it (iOS). */
+    /** A group with nobody else in it any more, after a Yao to it: asked whether to delete it (iOS). */
     val emptyGroup: Friend? = null,
     /** The list's top line from the core: "Offline", a failed send's words (tap: try again), else none. */
     val banner: String? = null,
-    /** An unread reply from the Yo team in the support chat (`/v1/help`, by the install id): the red dot on the menu,
+    /** An unread reply from the Yao team in the support chat (`/v1/help`, by the install id): the red dot on the menu,
      *  Send Feedback until the chat is opened. */
     val supportUnread: Boolean = false,
     val deviceAdded: Boolean = false,
     /** Counts a service's answers (connected, ended): Settings › Devices › Services reads them again. */
     val connectionsChanged: Int = 0,
 ) {
-    /** What the list and the screens over it draw: without the counters and clocks every Yo and every sync change
-     *  (stats, last sync). A Yo then recomposes the list once, not three or four times (each 4-16 ms on the A34). */
+    /** What the list and the screens over it draw: without the counters and clocks every Yao and every sync change
+     *  (stats, last sync). A Yao then recomposes the list once, not three or four times (each 4-16 ms on the A34). */
     fun forScreen() = copy(sent = 0, received = 0, byFriend = emptyMap(), lastSent = emptyMap(), lastReceived = emptyMap(), lastSync = null)
     /** Wanted in Google's cloud but not there (no screen lock, or Google's backup off): the red dot. Turned off by choice is no warning. */
     val backupMissing: Boolean get() = googleBackup && !backedUp

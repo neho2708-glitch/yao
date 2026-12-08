@@ -9,7 +9,7 @@ extension FriendList {
     }
   }
 
-  /// `showCode`: Yodentity's Add Friends also opens the own code with the share sheet on top (the code shared, or a
+  /// `showCode`: Yaodentity's Add Friends also opens the own code with the share sheet on top (the code shared, or a
   /// name typed after); the field takes the keyboard once the code is closed, not behind it.
   func beginAdding(showCode: Bool = false) {
     submitted += 1
@@ -151,8 +151,8 @@ extension FriendList {
     }
   }
 
-  /// An invite link's or scanned code's name, once the hub said who it is: an alert asks to add it and send a Yo (only a
-  /// Yo, for one already on the list). Never added unverified: without an answer it stays pending (false) for the next
+  /// An invite link's or scanned code's name, once the hub said who it is: an alert asks to add it and send a Yao (only a
+  /// Yao, for one already on the list). Never added unverified: without an answer it stays pending (false) for the next
   /// try; what is wrong ("No Such User", "That’s You") the alert says.
   func invited(_ name: String) async -> Bool {
     switch await lookUpFriend(name) {
@@ -175,7 +175,7 @@ extension FriendList {
       && linking == nil && Invite.shared.pending == nil && accounts.client != nil
   }
 
-  /// Yo codes in the live camera's view (Camera.codes): friend codes go through `Invite`, device link codes open the
+  /// Yao codes in the live camera's view (Camera.codes): friend codes go through `Invite`, device link codes open the
   /// link confirm sheet on hubs that add devices; each asks once while in view (CodeSightings).
   func codesSighted(_ codes: [String]) {
     let me = accounts.account.map { Username.skeleton($0.username) }
@@ -192,13 +192,13 @@ extension FriendList {
     }
   }
 
-  /// "Add & Yo" (or "Yo"): the friend added as `add` puts it, then one Yo as a tap on its bar sends (and lifts it).
+  /// "Add & Yao" (or "Yao"): the friend added as `add` puts it, then one Yao as a tap on its bar sends (and lifts it).
   func acceptInvite(_ invitation: Invitation) {
     if !invitation.known {
       withAnimation(.snappy) {
         friends.add(invitation.name, user: invitation.user)
       }
-      syncListFriends()  // the list model has the bar before its Yo is told
+      syncListFriends()  // the list model has the bar before its Yao is told
     }
     let skeleton = Username.skeleton(invitation.name)
     guard
@@ -213,8 +213,8 @@ extension FriendList {
     send(to: friend, origin: nil)
   }
 
-  /// A name to add, once the hub said who it is: added as its owner spells it, at the bottom, and sent a Yo (the first
-  /// goes as a request, as "Add & Yo"): "Sent Yo", then it rises; without an answer, not at all. One already on the
+  /// A name to add, once the hub said who it is: added as its owner spells it, at the bottom, and sent a Yao (the first
+  /// goes as a request, as "Add & Yao"): "Sent Yao", then it rises; without an answer, not at all. One already on the
   /// list says so on its bar. Returns what to say instead ("That’s You", "No Such User"), or why the hub did not
   /// answer, or nil.
   enum AddProblem { case said(String), unreachable(ProductProblem) }
