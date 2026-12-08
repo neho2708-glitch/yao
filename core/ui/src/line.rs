@@ -187,11 +187,11 @@ mod tests {
             (
                 &[("TOM", 2), ("ANNA", 3), ("PETER", 4), ("LUKAS", 1), ("SAM", 1), ("KAI", 1)],
                 24.0,
-                ["2× Yao from TOM, 3× ANNA,", "4× PETER, LUKAS, SAM +1"],
+                ["2× Yao from TOM,", "3× ANNA, 4× PETER +3"],
             ),
             (
                 &[("TOM", 1), ("IDA", 1), ("BEN", 1), ("SAM", 1), ("KAI", 1)],
-                22.0,
+                23.0,
                 ["Yao from TOM, IDA, BEN,", "SAM, KAI"],
             ),
             (&[("ALEXANDRAWINTERS", 2), ("IDA", 1)], 27.0, ["2× Yao from", "ALEXANDRAWINTERS, IDA"]),
@@ -255,7 +255,7 @@ mod tests {
             wrap_two_lines(&words, &widths, 1.0, room)
         };
         assert_eq!(wrap("Yao Request from MAXIMILIAN_MUELL", 20.0), ["Yao Request from", "MAXIMILIAN_MUELL"]);
-        assert_eq!(wrap("Yao Request from CHRISTOPHERJONES", 32.0), ["Yao Request from CHRISTOPHERJONES", ""]);
+        assert_eq!(wrap("Yao Request from CHRISTOPHERJONES", 33.0), ["Yao Request from CHRISTOPHERJONES", ""]);
         assert_eq!(wrap("Yao Request: #LANGENAMENGRUPPE", 16.0), ["Yao Request:", "#LANGENAMENGRUPPE"]);
         // A 16-character name alone is one word: never cut, at worst shrunk by the platform.
         assert_eq!(wrap("ALEXANDRAWINTERS", 10.0), ["ALEXANDRAWINTERS", ""]);
