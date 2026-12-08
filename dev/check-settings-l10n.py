@@ -287,6 +287,7 @@ def check_android() -> set[str]:
     languages = set()
     for path in sorted(res.glob("values-*/settings.xml")):
         code = path.parent.name.removeprefix("values-").replace("-r", "-")
+        code = {"iw": "he"}.get(code, code)  # Android names Hebrew by its old code
         languages.add(code)
         table = android_strings(path)
         rel = path.relative_to(ROOT)

@@ -65,6 +65,11 @@ import SwiftUI
     return table
   }
 
+  /// Settings' layout direction: right to left for Hebrew (and any other right-to-left language with a file).
+  var layoutDirection: LayoutDirection {
+    Locale.Language(identifier: code).characterDirection == .rightToLeft ? .rightToLeft : .leftToRight
+  }
+
   /// A language's name in that language ("Deutsch", "Français", "日本語").
   nonisolated static func name(_ code: String) -> String {
     let locale = Locale(identifier: code)

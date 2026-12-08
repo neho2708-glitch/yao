@@ -241,12 +241,23 @@ internal fun fitCheck(text: String): (androidx.compose.ui.text.TextLayoutResult)
         // On a short screen a half page may not fit (Account's "Delete Your Account" fell below): it grows to what it
         // needs. The first page alone stays at half, its card filling the room the rows leave.
         height = if (trail.value.last() in HalfPages) 0.5f else 1f, grows = trail.value.last() !in setOf("Profile", "Scan")) {
-        Settings(model, s, trail, onClose = { hideThen(onClose) }, onAddFriends = { hideThen(onAddFriends) })
+        SettingsDirection { Settings(model, s, trail, onClose = { hideThen(onClose) }, onAddFriends = { hideThen(onAddFriends) }) }
     }
 }
 
 /** The settings pages that fit at half height without scrolling. */
 private val DeviceTrail = listOf("Profile", "Devices")
+/** Settings right to left in a right-to-left language (Hebrew): only Settings is translated, so only Settings turns
+ *  (the app leaves android:supportsRtl off; the list keeps its sides). */
+@Composable private fun SettingsDirection(content: @Composable () -> Unit) {
+    val locale = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]
+    val rtl = android.text.TextUtils.getLayoutDirectionFromLocale(locale) == android.view.View.LAYOUT_DIRECTION_RTL
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalLayoutDirection provides
+            if (rtl) androidx.compose.ui.unit.LayoutDirection.Rtl else androidx.compose.ui.unit.LayoutDirection.Ltr,
+        content = content)
+}
+
 /** As iOS: Devices and the scanner are pushed in the half sheet too. */
 private val HalfPages = setOf("Profile", "Account", "Blocked", "Security", "Passkeys", "Appearance", "Devices", "Scan")
 

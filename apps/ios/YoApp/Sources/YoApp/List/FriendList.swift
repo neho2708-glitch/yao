@@ -336,6 +336,8 @@ struct FriendList: View {
             settingsAction = action
             settings = false
           }
+          // Only Settings is translated, so only Settings turns right to left (Hebrew).
+          .environment(\.layoutDirection, SettingsLanguage.shared.layoutDirection)
           .systemAppearance()
           .appObjects()
         }
