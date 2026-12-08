@@ -684,10 +684,10 @@ enum Keychain {
     guard status == errSecSuccess, let group = (result as? [String: Any])?[kSecAttrAccessGroup as String] as? String,
       !group.isEmpty
     else {
-      Logger(subsystem: "app.justyo", category: "account").error("keychain: own group not known now (\(status))")
+      Logger(subsystem: "io.github.neho2708glitch.yao", category: "account").error("keychain: own group not known now (\(status))")
       return nil
     }
-    Logger(subsystem: "app.justyo", category: "account").notice("keychain: own group \(group, privacy: .public)")
+    Logger(subsystem: "io.github.neho2708glitch.yao", category: "account").notice("keychain: own group \(group, privacy: .public)")
     probed = group
     return group
   }

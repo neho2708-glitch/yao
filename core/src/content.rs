@@ -359,7 +359,7 @@ mod tests {
 
     #[test]
     fn refuses_bad_names() {
-        for name in ["", "THIS NAME IS FAR TOO LONG FOR A YO NAME", "a\nb"] {
+        for name in ["", "THIS NAME IS FAR TOO LONG FOR A YAO NAME", "a\nb"] {
             let message = Message { sent_at_ms: 0, group: None, content: Content::Profile { name: name.into() } };
             assert_eq!(message.encode(), Err(Error::Format));
         }

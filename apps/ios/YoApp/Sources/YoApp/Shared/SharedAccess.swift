@@ -31,7 +31,7 @@ final class SharedAccess: @unchecked Sendable {
     }
     #endif
     #if canImport(os)
-    Logger(subsystem: "app.justyo", category: "shared-lock").error("\(reason, privacy: .public); errno=\(code, privacy: .public)")
+    Logger(subsystem: "io.github.neho2708glitch.yao", category: "shared-lock").error("\(reason, privacy: .public); errno=\(code, privacy: .public)")
     #endif
   }
   private static let threadKey = "yo.sharedAccess"

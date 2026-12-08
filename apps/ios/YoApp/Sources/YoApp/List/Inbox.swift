@@ -672,7 +672,7 @@ final class Inbox {
         changedKeys.insert(user)
       case .deviceAdded(let user):
         // The hub lists a device more (this account's own: one of its devices, as Signal tells of a linked one).
-        Logger(subsystem: "app.justyo", category: "devices").notice("device added for \(user, privacy: .private)")
+        Logger(subsystem: "io.github.neho2708glitch.yao", category: "devices").notice("device added for \(user, privacy: .private)")
         deviceLinked = true  // only this account's own devices are told
       case .sent(let user, _, _):
         if seenUsers.insert(user).inserted { users.append(user) }

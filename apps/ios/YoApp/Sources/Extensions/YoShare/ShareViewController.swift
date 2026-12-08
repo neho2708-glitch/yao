@@ -184,7 +184,7 @@ final class ShareModel {
   }
 
   nonisolated private static func measure(_ step: String) {
-    Logger(subsystem: "app.justyo", category: "share-memory").notice(
+    Logger(subsystem: "io.github.neho2708glitch.yao", category: "share-memory").notice(
       "\(step, privacy: .public): \(os_proc_available_memory() >> 20, privacy: .public) MB left")
   }
 

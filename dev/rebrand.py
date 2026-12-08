@@ -63,6 +63,10 @@ EXACT = [
     ("It’s that simple.", "One tap is enough."),
     ("So einfach ist das.", "Ein Tippen genügt."),
     (", operated by Christopher Eller.", "."),
+    # Settings › Licenses (apps/ios/dev/licenses.sh, apps/android/dev/rust-licenses.py): the attribution above the MIT text.
+    ('    "==",\n    (root / "LICENSE.md")',
+     '    "===",\n    "Based on YoAgain/yo (MIT), https://github.com/YoAgain/yo, and not affiliated with its makers.",\n'
+     '    "",\n    (root / "LICENSE.md")'),
     # The two icon names above, like upstream's "2014" and "2015", stay untranslated (dev/check-settings-l10n.py).
     ('"OHTTP", "UnifiedPush"', '"Plain", "Coral", "OHTTP", "UnifiedPush"'),
 ]
@@ -133,13 +137,18 @@ class Rules:
         for s in sources("prefix", n, old):
             self.whole.append((re.compile(r"(?<![\w-])" + re.escape(s) + r"\.(?!android\b)"), n["prefix"] + "."))
         self.whole.append((re.compile(r"(?<![\w.])co\.justyo\.app\b"), n["prefix"] + ".test"))
+        # The prefix alone, as a log subsystem ("app.justyo").
+        for s in sources("prefix", n, old):
+            self.whole.append((re.compile(r"(?<![\w.-])" + re.escape(s) + r"(?![\w.-])"), n["prefix"]))
 
         # Colours: hex in any case, and the rgb triple.
         for key in ("color", "color_alt"):
             for s in sources(key, n, old) + (["#AD72C3"] if key == "color_alt" else []):
                 hx = s.lstrip("#")
-                self.whole.append((re.compile(r"(?<![0-9A-Fa-f])" + hx + r"(?![0-9A-Fa-f])", re.IGNORECASE),
-                                   lambda m, v=n[key].lstrip("#"): v.lower() if m.group(0).islower() else v.upper()))
+                # Also with an opaque alpha in front: 0xFF9B59B6, #FF9B59B6.
+                self.whole.append((re.compile(r"(?<![0-9A-Fa-f])((?:FF|ff)?)" + hx + r"(?![0-9A-Fa-f])", re.IGNORECASE),
+                                   lambda m, v=n[key].lstrip("#"): m.group(1) + (
+                                       v.lower() if m.group(0)[len(m.group(1)):].islower() else v.upper())))
                 r, g, b = rgb(s)
                 nr, ng, nb = rgb(n[key])
                 self.whole.append((re.compile(rf"\b{r}, ?{g}, ?{b}\b"), lambda m, t=(nr, ng, nb):
@@ -155,6 +164,9 @@ class Rules:
                     self.text.append((pat, n[key] + form))
         for s in sources("name", n, old):
             self.text.append((re.compile(r"\b" + re.escape(s) + r"dentity\b"), n["name"] + "dentity"))
+        # Upper case ("A YO NAME"), only in code's strings and comments: elsewhere YO is a variable (YO_BIN, YO = …).
+        self.upper = [(re.compile(r"(?<![A-Za-z0-9_])" + re.escape(s.upper()) + r"(?![A-Za-z0-9_-])"), n["name"].upper())
+                      for s in sources("name", n, old)]
 
     def apply(self, text: str, rules) -> str:
         for pat, rep in rules:
@@ -173,10 +185,11 @@ class Rules:
     def restore(text: str, held: list[str]) -> str:
         return re.sub(r"\x00(\d+)\x00", lambda m: held[int(m.group(1))], text)
 
-    def words(self, segment: str) -> str:
+    def words(self, segment: str, code: bool = False) -> str:
         # Credit and operator first, then held as they are while the word rules run.
         segment, held = self.protect(self.apply(segment, self.attribution))
-        return self.restore(self.apply(segment, self.text), held)
+        segment = self.apply(segment, self.text + (self.upper if code else []))
+        return self.restore(segment, held)
 
     def file(self, path: str, text: str) -> str:
         # Attribution to upstream stays exactly as written, whatever the rules below do.
@@ -199,7 +212,7 @@ class Rules:
             if not (a in b and b in text):   # idempotent, also where b contains a
                 text = text.replace(a, b)
         if CODE.search(path):
-            return "".join(self.words(seg) if kind else seg for kind, seg in segments(text, path))
+            return "".join(self.words(seg, code=True) if kind else seg for kind, seg in segments(text, path))
         return self.words(text)
 
 

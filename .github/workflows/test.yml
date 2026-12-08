@@ -19,6 +19,9 @@ jobs:
       - run: python3 -I dev/check-deps.py
       - run: python3 -I dev/check-app-section.py
       - run: python3 -I dev/check-settings-l10n.py
+      # The fork: no upstream branding outside licence and attribution, and brand.toml applied (docs/FORK_PLAN.md).
+      - run: python3 -I dev/check-brand.py
+      - run: python3 -I dev/rebrand.py --dry-run 2>&1 | tee /dev/stderr | tail -1 | grep -qx "0 files would change"
 
   # The iOS app's own logic that runs without a device or the Rust FFI (apps/ios/tests, Swift on Linux): every script
   # but strip.sh, which needs macOS's tools (it runs in TestFlight's build).

@@ -95,7 +95,7 @@ import uniffi.yo.linkWait
 import uniffi.yo.sendTarget
 
 private const val TAG = "YoWear"
-private val Amethyst = Color(0xFF9B59B6)
+private val Amethyst = Color(0xFF0B7A85)
 private val RowColors = listOf(
     0xFF1ABC9C, 0xFF2ECC71, 0xFF3498DB, 0xFF34495E,
     0xFF16A085, 0xFFF1C40F, 0xFF2980B9, 0xFF8E44AD,

@@ -10,7 +10,7 @@ import UserNotifications
 import YoCore
 import os
 
-let accountLog = Logger(subsystem: "app.justyo", category: "account")
+let accountLog = Logger(subsystem: "io.github.neho2708glitch.yao", category: "account")
 
 /// The account's secret is not here: the core's sealed state, the backup and the iCloud Keychain hold it.
 struct Account: Codable, Equatable {

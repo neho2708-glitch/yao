@@ -58,14 +58,14 @@ enum YoSentActivity {
         let started = info.kp_proc.p_un.__p_starttime
         age = (Date().timeIntervalSince1970 - (Double(started.tv_sec) + Double(started.tv_usec) / 1e6)) * 1000
       }
-      Logger(subsystem: "app.justyo", category: "YoIntentTiming")
+      Logger(subsystem: "io.github.neho2708glitch.yao", category: "YoIntentTiming")
         .notice("perform start, process age \(age, format: .fixed(precision: 0), privacy: .public) ms")
     }
 
     func mark(_ step: String) {
       let ms = (ContinuousClock.now - start).components
       let elapsed = Double(ms.seconds) * 1000 + Double(ms.attoseconds) / 1e15
-      Logger(subsystem: "app.justyo", category: "YoIntentTiming")
+      Logger(subsystem: "io.github.neho2708glitch.yao", category: "YoIntentTiming")
         .notice("\(step, privacy: .public) \(elapsed, format: .fixed(precision: 0), privacy: .public) ms")
     }
   }
@@ -193,6 +193,6 @@ enum YoSentActivity {
   private static func failed(_ reason: String, expected: Bool = false) {
     let process = Bundle.main.bundleURL.pathExtension == "appex" ? "extension" : "app"
     CountedErrors.record(domain: "LiveActivity", place: "YoSentActivity." + process, code: reason, expected: expected)
-    Logger(subsystem: "app.justyo", category: "live-activity").error("not shown: \(reason, privacy: .public)")
+    Logger(subsystem: "io.github.neho2708glitch.yao", category: "live-activity").error("not shown: \(reason, privacy: .public)")
   }
 }

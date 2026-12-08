@@ -8,7 +8,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 
-val Amethyst=Color(0xFF9B59B6)
+val Amethyst=Color(0xFF0B7A85)
 val YoFont=FontFamily(Font(R.font.montserrat_bold,FontWeight.Bold))
 val RowColors=listOf(0xFF1ABC9C,0xFF2ECC71,0xFF3498DB,0xFF34495E,0xFF16A085,0xFFF1C40F,0xFF2980B9,0xFF8E44AD).map { Color(it) }
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)

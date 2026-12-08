@@ -11,7 +11,7 @@ class PhotoFlattenTest {
     }
 
     @Test fun opaqueStays() {
-        assertEquals(0xFF9B59B6.toInt(), onWhite(0xFF9B59B6.toInt()))
+        assertEquals(0xFF0B7A85.toInt(), onWhite(0xFF0B7A85.toInt()))
         assertEquals(0xFF000000.toInt(), onWhite(0xFF000000.toInt()))
     }
 

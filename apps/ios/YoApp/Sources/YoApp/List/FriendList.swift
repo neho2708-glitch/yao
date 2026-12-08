@@ -294,7 +294,7 @@ struct FriendList: View {
         } catch {
           events = nil
           Problems.shared.report(error)
-          Logger(subsystem: "app.justyo", category: "requests").error(
+          Logger(subsystem: "io.github.neho2708glitch.yao", category: "requests").error(
             "accept \(bar.group == nil ? "contact" : "group", privacy: .public): \(String(describing: error), privacy: .public)")
         }
         guard let events else { showSent(to: bar, "Not Accepted"); return }

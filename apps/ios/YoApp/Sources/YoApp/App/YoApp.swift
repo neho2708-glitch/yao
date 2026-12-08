@@ -366,7 +366,7 @@ private final class StateAccessTime: StateAccess, @unchecked Sendable {
       // Within an App Intent's request (YoSend from the Action button, Shortcuts, Siri) the request keeps the app up,
       // as an extension's: refused here, every Yao sent from the background said "open busy" and did not go.
       guard front() || SharedAccess.inRequest else {
-        Logger(subsystem: "app.justyo", category: "state-access").error("background time refused")
+        Logger(subsystem: "io.github.neho2708glitch.yao", category: "state-access").error("background time refused")
         return false
       }
       stack.append(under)

@@ -19,7 +19,7 @@ extension StateKeyOneCopy {
   }
 
   private static func log(_ what: String) {
-    Logger(subsystem: "app.justyo", category: "account").notice("state key, one copy: \(what, privacy: .public)")
+    Logger(subsystem: "io.github.neho2708glitch.yao", category: "account").notice("state key, one copy: \(what, privacy: .public)")
   }
 
   private struct KeychainSlots: StateKeySlots {
