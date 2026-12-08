@@ -75,6 +75,12 @@ EXACT = [
     ('assertEquals("Yo🌈", utf8Limit("Yo🌈!", 6))', 'assertEquals("Hi🌈", utf8Limit("Hi🌈!", 6))'),
     ('use_hub("https://dev.justyo.app".into(), false);',
      'use_hub(format!("https://{}", yo_core::ohttp::PINNED[0].0), false);'),
+    # The test hub runs Oy's built-in push text (PushText::yo); ours is yo.oy-app.toml (dev/check-app-section.py).
+    ('assert_eq!(body["aps"]["alert"]["body"], "You may have received a Yo");',
+     'assert_eq!(body["aps"]["alert"]["body"], oy_hub::config::PushText::yo().alert);'),
+    # Saved state names the variant Content::Yo (a storage format): written by serde, as the old build did.
+    ('"sent_at_ms": 1, "content": "Yo", "own": own',
+     '"sent_at_ms": 1, "content": yo_core::Content::Yo, "own": own'),
 ]
 
 # Attribution lines (README, Settings › Licenses) that name the upstream project: never rewritten.

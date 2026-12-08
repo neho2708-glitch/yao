@@ -1055,7 +1055,7 @@ fn delivery_urgency_selects_alert_or_background_and_defaults_to_alert() {
         } else {
             assert_eq!(header("apns-push-type"), "alert");
             assert_eq!(header("apns-priority"), "10");
-            assert_eq!(body["aps"]["alert"]["body"], "You may have received a Yao");
+            assert_eq!(body["aps"]["alert"]["body"], oy_hub::config::PushText::yo().alert);
             assert_eq!(body["aps"]["sound"], "yo.caf");
             assert_eq!(body["aps"]["mutable-content"], 1);
         }
