@@ -291,7 +291,7 @@ enum ShareBridge {
     }.map(\.request.identifier)
   }
 
-  /// Whether `marks` cover the Yao of a notification thread (`Yaos.user`) and id (`Yaos.id`): sent up to then.
+  /// Whether `marks` cover the Yao of a notification thread (`Yos.user`) and id (`Yos.id`): sent up to then.
   static func covered(thread: String, id: String?, by marks: [SeenThread]) -> Bool {
     guard let sentAt = sentAt(id) else { return false }
     let thread = threadID(thread)

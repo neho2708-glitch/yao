@@ -8,7 +8,7 @@ import tempfile
 script = Path(__file__).resolve().parents[1] / "dev/sign.sh"
 with tempfile.TemporaryDirectory() as folder:
     root = Path(folder)
-    app = root / "Yao.app"
+    app = root / "Yo.app"
     app.mkdir()
     bundle = "io.github.neho2708glitch.yao.ios.dev"
     # Deliberately different: an app-id prefix need not be the team identifier.

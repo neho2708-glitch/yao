@@ -79,8 +79,15 @@ EXACT = [
     ('assert_eq!(body["aps"]["alert"]["body"], "You may have received a Yo");',
      'assert_eq!(body["aps"]["alert"]["body"], oy_hub::config::PushText::yo().alert);'),
     # Saved state names the variant Content::Yo (a storage format): written by serde, as the old build did.
-    ('"sent_at_ms": 1, "content": "Yo", "own": own',
-     '"sent_at_ms": 1, "content": yo_core::Content::Yo, "own": own'),
+    ('    let message =\n        |own| serde_json::json!({ "Message": { "user": pal.user_id(), "sent_at_ms": 1, "content": "Yo", "own": own } });',
+     '    let message = |own| serde_json::json!({ "Message": { "user": pal.user_id(), "sent_at_ms": 1, "content": yo_core::Content::Yo, "own": own } });'),
+    # core/ui line tests: rooms in characters, tuned upstream to a two-letter word (three letters need one more).
+    ('                24.0,\n                ["2× Yo from TOM, 3× ANNA,", "4× PETER, LUKAS, SAM +1"],',
+     '                24.0,\n                ["2× Yo from TOM,", "3× ANNA, 4× PETER +3"],'),
+    ('                22.0,\n                ["Yo from TOM, IDA, BEN,", "SAM, KAI"],',
+     '                23.0,\n                ["Yo from TOM, IDA, BEN,", "SAM, KAI"],'),
+    ('assert_eq!(wrap("Yo Request from CHRISTOPHERJONES", 32.0), ["Yo Request from CHRISTOPHERJONES", ""]);',
+     'assert_eq!(wrap("Yo Request from CHRISTOPHERJONES", 33.0), ["Yo Request from CHRISTOPHERJONES", ""]);'),
 ]
 
 # Attribution lines (README, Settings › Licenses) that name the upstream project: never rewritten.
@@ -204,10 +211,21 @@ class Rules:
         return self.restore(segment, held)
 
     def file(self, path: str, text: str) -> str:
-        # Attribution to upstream stays exactly as written, whatever the rules below do.
-        held = [t for t in ATTRIBUTION if t in text]
-        for k, t in enumerate(held):
-            text = text.replace(t, f"\x01{k}\x01")
+        # EXACT first: its rules are written against upstream's text, before any rule below renames a part of it (and
+        # one of them adds the attribution, held next).
+        for a, b in EXACT:
+            if not (a in b and b in text):   # idempotent, also where b contains a
+                text = text.replace(a, b)
+        # Attribution to upstream stays exactly as written, whatever the rules below do. Only the bare address: a link
+        # into upstream's repository (its issues, its security advisories) becomes one into ours.
+        held: list[str] = []
+
+        def hold(m: re.Match[str]) -> str:
+            held.append(m.group(0))
+            return f"\x01{len(held) - 1}\x01"
+
+        for t in ATTRIBUTION:
+            text = re.sub(re.escape(t) + r"(?![\w/-])", hold, text)
         text = self.rewrite(path, text)
         return re.sub(r"\x01(\d+)\x01", lambda m: held[int(m.group(1))], text)
 
@@ -220,9 +238,6 @@ class Rules:
             else:
                 lines.append(self.apply(line, self.whole))
         text = "".join(lines)
-        for a, b in EXACT:
-            if not (a in b and b in text):   # idempotent, also where b contains a
-                text = text.replace(a, b)
         if CODE.search(path):
             return "".join(self.words(seg, code=True) if kind else seg for kind, seg in segments(text, path))
         return self.words(text)

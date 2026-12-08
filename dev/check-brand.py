@@ -28,6 +28,8 @@ ALLOWED_FILES = re.compile(
     r"|dev/img/issue-20/.*)$"
 )
 ATTRIBUTION = re.compile(r"Based on Yo by YoAgain|YoAgain/yo|YoAgain")
+# A link into upstream's repository (its issues, advisories, files) where ours is meant; its bare address is attribution.
+UPSTREAM_LINK = re.compile(r"github\.com/YoAgain/yo/")
 # Names the hub reserves, as a test lists them (core/tests/src/chaos.rs): the server's, not the app's brand.
 RESERVED = re.compile(r'"Justyo"')
 NAMESPACE = re.compile(r"app\.justyo\.android(?=\.[A-Za-z$]|\b)|app/justyo/android")
@@ -60,6 +62,9 @@ def main() -> int:
         except UnicodeDecodeError:
             continue
         for number, line in enumerate(checked_text(path, text).split("\n"), 1):
+            if UPSTREAM_LINK.search(line):
+                problems.append(f"{path}:{number}: a link into upstream's repository: {line.strip()[:120]}")
+                continue
             clean = RESERVED.sub("", ATTRIBUTION.sub("", NAMESPACE.sub("", line)))
             for word in PROTECTED:
                 clean = clean.replace(word, "")
