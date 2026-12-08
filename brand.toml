@@ -1,0 +1,31 @@
+# Yao's brand: the one place to change it. This fork is based on YoAgain/yo (MIT).
+#
+# Apply: python3 -I dev/rebrand.py        (idempotent; run it again after merging upstream, see docs/RELEASE.md)
+# Check: python3 -I dev/check-brand.py    (fails on Yo branding outside licence/attribution text)
+#
+# dev/rebrand.py rewrites upstream's values (and the values it applied last, dev/brand.applied.json) into these.
+# Identifiers, wire strings (`yo-*`, `Yo-App` …), HKDF labels and the Kotlin namespace `app.justyo.android` stay.
+
+[brand]
+name = "Yao"                      # APP_NAME: display name, texts
+tap_word = "Yao"                  # TAP_WORD: what a tap sends (upstream "Yo"); today the same word as the name
+credit = "Yao. Based on Yo by YoAgain (MIT)"   # Settings › About credit line (upstream names Yo's owner)
+operator = "Source: github.com/neho2708-glitch/yao"   # the line under it (upstream names Yo's operator)
+repo = "neho2708-glitch/yao"      # Settings › Licenses and "Source code" point here, at the build's commit
+color = "#0B7A85"                 # primary colour (upstream Amethyst #9B59B6); white text on it is WCAG AA
+color_alt = "#E8604C"             # second colour (upstream's "original purple" #9A44BE)
+
+[ids]
+# Every app.justyo.* identifier but the Android namespace: iOS bundle IDs (app, extensions, watch), the App Group,
+# keychain services, log subsystems. Set to a reverse domain you own BEFORE the first store upload: store IDs never
+# change after.
+prefix = "io.github.neho2708glitch.yao"
+android = "io.github.neho2708glitch.yao"   # applicationId (upstream app.justyo.android; .floss and .dev follow)
+
+[domains]
+# Placeholders under .example (reserved, never resolves) until you choose a domain.
+web = "yao.example"               # upstream justyo.co: website, invite links, legal pages
+app = "yao.example"               # upstream justyo.app: passkeys (relying party), webcredentials
+hub = "hub.yao.example"           # upstream hub.justyo.app: the live hub
+dev_hub = "dev.yao.example"       # upstream dev.justyo.app: the dev hub
+api = "api.yao.example"           # upstream api.justyo.app: the services' entrance
