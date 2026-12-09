@@ -16,12 +16,11 @@ upstream `d2c55eb3` (app 1.0.3, versionCode 59), Oy `v0.6.8`, libsignal `v0.109.
 ### Still open after Phase 1
 - **Hub pins:** `Hub.kt`, `Hub.swift`, `apps/cli/src/pins.rs`, watch `Transport.swift` still carry upstream's hub
   keys under the placeholder hosts `hub.yao.example` / `dev.yao.example`. Phase 2 replaces them with your hub's keys.
-  **The core's own table is in Oy, not here:** `oy-client`'s `ohttp::PINNED` (Oy v0.6.8 `client/src/ohttp.rs`)
-  lists only `hub.justyo.app` and `dev.justyo.app`, and the core wraps requests in OHTTP only for a host listed
-  there (`core/bindings/src/lib.rs` `wire()`). Until our hub is in that table, the apps talk to it directly (logins,
-  which work only inside OHTTP, would fail). Phase 2 options: a small fork of Oy with our host and keys (pinned by
-  tag like upstream's), or asking Oy upstream for pins set at build time. Pins are configuration, not crypto, but the
-  change is in Oy's code, so it waits for your choice.
+  **The core's own table is in Oy:** the core wraps requests in OHTTP only for a host in `oy-client`'s
+  `ohttp::PINNED` (`core/bindings/src/lib.rs` `wire()`), and logins work only inside OHTTP. Decided (2026-12-09):
+  a small fork, [neho2708-glitch/Oy](https://github.com/neho2708-glitch/Oy), branch `yao`, tag `v0.6.8-yao.1`,
+  which moves that table unchanged into `client/src/pinned.rs`; Yao builds it. It still lists upstream's two hubs:
+  Phase 2 puts your hub's host and keys there (docs/RELEASE.md, "Oy: Yao's fork").
 - **IDs and domain** are placeholders (`io.github.neho2708glitch.yao`, `yao.example`): final before any store upload.
 - **Pictures of the app** (intro screens, Play screenshots) are drawn mock-ups: retake from the running app (Phase 5).
 - **CLI binary** is still called `yo` (also the services' `YO_BIN` and release asset names): rename with Phase 2's

@@ -1,7 +1,8 @@
 # Agents
 
 - Layout: `core/` (Rust core, YoIP; tests in `core/tests/`), `apps/ios/`, `apps/android/`, `apps/cli/`, `services/`, `dev/`. The server
-  is Oy (github.com/chriopter/Oy), as are the protocol (OyIP) and the client core: change them there. For work across
+  is Oy (github.com/chriopter/Oy, built from Yao's fork github.com/neho2708-glitch/Oy, which adds only the pinned
+  hubs in `client/src/pinned.rs`), as are the protocol (OyIP) and the client core: change them there. For work across
   both, `dev/oy-local.sh on`; never commit a `[patch]`.
 - Wire strings (headers `yo-*`, well-known paths, HKDF labels, type numbers) never change.
 - A new network path outside OHTTP (app, hub or service) goes into OyIP §4.1 "Outside OHTTP" or YoIP §4.1 in the
@@ -25,8 +26,8 @@ bumps every crate at once by hand.
 |---|---|---|
 | crates.io crates (exact `=x.y.z`) | every `Cargo.toml`, `Cargo.lock` | Dependabot `cargo` |
 | fuzz crates | `core/tests/fuzz/Cargo.toml`, its `Cargo.lock` | Dependabot `cargo` |
-| Oy (git tag: `oyip`, `oy-client`, `oy-hub`) | `Cargo.toml` | watch-pins PR: Oy's newest `vX.Y.Z` (CI takes tagged Oy commits only) |
-| libsignal (git tag: `libsignal-protocol`, `zkgroup`) | `Cargo.toml` | watch-pins PR: the tag Oy's newest release builds with |
+| Oy (git tag: `oyip`, `oy-client`, `oy-hub`) | `Cargo.toml` | watch-pins PR names upstream's newest `vX.Y.Z`; a person rebases the fork and tags `vX.Y.Z-yao.1` (CI takes the fork's tagged commits only) |
+| libsignal (git tag: `libsignal-protocol`, `zkgroup`) | `Cargo.toml` | watch-pins PR: the tag the fork's tag in `Cargo.toml` builds with |
 | Rust | `rust-toolchain.toml` (CI reads it), `dev/Dockerfile`, `dev/Dockerfile.fuzz`, `dev/cargo` | watch-pins PR; F-Droid's recipe follows by hand |
 | AGP, Kotlin, AndroidX and the other Android libraries, Gradle wrapper | `apps/android/build.gradle.kts`, `app/build.gradle.kts`, `gradle/wrapper/gradle-wrapper.properties` | Dependabot `gradle` |
 | GitHub Actions (major tags) | `.github/workflows/*.yml` | Dependabot `github-actions` |
