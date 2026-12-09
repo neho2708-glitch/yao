@@ -1395,7 +1395,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 [[package]]
 name = "oy-client"
 version = "0.6.8"
-source = "git+https://github.com/chriopter/Oy?tag=v0.6.8#61f977acc3d1e1746576f2cb6ca6ef682bbed7a1"
+source = "git+https://github.com/neho2708-glitch/Oy?tag=v0.6.8-yao.1#33d609c04c7bb0952576156c288c6b2f151171ea"
 dependencies = [
  "async-trait",
  "base64",
@@ -1420,7 +1420,7 @@ dependencies = [
 [[package]]
 name = "oyip"
 version = "0.6.8"
-source = "git+https://github.com/chriopter/Oy?tag=v0.6.8#61f977acc3d1e1746576f2cb6ca6ef682bbed7a1"
+source = "git+https://github.com/neho2708-glitch/Oy?tag=v0.6.8-yao.1#33d609c04c7bb0952576156c288c6b2f151171ea"
 dependencies = [
  "aes-gcm",
  "base64",

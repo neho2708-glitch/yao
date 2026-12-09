@@ -36,11 +36,12 @@ libsignal-protocol = { git = "https://github.com/signalapp/libsignal", tag = "v0
 # Its profile key and the access key derived from it (spec 3.3), from the same tag (AGPL-3.0 too).
 zkgroup = { git = "https://github.com/signalapp/libsignal", tag = "v0.109.1" }
 # Oy (AGPL-3.0, github.com/chriopter/Oy): the protocol (oyip), the client core (oy-client) and, for the tests only,
-# the server (oy-hub). By tag; the commit in Cargo.lock (--locked), as libsignal's. dev/oy-local.sh points them at a
-# sibling checkout for work across both (a git-ignored patch).
-oyip = { git = "https://github.com/chriopter/Oy", tag = "v0.6.8" }
-oy-client = { git = "https://github.com/chriopter/Oy", tag = "v0.6.8" }
-oy-hub = { git = "https://github.com/chriopter/Oy", tag = "v0.6.8" }
+# the server (oy-hub). From Yao's fork (github.com/neho2708-glitch/Oy, FORK.md): upstream's tag vX.Y.Z plus the hubs
+# Yao's apps pin (client/src/pinned.rs), tagged vX.Y.Z-yao.N. By tag; the commit in Cargo.lock (--locked), as
+# libsignal's. dev/oy-local.sh points them at a sibling checkout for work across both (a git-ignored patch).
+oyip = { git = "https://github.com/neho2708-glitch/Oy", tag = "v0.6.8-yao.1" }
+oy-client = { git = "https://github.com/neho2708-glitch/Oy", tag = "v0.6.8-yao.1" }
+oy-hub = { git = "https://github.com/neho2708-glitch/Oy", tag = "v0.6.8-yao.1" }
 # Pinned to 0.9: libsignal (v0.109.0) takes rand 0.9 RNGs; rand 0.10's rng() does not fit its CryptoRng bound.
 rand = "=0.9.5"
 

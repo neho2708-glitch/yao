@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MANIFESTS = [p for p in ROOT.glob("**/Cargo.toml") if "target" not in p.parts and ".claude" not in p.relative_to(ROOT).parts]
 SECTIONS = ("dependencies", "dev-dependencies", "build-dependencies")
-OY = "https://github.com/chriopter/Oy"  # dev/watch-pins.py
+OY = "https://github.com/neho2708-glitch/Oy"  # Yao's fork, bumped by hand (docs/RELEASE.md)
 LIBSIGNAL = "https://github.com/signalapp/libsignal"  # follows Oy: dev/watch-pins.py
 AGENT = "yo-update-deps (manual dependency update script)"
 _crates = {}

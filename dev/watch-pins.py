@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 UA = {"User-Agent": "yo-watch-pins (github.com/neho2708-glitch/yao)"}
-OY = "https://github.com/chriopter/Oy"
+OY = "https://github.com/chriopter/Oy"  # upstream's releases; Yao builds its fork, github.com/neho2708-glitch/Oy
 SEMVER_TAG = re.compile(r"v(\d+)\.(\d+)\.(\d+)")
 
 
@@ -48,9 +48,15 @@ def head(url, branch="main"):
     return remote(url, f"refs/heads/{branch}")[0][0]
 
 
+def oy_tag():
+    """The fork's tag Cargo.toml builds (vX.Y.Z-yao.N)."""
+    toml = (ROOT / "Cargo.toml").read_text()
+    return re.search(r'git = "https://github.com/neho2708-glitch/Oy", tag = "([^"]+)"', toml).group(1)
+
+
 def oy_libsignal():
-    """libsignal follows Oy: the tag Oy's newest release builds with, so Yao links one libsignal."""
-    toml = get(f"https://raw.githubusercontent.com/chriopter/Oy/{newest_tag(OY)}/Cargo.toml")
+    """libsignal follows Oy: the tag the Oy that Yao builds (its fork's tag) builds with, so Yao links one libsignal."""
+    toml = get(f"https://raw.githubusercontent.com/neho2708-glitch/Oy/{oy_tag()}/Cargo.toml")
     return re.search(r'git = "https://github.com/signalapp/libsignal", tag = "(v[0-9.]+)"', toml).group(1)
 
 
@@ -118,7 +124,8 @@ PINS_ENV = ".github/pins.env"
 CHECKSUM = "its sha256 in the same file"
 # (name, file, regex whose group 1 is the pinned value, newest(), None = bumped by --apply, else why a person bumps it)
 PINS = [
-    ("Oy", "Cargo.toml", r'git = "https://github.com/chriopter/Oy", tag = "(v[0-9.]+)"', lambda: newest_tag(OY), None),
+    ("Oy", "Cargo.toml", r'git = "https://github.com/neho2708-glitch/Oy", tag = "(v[0-9.]+)-yao\.[0-9]+"',
+     lambda: newest_tag(OY), "rebase the fork's branch yao onto it and tag it vX.Y.Z-yao.1 (docs/RELEASE.md)"),
     ("libsignal (Oy's)", "Cargo.toml", r'git = "https://github.com/signalapp/libsignal", tag = "(v[0-9.]+)"', oy_libsignal, None),
     ("Rust", "rust-toolchain.toml", TOOLCHAIN, rust_stable, None),
     ("Rust image", "dev/Dockerfile", r"FROM rust:([0-9.]+)-slim", rust_stable, None),

@@ -18,7 +18,7 @@ case "${1:-}" in
     done
     cat >"$file" <<EOF
 # Written by dev/oy-local.sh; \`dev/oy-local.sh off\` removes it.
-[patch."https://github.com/chriopter/Oy"]
+[patch."https://github.com/neho2708-glitch/Oy"]
 oyip = { path = "$oy/protocol" }
 oy-client = { path = "$oy/client" }
 oy-hub = { path = "$oy/server" }

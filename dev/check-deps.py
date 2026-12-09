@@ -2,7 +2,7 @@
 """What may not be committed (CI, test.yml): python3 -I dev/check-deps.py
 
 1. No `[patch]` in a Cargo.toml or in .cargo/config.toml: dev/oy-local.sh is for local work and writes an ignored file.
-2. Oy, as Cargo.lock has it, is a commit a tag of github.com/chriopter/Oy names (needs the network).
+2. Oy, as Cargo.lock has it, is a commit a tag of Yao's fork github.com/neho2708-glitch/Oy names (needs the network).
 
 Standard library only.
 """
@@ -14,7 +14,7 @@ import tomllib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OY = "https://github.com/chriopter/Oy"
+OY = "https://github.com/neho2708-glitch/Oy"  # Yao's fork of github.com/chriopter/Oy (Cargo.toml)
 
 
 def tracked(*patterns):
